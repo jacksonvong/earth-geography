@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   DAY_MS,
+  SPEED_PRESETS,
   createClock,
   tickClock,
   setPaused,
@@ -29,11 +30,23 @@ test("1秒=1小时时，真实 1 秒对应模拟 1 小时", () => {
   assert.equal(clock.simulatedTimeMs, 3_600_000);
 });
 
-test("1秒=1天时，真实 1 秒对应模拟 1 天", () => {
+test("1秒=5分钟时，真实 1 秒对应模拟 5 分钟", () => {
   const clock = createClock(0);
-  setSpeed(clock, "day");
+  setSpeed(clock, "fiveMinutes");
   tickClock(clock, 1000);
-  assert.equal(clock.simulatedTimeMs, DAY_MS);
+  assert.equal(clock.simulatedTimeMs, 5 * 60_000);
+});
+
+test("速度档从慢到快排列", () => {
+  assert.deepEqual(
+    Object.values(SPEED_PRESETS).map((preset) => preset.label),
+    ["实时", "1秒=1分钟", "1秒=5分钟", "1秒=1小时"],
+  );
+});
+
+test("旧的一天档已经去掉", () => {
+  const clock = createClock(0);
+  assert.equal(setSpeed(clock, "day"), false);
 });
 
 test("暂停时模拟时间不前进，继续后接着走", () => {

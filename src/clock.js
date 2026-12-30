@@ -21,15 +21,15 @@ export const SPEED_PRESETS = {
     label: "1秒=1分钟",
     simulatedMsPerRealMs: 60,
   },
+  fiveMinutes: {
+    id: "fiveMinutes",
+    label: "1秒=5分钟",
+    simulatedMsPerRealMs: 5 * 60,
+  },
   hour: {
     id: "hour",
     label: "1秒=1小时",
     simulatedMsPerRealMs: 60 * 60,
-  },
-  day: {
-    id: "day",
-    label: "1秒=1天",
-    simulatedMsPerRealMs: 24 * 60 * 60,
   },
 };
 

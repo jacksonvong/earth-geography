@@ -12,23 +12,63 @@
     <canvas id="earth-canvas"></canvas>
     <p id="loading-text" class="loading">正在加载地球…</p>
 
-    <!-- 顶部标题 -->
+    <!-- 顶部标题和模式切换 -->
     <header class="top-bar">
       <h1>地球地理科普</h1>
-      <p>第一版：转动地球，调节自转速度</p>
+      <div class="mode-switch" role="tablist" aria-label="查看方式">
+        <button type="button" role="tab" data-mode="nature" class="is-active" aria-selected="true">自然地理</button>
+        <button type="button" role="tab" data-mode="admin" aria-selected="false">行政区域</button>
+      </div>
     </header>
+
+    <!-- 左侧图层开关 -->
+    <aside class="side-panel" aria-label="图层">
+      <div id="nature-layers" class="layer-group">
+        <p class="panel-title">地形图层</p>
+        <label><input type="checkbox" data-layer="mountain" checked /><span class="swatch mountain"></span>山脉</label>
+        <label><input type="checkbox" data-layer="plateau" checked /><span class="swatch plateau"></span>高原</label>
+        <label><input type="checkbox" data-layer="river" checked /><span class="swatch river"></span>河流</label>
+        <label><input type="checkbox" data-layer="plain" /><span class="swatch plain"></span>平原</label>
+        <label><input type="checkbox" data-layer="forest" /><span class="swatch forest"></span>森林</label>
+        <label><input type="checkbox" data-layer="road" /><span class="swatch road"></span>道路</label>
+      </div>
+      <div id="admin-layers" class="layer-group" hidden>
+        <p class="panel-title">行政区划</p>
+        <p class="panel-note"><span class="swatch border"></span>国界</p>
+        <label><input type="checkbox" id="province-toggle" /><span class="swatch province"></span>省界 / 州界</label>
+      </div>
+      <p class="panel-note" id="layer-status">正在加载地理数据…</p>
+    </aside>
+
+    <!-- 右侧介绍卡片 -->
+    <aside id="info-card" class="info-card" hidden aria-live="polite">
+      <button type="button" id="info-close" class="info-close" aria-label="关闭介绍">×</button>
+      <div class="info-head">
+        <img id="info-flag" class="info-flag" alt="" hidden />
+        <div class="info-heading">
+          <p class="info-kind" id="info-kind"></p>
+          <h2 id="info-title"></h2>
+        </div>
+      </div>
+      <dl id="info-lines"></dl>
+      <div id="info-intro-block" class="info-intro" hidden>
+        <p class="info-intro-label">简介</p>
+        <p class="info-intro-text" id="info-intro"></p>
+      </div>
+      <p class="info-text" id="info-text"></p>
+    </aside>
 
     <!-- 底部控制：速度、暂停、操作提示 -->
     <footer class="controls">
       <div class="speed-group" role="group" aria-label="自转速度">
         <button type="button" data-speed="realtime">实时</button>
         <button type="button" data-speed="minute">1秒=1分钟</button>
+        <button type="button" data-speed="fiveMinutes">1秒=5分钟</button>
         <button type="button" data-speed="hour">1秒=1小时</button>
-        <button type="button" data-speed="day">1秒=1天</button>
       </div>
       <button type="button" id="pause-button">暂停</button>
       <p class="status" id="status-text">实时 · 运行中</p>
-      <p class="hint">拖动旋转视角，滚轮或双指缩放</p>
+      <p class="hint">拖动旋转视角，滚轮或双指缩放，点一个地点看介绍</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

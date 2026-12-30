@@ -1,4 +1,4 @@
-/* 第一版页面：深色太空背景，地球居中，控制条贴底 */
+/* 深色太空背景，地球居中，顶部模式切换，左侧图层，右侧介绍卡片，控制条贴底 */
 
 :root {
   color-scheme: dark;
@@ -23,7 +23,7 @@ body {
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
 
 #earth-canvas {
@@ -39,7 +39,7 @@ body {
   transform: translate(-50%, -50%);
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 12px;
 }
 
 .loading.is-hidden {
@@ -47,11 +47,10 @@ body {
 }
 
 .top-bar,
-.controls {
+.controls,
+.side-panel,
+.info-card {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(720px, calc(100% - 24px));
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -60,25 +59,194 @@ body {
 
 .top-bar {
   top: 16px;
-  padding: 12px 18px 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px 12px;
   text-align: center;
 }
 
 .top-bar h1 {
-  margin: 0;
-  font-size: 22px;
+  margin: 0 0 8px;
+  font-size: 17px;
   font-weight: 650;
   letter-spacing: 0.04em;
 }
 
-.top-bar p {
-  margin: 4px 0 0;
+.mode-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mode-switch button {
+  min-width: 108px;
+}
+
+.side-panel {
+  left: 16px;
+  top: 128px;
+  width: 184px;
+  padding: 12px 14px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.layer-group label,
+.layer-group .panel-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.layer-group input {
+  width: 16px;
+  height: 16px;
+  accent-color: #7ec8ff;
+  cursor: pointer;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.swatch.mountain { background: rgba(150, 92, 52, 0.95); }
+.swatch.plateau { background: rgba(214, 150, 72, 0.95); }
+.swatch.river { background: rgba(40, 130, 235, 0.95); }
+.swatch.plain { background: rgba(214, 232, 120, 0.95); }
+.swatch.forest { background: rgba(34, 140, 64, 0.95); }
+.swatch.road { background: rgba(230, 70, 40, 0.95); }
+.swatch.border { background: transparent; border: 2px solid #222; }
+.swatch.province { background: transparent; border: 1px dashed #cfd8e3; }
+
+.panel-note {
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.info-card {
+  right: 16px;
+  top: 128px;
+  width: min(280px, calc(100% - 32px));
+  max-height: calc(100% - 280px);
+  overflow: auto;
+  padding: 16px 18px 14px;
+}
+
+.info-card[hidden],
+.layer-group[hidden] {
+  display: none;
+}
+
+.info-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+
+.info-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 22px 8px 0;
+}
+
+.info-flag {
+  width: 42px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.info-flag[hidden],
+.info-intro[hidden] {
+  display: none;
+}
+
+.info-intro {
+  margin: 0 0 8px;
+}
+
+.info-intro-label {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.info-intro-text {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #d5e3ee;
+}
+
+.info-kind {
+  margin: 0;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.info-card h2 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.info-card dl {
+  margin: 0 0 10px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 11px;
+}
+
+.info-card dt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.info-card dd {
+  margin: 0;
+}
+
+.info-text {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #d5e3ee;
 }
 
 .controls {
   bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 24px));
   padding: 12px;
   display: flex;
   flex-wrap: wrap;
@@ -94,6 +262,13 @@ body {
   justify-content: center;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 button {
   appearance: none;
   border: 1px solid var(--line);
@@ -102,7 +277,7 @@ button {
   border-radius: 999px;
   padding: 8px 14px;
   font: inherit;
-  font-size: 14px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -122,7 +297,7 @@ button.is-active,
   margin: 0;
   width: 100%;
   text-align: center;
-  font-size: 13px;
+  font-size: 10px;
 }
 
 .status {
@@ -133,13 +308,48 @@ button.is-active,
   color: var(--muted);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .top-bar h1 {
-    font-size: 18px;
+    font-size: 14px;
+  }
+
+  .side-panel {
+    top: auto;
+    bottom: 132px;
+    width: auto;
+    padding: 8px 10px;
+  }
+
+  .layer-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    max-width: 220px;
+  }
+
+  .layer-group[hidden] {
+    display: none;
+  }
+
+  .panel-title {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .side-panel > .panel-note {
+    display: none;
+  }
+
+  .info-card {
+    top: auto;
+    bottom: 132px;
+    right: 12px;
+    width: min(240px, calc(100% - 250px));
+    max-height: 46vh;
   }
 
   button {
     padding: 8px 12px;
-    font-size: 13px;
+    font-size: 10px;
   }
 }

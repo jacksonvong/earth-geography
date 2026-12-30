@@ -8,6 +8,10 @@ import {
   setSpeed,
   earthRotationY,
 } from "./clock.js";
+import { sunWorldDirection } from "./sun.js";
+import { vectorToLonLat, findContainingFeature, findNearestLineFeature, distanceToLineGeometry } from "./geo.js";
+import { drawOverlay, OVERLAY_WIDTH, OVERLAY_HEIGHT } from "./overlay.js";
+import { describeNature, describeAdmin } from "./info.js";
 
 // 画布和界面节点
 const canvas = document.querySelector("#earth-canvas");
@@ -16,9 +20,9 @@ const statusText = document.querySelector("#status-text");
 const loadingText = document.querySelector("#loading-text");
 const speedButtons = document.querySelectorAll("[data-speed]");
 
-// 唯一的时钟状态。地球转角每帧都从这里算出来。
-// 从 0 开始，默认先看到贴图中央附近的陆地。
-const clock = createClock(0);
+// 唯一的时钟状态。地球转角和晨昏线都从这里的模拟时间算出来。
+// 从当前真实时间开始，这样晨昏线对应当前时刻。
+const clock = createClock(Date.now());
 
 // 场景、相机、渲染器
 const scene = new THREE.Scene();
@@ -37,21 +41,48 @@ controls.enableDamping = true;
 controls.enablePan = false;
 controls.rotateSpeed = 0.7;
 
-// 光照：让球面有明暗，看起来是立体地球
-const ambient = new THREE.AmbientLight(0xffffff, 0.95);
-scene.add(ambient);
-const sun = new THREE.DirectionalLight(0xffffff, 1.15);
-// 灯光放在相机一侧，让正面大陆清楚可见。第一版不做昼夜分界。
-sun.position.set(1.2, 1.4, 5);
-scene.add(sun);
+// 晨昏线：按模拟时间算出太阳方向，再在着色器里区分白天和黑夜。
+const sunDirection = new THREE.Vector3(0, 0, 1);
+/** 给材质加上按太阳方向区分白天和黑夜的着色。黑夜保留一部分亮度，方便看清地表。 */
+function applyDayNight(material) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uSunDirection = { value: sunDirection };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+      varying vec3 vWorldNormal;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+      vWorldNormal = normalize(mat3(modelMatrix) * transformed);`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+      uniform vec3 uSunDirection;
+      varying vec3 vWorldNormal;`,
+      )
+      .replace(
+        "#include <dithering_fragment>",
+        `float sunAmount = dot(normalize(vWorldNormal), normalize(uSunDirection));
+      float daylight = smoothstep(-0.06, 0.06, sunAmount);
+      gl_FragColor.rgb *= mix(0.28, 1.0, daylight);
+      #include <dithering_fragment>`,
+      );
+    material.userData.shader = shader;
+  };
+}
+
+const earthMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+applyDayNight(earthMaterial);
 
 // 贴图地球。贴图完成前先隐藏，避免出现黑色空球。
 const earth = new THREE.Mesh(
-  new THREE.SphereGeometry(1, 64, 64),
-  new THREE.MeshPhongMaterial({
-    color: 0xffffff,
-    shininess: 8,
-  }),
+  new THREE.SphereGeometry(1, 96, 96),
+  earthMaterial,
 );
 earth.visible = false;
 scene.add(earth);
@@ -137,6 +168,201 @@ function createStarfield() {
   );
 }
 
+// 第二版：自然地理 / 行政区域，图层覆盖在地球外面一层，跟着地球一起转。
+const overlayCanvas = document.createElement("canvas");
+overlayCanvas.width = OVERLAY_WIDTH;
+overlayCanvas.height = OVERLAY_HEIGHT;
+const overlayContext = overlayCanvas.getContext("2d");
+const overlayTexture = new THREE.CanvasTexture(overlayCanvas);
+overlayTexture.colorSpace = THREE.SRGBColorSpace;
+overlayTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+const overlayMaterial = new THREE.MeshBasicMaterial({
+  map: overlayTexture,
+  transparent: true,
+  depthWrite: false,
+});
+applyDayNight(overlayMaterial);
+const overlay = new THREE.Mesh(new THREE.SphereGeometry(1.004, 96, 96), overlayMaterial);
+earth.add(overlay);
+
+const view = {
+  mode: "nature",
+  layers: { mountain: true, plateau: true, river: true, plain: false, forest: false, road: false },
+  provinces: false,
+  selection: null,
+};
+const geoData = {};
+
+const modeButtons = document.querySelectorAll("[data-mode]");
+const layerInputs = document.querySelectorAll("[data-layer]");
+const provinceToggle = document.querySelector("#province-toggle");
+const natureLayers = document.querySelector("#nature-layers");
+const adminLayers = document.querySelector("#admin-layers");
+const layerStatus = document.querySelector("#layer-status");
+const infoCard = document.querySelector("#info-card");
+const infoKind = document.querySelector("#info-kind");
+const infoTitle = document.querySelector("#info-title");
+const infoLines = document.querySelector("#info-lines");
+const infoText = document.querySelector("#info-text");
+const infoFlag = document.querySelector("#info-flag");
+const infoIntro = document.querySelector("#info-intro");
+const infoIntroBlock = document.querySelector("#info-intro-block");
+const infoClose = document.querySelector("#info-close");
+
+function dataReady() {
+  return Boolean(geoData.countries && geoData.regions);
+}
+
+function redrawOverlay() {
+  if (!dataReady()) return;
+  drawOverlay(overlayContext, geoData, view);
+  overlayTexture.needsUpdate = true;
+}
+
+function hideCard() {
+  infoCard.hidden = true;
+  view.selection = null;
+  redrawOverlay();
+}
+
+function showCard(result) {
+  infoKind.textContent = result.kind;
+  infoTitle.textContent = result.title;
+  if (result.flag) {
+    infoFlag.src = result.flag;
+    infoFlag.alt = result.flagAlt || "";
+    infoFlag.hidden = false;
+  } else {
+    infoFlag.removeAttribute("src");
+    infoFlag.alt = "";
+    infoFlag.hidden = true;
+  }
+  if (result.intro) {
+    infoIntro.textContent = result.intro;
+    infoIntroBlock.hidden = false;
+  } else {
+    infoIntro.textContent = "";
+    infoIntroBlock.hidden = true;
+  }
+  infoLines.replaceChildren();
+  for (const [label, value] of result.lines) {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    infoLines.append(dt, dd);
+  }
+  infoText.textContent = result.text;
+  infoCard.hidden = false;
+  view.selection = result.feature
+    ? { geometry: result.feature.geometry }
+    : { marker: result.marker };
+  redrawOverlay();
+}
+
+function setMode(mode) {
+  view.mode = mode;
+  modeButtons.forEach((button) => {
+    const active = button.dataset.mode === mode;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  natureLayers.hidden = mode !== "nature";
+  adminLayers.hidden = mode !== "admin";
+  hideCard();
+}
+
+modeButtons.forEach((button) => {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+});
+
+layerInputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    view.layers[input.dataset.layer] = input.checked;
+    redrawOverlay();
+  });
+});
+
+provinceToggle.addEventListener("change", () => {
+  view.provinces = provinceToggle.checked;
+  hideCard();
+});
+
+infoClose.addEventListener("click", hideCard);
+
+async function loadJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} ${response.status}`);
+  return response.json();
+}
+
+async function loadGeoData() {
+  const files = {
+    countries: "/data/countries.json",
+    admin1: "/data/admin1.json",
+    regions: "/data/regions.json",
+    rivers: "/data/rivers.json",
+    roads: "/data/roads.json",
+    forests: "/data/forests.json",
+    intros: "/data/intros.json",
+  };
+  const entries = await Promise.all(
+    Object.entries(files).map(async ([key, url]) => {
+      try {
+        return [key, await loadJson(url)];
+      } catch (error) {
+        console.error(error);
+        return [key, null];
+      }
+    }),
+  );
+  for (const [key, value] of entries) geoData[key] = value;
+  if (dataReady()) {
+    layerStatus.textContent = "点一个地点，右侧显示介绍。";
+    redrawOverlay();
+  } else {
+    layerStatus.textContent = "地理数据加载失败";
+  }
+}
+
+loadGeoData();
+
+// 点击和拖动要分开：按下后移动很少才算点击。
+const raycaster = new THREE.Raycaster();
+const pointerDown = { x: 0, y: 0, time: 0 };
+
+canvas.addEventListener("pointerdown", (event) => {
+  pointerDown.x = event.clientX;
+  pointerDown.y = event.clientY;
+  pointerDown.time = performance.now();
+});
+
+canvas.addEventListener("pointerup", (event) => {
+  const moved = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y);
+  if (moved > 6 || performance.now() - pointerDown.time > 600) return;
+  if (!earth.visible || !dataReady()) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const ndc = new THREE.Vector2(
+    ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    -((event.clientY - rect.top) / rect.height) * 2 + 1,
+  );
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObject(earth, false)[0];
+  if (!hit) return;
+
+  // 交点转回地球自身坐标，再换成经纬度
+  const local = earth.worldToLocal(hit.point.clone());
+  const { lon, lat } = vectorToLonLat(local.x, local.y, local.z);
+  const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
+  const result =
+    view.mode === "admin"
+      ? describeAdmin(geoData, view.provinces, lon, lat, helpers)
+      : describeNature(geoData, view.layers, lon, lat, helpers);
+  showCard(result);
+});
+
 let lastNow = performance.now();
 
 function frame(now) {
@@ -146,6 +372,8 @@ function frame(now) {
   // 先推进时钟，再用模拟时间算出地球朝向
   tickClock(clock, realDeltaMs);
   earth.rotation.y = earthRotationY(clock);
+  const sun = sunWorldDirection(clock.simulatedTimeMs, earth.rotation.y);
+  sunDirection.set(sun.x, sun.y, sun.z);
 
   controls.update();
   renderer.render(scene, camera);
