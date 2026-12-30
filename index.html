@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地球地理科普</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- 三维地球画布 -->
+    <canvas id="earth-canvas"></canvas>
+    <p id="loading-text" class="loading">正在加载地球…</p>
+
+    <!-- 顶部标题 -->
+    <header class="top-bar">
+      <h1>地球地理科普</h1>
+      <p>第一版：转动地球，调节自转速度</p>
+    </header>
+
+    <!-- 底部控制：速度、暂停、操作提示 -->
+    <footer class="controls">
+      <div class="speed-group" role="group" aria-label="自转速度">
+        <button type="button" data-speed="realtime">实时</button>
+        <button type="button" data-speed="minute">1秒=1分钟</button>
+        <button type="button" data-speed="hour">1秒=1小时</button>
+        <button type="button" data-speed="day">1秒=1天</button>
+      </div>
+      <button type="button" id="pause-button">暂停</button>
+      <p class="status" id="status-text">实时 · 运行中</p>
+      <p class="hint">拖动旋转视角，滚轮或双指缩放</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
