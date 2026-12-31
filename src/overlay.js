@@ -24,7 +24,8 @@ export const LAYER_STYLE = {
   plain: { fill: "rgba(214, 232, 120, 0.5)", stroke: "rgba(120, 140, 40, 0.9)" },
   plateau: { fill: "rgba(214, 150, 72, 0.5)", stroke: "rgba(140, 84, 30, 0.9)" },
   mountain: { fill: "rgba(150, 92, 52, 0.55)", stroke: "rgba(92, 50, 22, 0.95)" },
-  river: { stroke: "rgba(20, 110, 220, 0.95)" },
+  // 亮青色，和深蓝的海洋区分开。
+  river: { stroke: "rgba(46, 245, 255, 0.98)" },
   road: { stroke: "rgba(230, 70, 40, 0.9)" },
   desert: { fill: "rgba(236, 200, 120, 0.55)", stroke: "rgba(170, 125, 50, 0.9)" },
   ocean: { fill: "rgba(0, 190, 170, 0.48)", stroke: "rgba(210, 255, 250, 1)" },
@@ -678,7 +679,8 @@ function drawNature(ctx, data, state, width, height) {
     drawLines(ctx, data.roads.features.filter(isImportantRoad), LAYER_STYLE.road.stroke, width, height, 2.2);
   }
   if (layers.river && data.rivers) {
-    drawLines(ctx, data.rivers.features.filter(isImportantRiver), LAYER_STYLE.river.stroke, width, height, 3.2);
+    // 贴图线宽约 1.7，默认视角下大约是屏幕上的 1 像素。
+    drawLines(ctx, data.rivers.features.filter(isImportantRiver), LAYER_STYLE.river.stroke, width, height, 1.7);
     // 运河算作河流：打开河流图层时一起画出线路，并且不论等级都标出名称。
     const rivers = data.rivers.features
       .filter((f) => isImportantRiver(f) && riverNameZh(f.properties.name) !== "无名河流");

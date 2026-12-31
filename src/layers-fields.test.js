@@ -86,6 +86,13 @@ test("动植物和地标卡片不显示点击位置、当地时间和昼夜", ()
   for (const lm of data.landmarks.landmarks || data.landmarks) assertNoPlaceTime(describeLandmark(lm, day), lm.id);
 });
 
+test("河流线改成更细的亮青色，便于和海洋区分", () => {
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  assert.match(overlay, /river:\s*\{\s*stroke:\s*"rgba\(46, 245, 255, 0\.98\)"/);
+  assert.match(overlay, /LAYER_STYLE\.river\.stroke,\s*width,\s*height,\s*1\.7/);
+  assert.equal(overlay.includes("rgba(20, 110, 220, 0.95)"), false);
+});
+
 test("自然图层默认只打开山脉和平原，并新增默认关闭的盆地", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const checked = (layer) => {

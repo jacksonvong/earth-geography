@@ -422,12 +422,12 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
           feature: hit.feature,
           marker: { lon, lat },
           lines: [["点击位置", formatLonLat(lon, lat)]],
-          text: riverText?.zh || `${name}是一条重要河流。地图上的蓝色线条表示河流走向。`,
+          text: riverText?.zh || `${name}是一条重要河流。地图上的青色线条表示河流走向。`,
           titleEn: hit.feature.properties.name || "Unnamed river",
           textEn: riverText?.en || (hit.feature.properties.name
-            ? hit.feature.properties.name + " is an important river. The blue lines on the map show the course of the river."
-            : "This is an unnamed river. The blue lines on the map show the course of the river."),
-          textYue: riverText?.yue || name + "係一條重要河流。地圖上嘅藍色線條表示河流走向。",
+            ? hit.feature.properties.name + " is an important river. The cyan lines on the map show the course of the river."
+            : "This is an unnamed river. The cyan lines on the map show the course of the river."),
+          textYue: riverText?.yue || name + "係一條重要河流。地圖上嘅青色線條表示河流走向。",
         },
         timeMs,
         lon,
