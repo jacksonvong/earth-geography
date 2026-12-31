@@ -9,41 +9,38 @@ import {
   earthRotationY,
 } from "./clock.js";
 import { sunWorldDirection } from "./sun.js";
-import { vectorToLonLat, findContainingFeature, findNearestLineFeature, distanceToLineGeometry } from "./geo.js";
-import { drawOverlay, OVERLAY_WIDTH, OVERLAY_HEIGHT } from "./overlay.js";
-import { describeNature, describeAdmin } from "./info.js";
+import { vectorToLonLat, lonLatToVector, findContainingFeature, findNearestLineFeature, distanceToLineGeometry } from "./geo.js";
+import { drawOverlay, getOverlayLabels, OVERLAY_WIDTH, OVERLAY_HEIGHT } from "./overlay.js";
+import { describeNature, describeAdmin, describeSpecies, describeLandmark, KIND_EN } from "./info.js";
+import { markerPoints, landmarkPoints, speechTextFromCard, pickLangPack, haversineKm } from "./life.js";
+import { createSpeechController, browserSpeechAdapter, hasCantoneseVoice } from "./speech.js";
 
-// 画布和界面节点
 const canvas = document.querySelector("#earth-canvas");
 const pauseButton = document.querySelector("#pause-button");
 const statusText = document.querySelector("#status-text");
 const loadingText = document.querySelector("#loading-text");
 const speedButtons = document.querySelectorAll("[data-speed]");
+const popupLayer = document.querySelector("#globe-popups");
+const markerLayer = document.querySelector("#globe-markers");
+const labelLayer = document.querySelector("#globe-labels");
 
-// 唯一的时钟状态。地球转角和晨昏线都从这里的模拟时间算出来。
-// 从当前真实时间开始，这样晨昏线对应当前时刻。
 const clock = createClock(Date.now());
 
-// 场景、相机、渲染器
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x071018);
+scene.background = new THREE.Color(0x050b12);
 
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-// 拖动旋转视角，滚轮或双指缩放。地球自己的自转不走 OrbitControls。
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.enablePan = false;
 controls.rotateSpeed = 0.7;
 
-// 晨昏线：按模拟时间算出太阳方向，再在着色器里区分白天和黑夜。
 const sunDirection = new THREE.Vector3(0, 0, 1);
-/** 给材质加上按太阳方向区分白天和黑夜的着色。黑夜保留一部分亮度，方便看清地表。 */
 function applyDayNight(material) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSunDirection = { value: sunDirection };
@@ -78,77 +75,39 @@ function applyDayNight(material) {
 
 const earthMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
 applyDayNight(earthMaterial);
-
-// 贴图地球。贴图完成前先隐藏，避免出现黑色空球。
-const earth = new THREE.Mesh(
-  new THREE.SphereGeometry(1, 96, 96),
-  earthMaterial,
-);
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMaterial);
 earth.visible = false;
 scene.add(earth);
-
-// 少量星点，只做背景，不参与交互
 scene.add(createStarfield());
 
-// 记录上一次“刚好装下地球”的距离，窗口变化时按比例保留用户缩放
 let lastFitDistance = 0;
 
-/** 按当前画面比例，算出能完整看见地球的相机距离 */
 function distanceToFitEarth() {
   const radius = 1;
-  const padding = 1.38;
+  const padding = 1.22;
+  const vFov = (camera.fov * Math.PI) / 180;
   const aspect = camera.aspect;
-  const vFov = THREE.MathUtils.degToRad(camera.fov);
-  const fitHeightDistance = (radius * padding) / Math.tan(vFov / 2);
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
-  const fitWidthDistance = (radius * padding) / Math.tan(hFov / 2);
-  return Math.max(fitHeightDistance, fitWidthDistance);
+  const distV = (radius * padding) / Math.sin(vFov / 2);
+  const distH = (radius * padding) / Math.sin(hFov / 2);
+  return Math.max(distV, distH);
 }
 
-/** 让地球完整落在标题和控制条之间，窄屏也不会被左右裁切 */
 function layoutCamera() {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const fitDistance = distanceToFitEarth();
-  if (lastFitDistance === 0) {
-    camera.position.set(0, 0.28, fitDistance);
+  const fit = distanceToFitEarth();
+  if (!lastFitDistance) {
+    camera.position.set(0, 0.15, fit);
   } else {
-    camera.position.setLength(camera.position.length() * (fitDistance / lastFitDistance));
+    const scale = fit / lastFitDistance;
+    camera.position.multiplyScalar(scale);
   }
-  lastFitDistance = fitDistance;
-  controls.minDistance = fitDistance * 0.45;
-  controls.maxDistance = fitDistance * 2.4;
+  lastFitDistance = fit;
+  // 最近距离约为默认距离的 0.57 倍，此时地球在屏幕上的大小约为默认的两倍。
+  controls.minDistance = fit * 0.57;
+  controls.maxDistance = fit * 2.4;
   controls.update();
 }
 
-/** 刷新速度按钮、暂停按钮和状态文字 */
-function renderControls() {
-  const preset = SPEED_PRESETS[clock.speed];
-  speedButtons.forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.speed === clock.speed);
-  });
-  pauseButton.textContent = clock.paused ? "继续" : "暂停";
-  pauseButton.classList.toggle("is-paused", clock.paused);
-  statusText.textContent = `${preset.label} · ${clock.paused ? "已暂停" : "运行中"}`;
-}
-
-speedButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setSpeed(clock, button.dataset.speed);
-    renderControls();
-  });
-});
-
-pauseButton.addEventListener("click", () => {
-  setPaused(clock, !clock.paused);
-  renderControls();
-});
-
-window.addEventListener("resize", layoutCamera);
-
-/** 生成稀疏星空 */
 function createStarfield() {
   const count = 900;
   const positions = new Float32Array(count * 3);
@@ -168,7 +127,6 @@ function createStarfield() {
   );
 }
 
-// 第二版：自然地理 / 行政区域，图层覆盖在地球外面一层，跟着地球一起转。
 const overlayCanvas = document.createElement("canvas");
 overlayCanvas.width = OVERLAY_WIDTH;
 overlayCanvas.height = OVERLAY_HEIGHT;
@@ -176,7 +134,6 @@ const overlayContext = overlayCanvas.getContext("2d");
 const overlayTexture = new THREE.CanvasTexture(overlayCanvas);
 overlayTexture.colorSpace = THREE.SRGBColorSpace;
 overlayTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
 const overlayMaterial = new THREE.MeshBasicMaterial({
   map: overlayTexture,
   transparent: true,
@@ -188,17 +145,76 @@ earth.add(overlay);
 
 const view = {
   mode: "nature",
-  layers: { mountain: true, plateau: true, river: true, plain: false, forest: false, road: false },
+  layers: { mountain: true, plateau: false, river: false, plain: false, forest: false, road: false, ocean: false, desert: false },
   provinces: false,
   selection: null,
+  // 道路后面的开关：地图上的红色动物点、绿色植物点、蓝色人文景观点
+  showAnimalDots: false,
+  showPlantDots: false,
+  showLandmarkDots: false,
+  // 生命区块的按钮：地球上弹出的动物 / 植物图片卡片
+  showAnimalCards: true,
+  showPlantCards: false,
+  // 行政区域里的人文景观按钮：弹出的人文景观图片卡片
+  showLandmarkCards: true,
 };
 const geoData = {};
+let currentCard = null;
+let currentLang = "zh";
+let activePopups = [];
+let popupSequence = 0;
+const popupRemovedAt = new Map();
+const POPUP_REAPPEAR_DELAY_MS = 1500;
+let lastPopupKey = "";
+// 从国家或地点卡片、或从弹窗进入动植物 / 地标详情前的那张卡片
+let previousCard = null;
+let previousLang = "zh";
+const infoBack = document.querySelector("#info-back");
+const imageViewer = document.querySelector("#image-viewer");
+const imageViewerImg = document.querySelector("#image-viewer-img");
+const imageViewerCaption = document.querySelector("#image-viewer-caption");
+const imageViewerClose = document.querySelector("#image-viewer-close");
+let imageViewerOpener = null;
+
+/** 在页面上方弹出一层，把详情卡片里的图片居中放大显示。不改变当前卡片和返回状态。 */
+function openImageViewer(src, alt) {
+  if (!src) return;
+  imageViewerOpener = document.activeElement;
+  imageViewerImg.src = src;
+  imageViewerImg.alt = alt || "";
+  imageViewerCaption.textContent = alt || "";
+  imageViewer.hidden = false;
+  imageViewerClose.focus();
+}
+
+function closeImageViewer() {
+  if (imageViewer.hidden) return;
+  imageViewer.hidden = true;
+  imageViewerImg.removeAttribute("src");
+  if (imageViewerOpener && typeof imageViewerOpener.focus === "function" && imageViewerOpener.isConnected) {
+    imageViewerOpener.focus();
+  }
+  imageViewerOpener = null;
+}
+
+imageViewerClose.addEventListener("click", (event) => {
+  event.stopPropagation();
+  closeImageViewer();
+});
+imageViewer.addEventListener("click", (event) => {
+  // 点深色背景关闭；点图片本身不关闭
+  if (event.target === imageViewer || event.target.classList.contains("image-viewer-figure")) closeImageViewer();
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !imageViewer.hidden) {
+    event.preventDefault();
+    closeImageViewer();
+  }
+});
 
 const modeButtons = document.querySelectorAll("[data-mode]");
 const layerInputs = document.querySelectorAll("[data-layer]");
-const provinceToggle = document.querySelector("#province-toggle");
 const natureLayers = document.querySelector("#nature-layers");
-const adminLayers = document.querySelector("#admin-layers");
 const layerStatus = document.querySelector("#layer-status");
 const infoCard = document.querySelector("#info-card");
 const infoKind = document.querySelector("#info-kind");
@@ -208,7 +224,25 @@ const infoText = document.querySelector("#info-text");
 const infoFlag = document.querySelector("#info-flag");
 const infoIntro = document.querySelector("#info-intro");
 const infoIntroBlock = document.querySelector("#info-intro-block");
+const infoIntroLabel = infoIntroBlock.querySelector(".info-intro-label");
 const infoClose = document.querySelector("#info-close");
+const infoGallery = document.querySelector("#info-gallery");
+const speechButtons = document.querySelectorAll("[data-speech]");
+const speakButton = document.querySelector("#speak-button");
+const speechNote = document.querySelector("#speech-note");
+const animalDotsToggle = document.querySelector("#animal-dots-toggle");
+const plantDotsToggle = document.querySelector("#plant-dots-toggle");
+const landmarkDotsToggle = document.querySelector("#landmark-dots-toggle");
+const animalsCardToggle = document.querySelector("#animals-card-toggle");
+const plantsCardToggle = document.querySelector("#plants-card-toggle");
+const landmarkCardToggle = document.querySelector("#landmark-card-toggle");
+const adminLayers = document.querySelector("#admin-layers");
+
+const speechAdapter = browserSpeechAdapter();
+const speech = createSpeechController({
+  ...speechAdapter,
+  getText: (langId) => speechTextFromCard(currentCard, langId),
+});
 
 function dataReady() {
   return Boolean(geoData.countries && geoData.regions);
@@ -218,17 +252,178 @@ function redrawOverlay() {
   if (!dataReady()) return;
   drawOverlay(overlayContext, geoData, view);
   overlayTexture.needsUpdate = true;
+  rebuildGlobeLabels();
 }
 
 function hideCard() {
+  closeImageViewer();
+  previousCard = null;
+  speech.stop();
+  updateSpeechButtons();
   infoCard.hidden = true;
+  currentCard = null;
   view.selection = null;
   redrawOverlay();
+  clearPopups();
+}
+
+function renderGallery(card, langId) {
+  infoGallery.replaceChildren();
+  const items = card.gallery || [];
+  if (!items.length) {
+    infoGallery.hidden = true;
+    return;
+  }
+  infoGallery.hidden = false;
+  for (const item of items) {
+    const btn = document.createElement("div");
+    btn.className = "gallery-item";
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.names?.[langId] || item.names?.zh || "";
+    // 点图片放大查看；点下面的名称仍进入该动植物或地标的详情
+    const zoomBtn = document.createElement("button");
+    zoomBtn.type = "button";
+    zoomBtn.className = "gallery-zoom";
+    zoomBtn.title = langId === "en" ? "Click to enlarge" : langId === "yue" ? "點擊放大" : "点击放大";
+    zoomBtn.setAttribute("aria-label", zoomBtn.title + "：" + img.alt);
+    zoomBtn.append(img);
+    zoomBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openImageViewer(item.image, img.alt);
+    });
+    const caption = document.createElement("span");
+    caption.className = "gallery-caption";
+    const kind = document.createElement("span");
+    kind.className = "gallery-kind";
+    const typeLabel =
+      item.type === "animal" || item.type === "动物"
+        ? langId === "en"
+          ? "Animal"
+          : langId === "yue"
+            ? "動物"
+            : "动物"
+        : item.type === "plant" || item.type === "植物"
+          ? langId === "en"
+            ? "Plant"
+            : langId === "yue"
+              ? "植物"
+              : "植物"
+          : item.names
+            ? langId === "en"
+              ? KIND_EN[item.type] || item.type
+              : item.type
+            : "";
+    kind.textContent = typeLabel;
+    const name = document.createElement("span");
+    name.textContent = item.names?.[langId] || item.names?.zh || "";
+    caption.append(kind, document.createElement("br"), name);
+    const captionBtn = document.createElement("button");
+    captionBtn.type = "button";
+    captionBtn.className = "gallery-caption-btn";
+    captionBtn.append(caption);
+    btn.append(zoomBtn, captionBtn);
+    captionBtn.addEventListener("click", () => {
+      if (item.species) {
+        const [lon, lat] = item.coords || item.species.coords[0];
+        openDetail(describeSpecies(item.species, lon, lat, clock.simulatedTimeMs));
+      } else if (item.landmark) {
+        openDetail(describeLandmark(item.landmark, clock.simulatedTimeMs));
+      }
+    });
+    infoGallery.append(btn);
+  }
+}
+
+function applyCardLanguage(langId) {
+  if (!currentCard) return;
+  currentLang = langId;
+  const pack = pickLangPack(currentCard, langId);
+  infoKind.textContent = pack.kind;
+  infoTitle.textContent = pack.title;
+  infoIntroLabel.textContent = langId === "en" ? "Introduction" : langId === "yue" ? "簡介" : "简介";
+  if (pack.intro) {
+    infoIntro.textContent = pack.intro;
+    infoIntroBlock.hidden = false;
+  } else {
+    infoIntro.textContent = "";
+    infoIntroBlock.hidden = true;
+  }
+  infoLines.replaceChildren();
+  for (const [label, value] of pack.lines || []) {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    infoLines.append(dt, dd);
+  }
+  infoText.textContent = pack.text || "";
+  if (currentCard.flag) {
+    infoFlag.alt = langId === "en" ? "Flag of " + pack.title : currentCard.flagAlt || "";
+  }
+  updateSpeechNote();
+  renderGallery(currentCard, langId);
+  updateBackButton();
+}
+
+function updateSpeechNote() {
+  if (!currentCard) return;
+  const missing = !hasCantoneseVoice(speechAdapter.getVoices());
+  if (missing) {
+    speechNote.hidden = false;
+    speechNote.textContent =
+      currentLang === "en"
+        ? "No Cantonese voice is installed. Cantonese will be read using the closest available Chinese voice."
+        : "当前系统没有粤语专用语音，粤语按钮会用最接近的中文语音朗读。";
+  } else {
+    speechNote.hidden = true;
+  }
+}
+
+function updateSpeechButtons() {
+  const state = speech.getState();
+  speechButtons.forEach((button) => {
+    const selected = button.dataset.speech === currentLang;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  speakButton.classList.toggle("is-active", state.speaking);
+  speakButton.setAttribute("aria-pressed", String(state.speaking));
+  speakButton.setAttribute(
+    "aria-label",
+    currentLang === "en" ? (state.speaking ? "Pause reading" : "Read aloud") : state.speaking ? "暂停朗读" : "朗读介绍",
+  );
+}
+
+function updateBackButton() {
+  const canBack = Boolean(previousCard && currentCard?.detail);
+  infoBack.hidden = !canBack;
+  infoBack.textContent = currentLang === "en" ? "← Back" : "← 返回";
+}
+
+/** 打开动植物或地标详情，并记住上一层的国家或地点卡片。 */
+function openDetail(result) {
+  if (currentCard && !currentCard.detail) {
+    previousCard = currentCard;
+    previousLang = currentLang;
+  } else if (!currentCard) {
+    previousCard = null;
+  }
+  result.detail = true;
+  showCard(result);
+}
+
+function goBack() {
+  if (!previousCard) return;
+  const card = previousCard;
+  const lang = previousLang;
+  previousCard = null;
+  currentLang = lang;
+  showCard(card);
 }
 
 function showCard(result) {
-  infoKind.textContent = result.kind;
-  infoTitle.textContent = result.title;
+  currentCard = result;
   if (result.flag) {
     infoFlag.src = result.flag;
     infoFlag.alt = result.flagAlt || "";
@@ -238,27 +433,14 @@ function showCard(result) {
     infoFlag.alt = "";
     infoFlag.hidden = true;
   }
-  if (result.intro) {
-    infoIntro.textContent = result.intro;
-    infoIntroBlock.hidden = false;
-  } else {
-    infoIntro.textContent = "";
-    infoIntroBlock.hidden = true;
-  }
-  infoLines.replaceChildren();
-  for (const [label, value] of result.lines) {
-    const dt = document.createElement("dt");
-    dt.textContent = label;
-    const dd = document.createElement("dd");
-    dd.textContent = value;
-    infoLines.append(dt, dd);
-  }
-  infoText.textContent = result.text;
+  applyCardLanguage(currentLang);
   infoCard.hidden = false;
   view.selection = result.feature
     ? { geometry: result.feature.geometry }
     : { marker: result.marker };
   redrawOverlay();
+  updateSpeechButtons();
+  updateBackButton();
 }
 
 function setMode(mode) {
@@ -271,6 +453,7 @@ function setMode(mode) {
   natureLayers.hidden = mode !== "nature";
   adminLayers.hidden = mode !== "admin";
   hideCard();
+  refreshMarkers();
 }
 
 modeButtons.forEach((button) => {
@@ -284,12 +467,88 @@ layerInputs.forEach((input) => {
   });
 });
 
-provinceToggle.addEventListener("change", () => {
-  view.provinces = provinceToggle.checked;
-  hideCard();
-});
 
 infoClose.addEventListener("click", hideCard);
+infoBack.addEventListener("click", goBack);
+
+// 开关只控制地图上的标记点。
+animalDotsToggle.addEventListener("change", () => {
+  view.showAnimalDots = animalDotsToggle.checked;
+  refreshMarkers();
+});
+plantDotsToggle.addEventListener("change", () => {
+  view.showPlantDots = plantDotsToggle.checked;
+  refreshMarkers();
+});
+landmarkDotsToggle.addEventListener("change", () => {
+  view.showLandmarkDots = landmarkDotsToggle.checked;
+  refreshMarkers();
+});
+
+// 按钮只控制地球上弹出的图片卡片。
+function bindCardButton(button, key) {
+  button.addEventListener("click", () => {
+    view[key] = !view[key];
+    button.classList.toggle("is-active", view[key]);
+    button.setAttribute("aria-pressed", String(view[key]));
+    lastPopupKey = "";
+    // 不清空已显示的卡片：打开一类卡片时，另一类已经显示的卡片保持不变
+    updateRotationPopups();
+  });
+}
+bindCardButton(animalsCardToggle, "showAnimalCards");
+bindCardButton(plantsCardToggle, "showPlantCards");
+bindCardButton(landmarkCardToggle, "showLandmarkCards");
+
+speechButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!currentCard) return;
+    const langId = button.dataset.speech;
+    // 切换语言只改文字，并停掉正在进行的朗读，不自动开始新的朗读。
+    if (speech.getState().speaking) speech.stop();
+    if (currentLang !== langId) applyCardLanguage(langId);
+    updateSpeechButtons();
+  });
+});
+
+speakButton.addEventListener("click", () => {
+  if (!currentCard) return;
+  speech.toggle(currentLang);
+  updateSpeechButtons();
+});
+
+if (typeof speechSynthesis !== "undefined") {
+  speechSynthesis.addEventListener("voiceschanged", updateSpeechNote);
+}
+
+function renderControls() {
+  const preset = SPEED_PRESETS[clock.speed];
+  speedButtons.forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.speed === clock.speed);
+  });
+  pauseButton.textContent = clock.paused ? "▶" : "❚❚";
+  pauseButton.classList.toggle("is-paused", clock.paused);
+  statusText.textContent = `${preset.label} · ${clock.paused ? "已暂停" : "运行中"}`;
+}
+
+speedButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setSpeed(clock, button.dataset.speed);
+    renderControls();
+  });
+});
+
+pauseButton.addEventListener("click", () => {
+  setPaused(clock, !clock.paused);
+  renderControls();
+});
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  layoutCamera();
+});
 
 async function loadJson(url) {
   const response = await fetch(url);
@@ -305,7 +564,12 @@ async function loadGeoData() {
     rivers: "/data/rivers.json",
     roads: "/data/roads.json",
     forests: "/data/forests.json",
+    oceans: "/data/oceans.json",
     intros: "/data/intros.json",
+    introsLang: "/data/intros-lang.json",
+    species: "/data/species.json",
+    landmarks: "/data/landmarks.json",
+    countryAreas: "/data/country-areas.json",
   };
   const entries = await Promise.all(
     Object.entries(files).map(async ([key, url]) => {
@@ -319,8 +583,9 @@ async function loadGeoData() {
   );
   for (const [key, value] of entries) geoData[key] = value;
   if (dataReady()) {
-    layerStatus.textContent = "点一个地点，右侧显示介绍。";
+    layerStatus.textContent = "点一个地点看介绍；可打开动物 / 植物标记。";
     redrawOverlay();
+    refreshMarkers();
   } else {
     layerStatus.textContent = "地理数据加载失败";
   }
@@ -328,7 +593,696 @@ async function loadGeoData() {
 
 loadGeoData();
 
-// 点击和拖动要分开：按下后移动很少才算点击。
+infoFlag.classList.add("is-zoomable");
+infoFlag.title = "点击放大";
+infoFlag.addEventListener("click", () => {
+  if (infoFlag.hidden || !infoFlag.getAttribute("src")) return;
+  openImageViewer(infoFlag.getAttribute("src"), infoFlag.alt);
+});
+
+/** 地名专用投影：只要地点在地球正面就返回位置，直到转到背面才返回 null。 */
+function projectLabelLonLat(lon, lat) {
+  const v = lonLatToVector(lon, lat);
+  const world = earth.localToWorld(new THREE.Vector3(v.x, v.y, v.z));
+  const ndc = world.clone().project(camera);
+  if (ndc.z > 1 || ndc.z < -1) return null;
+  const d = camera.position.length();
+  if (d <= 1) return null;
+  // 轮廓处法线与相机方向的点积等于 1/d，小于它就是背面。
+  const facing = world.clone().normalize().dot(camera.position.clone().normalize());
+  if (facing < 1 / d) return null;
+  const rect = canvasRect();
+  return {
+    x: rect.left + (ndc.x * 0.5 + 0.5) * rect.width,
+    y: rect.top + (-ndc.y * 0.5 + 0.5) * rect.height,
+  };
+}
+
+function projectLonLat(lon, lat) {
+  const v = lonLatToVector(lon, lat);
+  const local = new THREE.Vector3(v.x, v.y, v.z);
+  const world = earth.localToWorld(local.clone());
+  const camDir = world.clone().sub(camera.position).normalize();
+  const toPoint = world.clone().sub(camera.position);
+  // 背面不显示
+  const facing = world.clone().normalize().dot(camera.position.clone().normalize()) > -0.05
+    ? world.clone().normalize().dot(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(-1))
+    : -1;
+  const ndc = world.clone().project(camera);
+  if (ndc.z > 1 || ndc.z < -1) return null;
+  // 用点积判断是否朝向相机
+  const normal = world.clone().normalize();
+  const viewDir = camera.position.clone().normalize();
+  if (normal.dot(viewDir) < 0.12) return null;
+  const rect = canvasRect();
+  return {
+    x: rect.left + (ndc.x * 0.5 + 0.5) * rect.width,
+    y: rect.top + (-ndc.y * 0.5 + 0.5) * rect.height,
+  };
+}
+
+function refreshMarkers() {
+  markerLayer.replaceChildren();
+  const speciesList = geoData.species?.species || [];
+  const points = [];
+  if (view.mode === "nature") {
+    if (view.showAnimalDots) points.push(...markerPoints(speciesList, "animal"));
+    if (view.showPlantDots) points.push(...markerPoints(speciesList, "plant"));
+  } else if (view.mode === "admin" && view.showLandmarkDots) {
+    const landmarks = geoData.landmarks?.landmarks || geoData.landmarks || [];
+    points.push(...landmarkPoints(landmarks).filter((p) => p.lon !== undefined));
+  }
+  markerLayer.dataset.count = String(points.length);
+  for (const point of points) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "globe-marker " + (point.kind === "landmark" ? "is-landmark" : point.kind === "plant" ? "is-plant" : "is-animal");
+    el.title = point.kind === "landmark" ? point.landmark.names.zh : point.species.names.zh;
+    el.dataset.lon = String(point.lon);
+    el.dataset.lat = String(point.lat);
+    el.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (point.kind === "landmark") showCard(describeLandmark(point.landmark, clock.simulatedTimeMs));
+      else showCard(describeSpecies(point.species, point.lon, point.lat, clock.simulatedTimeMs));
+    });
+    markerLayer.append(el);
+  }
+  layoutMarkers();
+}
+
+let globeLabelEls = [];
+let globeLabelGeneration = 0;
+// 名称尺寸只随字号变化，拖动地球时字号不变。缓存后不必每帧读取 offsetWidth，避免强制重新布局。
+const labelSizeCache = new WeakMap();
+function cachedLabelSize(el, fontPx) {
+  const key = fontPx.toFixed(2);
+  const cached = labelSizeCache.get(el);
+  if (cached && cached.key === key) return cached;
+  const box = { key, w: el.offsetWidth, h: el.offsetHeight || fontPx };
+  labelSizeCache.set(el, box);
+  return box;
+}
+// 名称重叠按经纬度判断，拖动地球不会改变结果。缩放不变时直接沿用上一帧的隐藏结果。
+let countryOverlapCache = { key: "", hidden: null };
+let natureOverlapCache = { key: "", hidden: null };
+function overlapHidden(cache, key, compute) {
+  if (cache.hidden && cache.key === key) return cache.hidden;
+  const hidden = compute();
+  cache.key = key;
+  cache.hidden = hidden;
+  return hidden;
+}
+function setStyle(el, prop, value) {
+  if (el.style[prop] !== value) el.style[prop] = value;
+}
+
+/** 按当前图层重建屏幕上的地名文字。 */
+function rebuildGlobeLabels() {
+  labelLayer.replaceChildren();
+  globeLabelGeneration++;
+  countryOverlapCache = { key: "", hidden: null };
+  natureOverlapCache = { key: "", hidden: null };
+  globeLabelEls = getOverlayLabels().map((label) => {
+    const el = document.createElement("span");
+    el.className = "globe-label";
+    el.textContent = label.text;
+    el.dataset.lon = String(label.lon);
+    el.dataset.lat = String(label.lat);
+    el.dataset.size = String(label.size);
+    if (label.baseSize) el.dataset.baseSize = String(label.baseSize);
+    el.style.color = label.color;
+    const haloWidth = label.halo ? Math.max(4, label.size / 4.5) : 0;
+    el.dataset.halo = label.halo || "";
+    el.dataset.haloWidth = String(haloWidth);
+    el.dataset.kind = label.kind || "";
+    if (label.tier) el.dataset.tier = String(label.tier);
+    if (label.kind) el.classList.add("is-" + label.kind);
+    if (label.dir) {
+      el.dataset.dir = label.dir.map(([lon, lat]) => lon.toFixed(3) + "," + lat.toFixed(3)).join(";");
+    }
+    if (label.country) {
+      el.dataset.country = "1";
+      el.dataset.area = String(label.area);
+      el.dataset.spanW = String(label.spanW);
+      el.dataset.spanH = String(label.spanH);
+    }
+    labelLayer.append(el);
+    return el;
+  });
+  layoutGlobeLabels();
+}
+
+/**
+ * 地名固定在所属经纬度上，随地球转动。
+ * 字号按当前地球在屏幕上的大小换算，地球放大时名称变大，缩小时名称变小。
+ */
+function globeScreenCenter() {
+  const rect = canvasRect();
+  const center = new THREE.Vector3(0, 0, 0).project(camera);
+  return {
+    x: rect.left + (center.x * 0.5 + 0.5) * rect.width,
+    y: rect.top + (-center.y * 0.5 + 0.5) * rect.height,
+  };
+}
+
+function labelNearLimb(pos) {
+  const radius = globeScreenRadius();
+  if (!(radius > 0)) return false;
+  const center = globeScreenCenter();
+  const dist = Math.hypot(pos.x - center.x, pos.y - center.y);
+  // 离屏幕球心超过半径的 82% 时，地点已经靠近轮廓，名称不再显示。
+  return dist > radius * 0.82;
+}
+
+function clipLabelsToGlobe() {
+  const radius = globeScreenRadius();
+  if (!(radius > 0)) return;
+  const center = globeScreenCenter();
+  const rect = labelLayer.getBoundingClientRect();
+  labelLayer.style.clipPath = "circle(" + radius.toFixed(1) + "px at " + (center.x - rect.left).toFixed(1) + "px " + (center.y - rect.top).toFixed(1) + "px)";
+}
+
+function layoutGlobeLabels() {
+  clipLabelsToGlobe();
+  earth.updateMatrixWorld();
+  camera.updateMatrixWorld();
+  if (!globeLabelEls.length) return;
+  const radius = globeScreenRadius();
+  if (!defaultGlobeRadius && radius > 0) defaultGlobeRadius = radius;
+  const base = defaultGlobeRadius || radius;
+  const current = radius || base;
+  // 贴图宽 4096 像素对应一整圈，球心附近每个贴图像素约占当前屏幕半径 * 2π / 4096。
+  const pxPerTexturePx = (current * Math.PI * 2) / OVERLAY_WIDTH;
+  const zoom = base > 0 ? current / base : 1;
+  // 自然地名分级：缩小只显示第 1 级，默认（中等）显示到第 2 级，放大后显示全部。
+  const maxTier = zoom < 0.85 ? 1 : zoom < 1.25 ? 2 : 3;
+  const degToPx = (current * Math.PI) / 180;
+  const shown = [];
+  const natureShown = [];
+  for (const el of globeLabelEls) {
+    const lon = Number(el.dataset.lon);
+    const lat = Number(el.dataset.lat);
+    const pos = projectLabelLonLat(lon, lat);
+    if (!pos) {
+      setStyle(el, "display", "none");
+      continue;
+    }
+    // 地点在正面就一直显示，靠近边缘也不因为转动而隐藏。伸出地球轮廓的部分由文字层裁掉。
+    const tier = Number(el.dataset.tier || 0);
+    if (tier && tier > maxTier) {
+      setStyle(el, "display", "none");
+      continue;
+    }
+    const size = Number(el.dataset.size);
+    const fontPx = size * pxPerTexturePx;
+    const haloPx = Math.max(1, (Number(el.dataset.haloWidth) * pxPerTexturePx) / 2);
+    setStyle(el, "display", "block");
+    setStyle(el, "left", pos.x + "px");
+    setStyle(el, "top", pos.y + "px");
+    setStyle(el, "fontSize", fontPx.toFixed(2) + "px");
+    setStyle(el, "webkitTextStroke", el.dataset.halo ? haloPx.toFixed(2) + "px " + el.dataset.halo : "0px transparent");
+    setStyle(el, "paintOrder", "stroke fill");
+    const angle = labelScreenAngle(el);
+    setStyle(el, "transform", "translate(-50%, -50%) " + labelSurfaceTransform(el, lon, lat));
+    if (!el.dataset.country) {
+      const measured = cachedLabelSize(el, fontPx);
+      let textW = measured.w;
+      let textH = measured.h;
+      if (angle) {
+        const rad = (angle * Math.PI) / 180;
+        const w0 = textW;
+        const h0 = textH;
+        textW = Math.abs(w0 * Math.cos(rad)) + Math.abs(h0 * Math.sin(rad));
+        textH = Math.abs(w0 * Math.sin(rad)) + Math.abs(h0 * Math.cos(rad));
+      }
+      const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" ? 1 : 0;
+      natureShown.push({ el, pos, w: textW, h: textH, size, tier: tier || 3, rank: kindRank });
+    }
+    if (el.dataset.country) {
+      const measured = cachedLabelSize(el, fontPx);
+      const textW = measured.w;
+      const textH = measured.h;
+      // 名称和国土都随地球缩放，两者比例不变。
+      // 名称宽于国家宽度的若干倍时，默认和缩小视角隐藏；放大后只要不和别的国家名重叠就显示。
+      const latRad = (lat * Math.PI) / 180;
+      const spanW = Number(el.dataset.spanW) * Math.cos(latRad) * degToPx;
+      const spanH = Number(el.dataset.spanH) * degToPx;
+      // 名称本身随地球缩放，但“装不装得下”按默认视角的字号衡量，
+      // 这样缩小后小国家名称仍会因为相对国土太大而隐藏，和之前的判断一致。
+      const defaultSizeFactor = current > 0 ? base / current : 1;
+      // 小国家的字已经按面积缩小，但“装不装得下”仍按缩小前的字号衡量，缩小后小国家名称照旧隐藏。
+      const shrink = el.dataset.baseSize ? Number(el.dataset.baseSize) / size : 1;
+      const fits = textW * shrink * defaultSizeFactor <= spanW * 3.2 && textH * shrink * defaultSizeFactor <= spanH * 3.4;
+      // 小国名称可以宽于国家本身。放大后国家间距变大，只要不和已显示的国家名称重叠就可以显示。
+      // 默认视角和缩小后仍要求名称相对国家足够小，避免小国名重新挤在一起。
+      const zoomedIn = defaultGlobeRadius > 0 && current > defaultGlobeRadius * 1.12;
+      if (!fits && !zoomedIn) {
+        setStyle(el, "display", "none");
+        continue;
+      }
+      shown.push({ el, pos, area: Number(el.dataset.area), w: textW, h: textH });
+    }
+  }
+  // 国家名称互相重叠时，保留国土更大的那个。
+  // 重叠按球面角度计算，再乘当前地球半径换成像素：放大后间距变大，名称才会分开；
+  // 转动地球不改变两点之间的角度，所以名称不会因为转动而忽隐忽现。
+  shown.sort((a, b) => b.area - a.area);
+  // 放大后小国家名称要能显示（包括卢森堡），这时不再按重叠隐藏国家名称。是否放大只看缩放，不看转动。
+  const countriesZoomedIn = defaultGlobeRadius > 0 && current > defaultGlobeRadius * 1.12;
+  if (!countriesZoomedIn) {
+    const hidden = overlapHidden(countryOverlapCache, current.toFixed(2) + "|" + globeLabelGeneration, () =>
+      hideStableOverlaps(shown, current, 0, 0, countryCompetitors(pxPerTexturePx, maxTier)),
+    );
+    for (const item of shown) if (hidden.has(item.el)) setStyle(item.el, "display", "none");
+  }
+  // 文字框按留白后的框判断重叠。先保留级别更高的名称，同级保留字号更大的，不移动位置。
+  natureShown.sort((a, b) => a.tier - b.tier || a.rank - b.rank || b.size - a.size || b.w - a.w);
+  const naturePlaced = [];
+  // 留白跟着地球缩放，缩小时不会因为固定留白把著名河流的名称挤掉。
+  const naturePadX = 3 * Math.min(1, zoom);
+  const naturePadY = 4.5 * Math.min(1, zoom);
+  {
+    const hidden = overlapHidden(natureOverlapCache, current.toFixed(2) + "|" + maxTier + "|" + globeLabelGeneration, () =>
+      hideStableOverlaps(natureShown, current, naturePadX, naturePadY, natureCompetitors(pxPerTexturePx, maxTier)),
+    );
+    for (const item of natureShown) if (hidden.has(item.el)) setStyle(item.el, "display", "none");
+  }
+}
+
+
+/** 估算名称文字框大小。背面的名称没有布局尺寸，用字数和字号估算，这样重叠判断不依赖它是否转到正面。 */
+function estimatedLabelBox(el, pxPerTexturePx) {
+  const fontPx = Number(el.dataset.size) * pxPerTexturePx;
+  const chars = [...el.textContent].length;
+  return { w: chars * fontPx * 1.02, h: fontPx * 1.15 };
+}
+
+function countryCompetitors(pxPerTexturePx, maxTier) {
+  const items = [];
+  for (const el of globeLabelEls) {
+    if (!el.dataset.country) continue;
+    const box = estimatedLabelBox(el, pxPerTexturePx);
+    items.push({ el, area: Number(el.dataset.area), ...box });
+  }
+  items.sort((a, b) => b.area - a.area);
+  return items;
+}
+
+function natureCompetitors(pxPerTexturePx, maxTier) {
+  const items = [];
+  for (const el of globeLabelEls) {
+    if (el.dataset.country) continue;
+    const tier = Number(el.dataset.tier || 0);
+    if (tier && tier > maxTier) continue;
+    const size = Number(el.dataset.size);
+    const box = estimatedLabelBox(el, pxPerTexturePx);
+    const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" ? 1 : 0;
+    items.push({ el, size, tier: tier || 3, rank: kindRank, ...box });
+  }
+  items.sort((a, b) => a.tier - b.tier || a.rank - b.rank || b.size - a.size || b.w - a.w);
+  return items;
+}
+
+/**
+ * 重叠按经纬度上的位置判断，不看屏幕位置，所以转动地球不会让名称忽隐忽现。
+ * 参与比较的包括背面的名称，避免旁边的名称转到背面时，被它挡住的名称突然出现。
+ * 放大后地球半径变大，同样的经纬度间距对应更多像素，原本重叠的名称会分开。
+ */
+function hideStableOverlaps(visible, radius, padX, padY, competitors) {
+  if (!(radius > 0)) return;
+  const degToPx = (radius * Math.PI) / 180;
+  const kept = [];
+  const hidden = new Set();
+  for (const item of competitors) {
+    const lon = Number(item.el.dataset.lon);
+    const lat = Number(item.el.dataset.lat);
+    const cos = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    const box = {
+      x0: lon - (item.w / 2 + padX) / (degToPx * cos),
+      x1: lon + (item.w / 2 + padX) / (degToPx * cos),
+      y0: lat - (item.h / 2 + padY) / degToPx,
+      y1: lat + (item.h / 2 + padY) / degToPx,
+    };
+    const hit = kept.some((p) => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0);
+    if (hit) hidden.add(item.el);
+    else kept.push(box);
+  }
+  return hidden;
+}
+
+/** 把地名放进所在位置的地球切平面：普通名称沿东西方向，山脉和河流沿各自走向。 */
+function labelSurfaceTransform(el, lon, lat) {
+  const worldPoint = (a, b) => {
+    const v = lonLatToVector(a, b);
+    return earth.localToWorld(new THREE.Vector3(v.x, v.y, v.z));
+  };
+  const normal = worldPoint(lon, lat).normalize();
+  const east =
+    worldPoint(lon + 0.1, lat)
+      .sub(worldPoint(lon - 0.1, lat));
+  east.addScaledVector(normal, -east.dot(normal)).normalize();
+  let right = east.clone();
+
+  if (el.dataset.dir) {
+    const pts = el.dataset.dir.split(";").map((s) => s.split(",").map(Number));
+    if (pts.length === 2) {
+      let lon0 = pts[0][0];
+      let lon1 = pts[1][0];
+      if (lon1 - lon0 > 180) lon1 -= 360;
+      if (lon1 - lon0 < -180) lon1 += 360;
+      const dir = worldPoint(lon1, pts[1][1]).sub(worldPoint(lon0, pts[0][1]));
+      dir.addScaledVector(normal, -dir.dot(normal));
+      if (dir.lengthSq() > 1e-10) right = dir.normalize();
+    }
+  }
+
+  const toCss = (v) => {
+    const c = v.clone().transformDirection(camera.matrixWorldInverse);
+    return new THREE.Vector3(c.x, -c.y, c.z);
+  };
+  let u = toCss(right);
+  const n = toCss(normal);
+  // 山脉、河流名称保持正向，不倒着写。
+  if (el.dataset.dir && u.x < 0) u.negate();
+  // 在 CSS 坐标中，向上为 -y；下方方向由法线和文字方向确定，避免文字镜像。
+  // 这里先转回相机坐标求北方，再换算成 CSS 坐标。
+  const rightCamera = new THREE.Vector3(u.x, -u.y, u.z);
+  const normalCamera = new THREE.Vector3(n.x, -n.y, n.z);
+  const north = new THREE.Vector3().crossVectors(normalCamera, rightCamera).normalize();
+  const down = new THREE.Vector3(-north.x, north.y, -north.z);
+  // CSS 的 translate() 需要和 3D 矩阵一起使用；加一个很弱的透视让外侧略微收小。
+  const values = [
+    u.x, u.y, u.z, 0,
+    down.x, down.y, down.z, 0,
+    n.x, n.y, n.z, 0,
+    0, 0, 0, 1,
+  ];
+  return "matrix3d(" + values.map((v) => +v.toFixed(5)).join(",") + ")";
+}
+
+/** 名称沿线方向在屏幕上的角度（度）。没有方向或接近水平时返回 0；文字保持正向，不倒着写。 */
+function labelScreenAngle(el) {
+  if (!el.dataset.dir) return 0;
+  const pts = el.dataset.dir.split(";").map((s) => s.split(",").map(Number));
+  if (pts.length !== 2) return 0;
+  const a = projectLabelLonLat(pts[0][0], pts[0][1]);
+  const b = projectLabelLonLat(pts[1][0], pts[1][1]);
+  if (!a || !b) return 0;
+  let deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  if (deg > 90) deg -= 180;
+  if (deg < -90) deg += 180;
+  return Math.abs(deg) < 4 ? 0 : deg;
+}
+
+function layoutMarkers() {
+  for (const el of markerLayer.children) {
+    const lon = Number(el.dataset.lon);
+    const lat = Number(el.dataset.lat);
+    const pos = projectLonLat(lon, lat);
+    if (!pos) {
+      el.style.display = "none";
+      continue;
+    }
+    el.style.display = "block";
+    el.style.left = `${pos.x}px`;
+    el.style.top = `${pos.y}px`;
+  }
+}
+
+function clearPopups() {
+  popupLayer.replaceChildren();
+  activePopups = [];
+  lastPopupKey = "";
+}
+
+const MAX_ROTATION_POPUPS = 10;
+// 朝向相机的程度：1 为正对屏幕中心，越小越靠近地球边缘
+const FRONT_FACING_MIN = 0.45;
+
+function facingCamera(lon, lat) {
+  const v = lonLatToVector(lon, lat);
+  const world = earth.localToWorld(new THREE.Vector3(v.x, v.y, v.z));
+  return world.clone().normalize().dot(camera.position.clone().normalize());
+}
+
+/** 当前模式下，地球上可以弹出的动物、植物或地标位置。 */
+function rotationPopupCandidates() {
+  const items = [];
+  if (view.mode === "nature") {
+    const speciesList = (geoData.species?.species || []).filter(
+      (sp) => (sp.kind === "plant" ? view.showPlantCards : view.showAnimalCards),
+    );
+    for (const sp of speciesList) {
+      (sp.coords || []).forEach(([lon, lat], index) => {
+        items.push({
+          id: sp.id,
+          entityId: sp.id,
+          group: sp.kind === "plant" ? "plant" : "animal",
+          species: sp,
+          lon,
+          lat,
+          image: sp.image,
+          label: sp.names?.[currentLang] || sp.names?.zh || "",
+        });
+      });
+    }
+  } else if (view.mode === "admin" && view.showLandmarkCards) {
+    const landmarks = geoData.landmarks?.landmarks || geoData.landmarks || [];
+    for (const lm of landmarks) {
+      if (!lm.coords) continue;
+      items.push({
+        id: lm.id,
+        entityId: lm.id,
+        group: "landmark",
+        landmark: lm,
+        lon: lm.coords[0],
+        lat: lm.coords[1],
+        image: lm.image,
+        label: lm.names?.[currentLang] || lm.names?.zh || "",
+      });
+    }
+  }
+  return items;
+}
+
+/**
+ * 地球转到某处时，正面可见的当地动物、植物或地标从小到大弹出。
+ * 不需要点击；最多同时显示几个，避免盖住地球。
+ */
+function updateRotationPopups() {
+  if (!earth.visible || !dataReady()) return;
+  const visible = [];
+  const activeBefore = new Map(activePopups.map((p) => [p.id, p]));
+  for (const item of rotationPopupCandidates()) {
+    const facing = facingCamera(item.lon, item.lat);
+    // 已显示的卡片也用同一个正面阈值：转到边缘就收起，把位置让给现在靠近中心的卡片
+    if (facing < FRONT_FACING_MIN) continue;
+    const pos = projectLonLat(item.lon, item.lat);
+    if (!pos) continue;
+    visible.push({ ...item, facing, pos });
+  }
+  // 已经显示的卡片尽量保留：同一物种有多个地点时，继续用原来的地点，
+  // 不因为另一个地点此刻更朝向镜头就跳过去；已显示的卡片只要仍在正面就继续保留，
+  // 只有空位才补新的卡片。这样转动时卡片不会来回跳动、反复重新弹出。
+  const activeById = new Map(activePopups.map((p) => [p.id, p]));
+  const byEntity = new Map();
+  for (const item of visible) {
+    const key = item.entityId || item.id;
+    const list = byEntity.get(key) || [];
+    list.push(item);
+    byEntity.set(key, list);
+  }
+  const stable = [];
+  for (const list of byEntity.values()) {
+    const prev = activeById.get(list[0].id);
+    if (prev) {
+      // 原来的地点已转到背面：直接收起这张卡片，不挪到该物种的另一个地点
+      const same = list.find((c) => Math.abs(c.lon - prev.lon) < 1e-6 && Math.abs(c.lat - prev.lat) < 1e-6);
+      if (same) stable.push(same);
+      continue;
+    }
+    stable.push(list.reduce((a, b) => (b.facing > a.facing ? b : a)));
+  }
+  const nowMs = performance.now();
+  // 不因为卡片之前已经显示就优先保留。每一类都按朝向镜头的程度排序，
+  // 靠近当前中心的卡片优先；转到边缘的卡片即使之前显示过，也会让位给中心的卡片。
+  const ranked = stable
+    .filter((c) => activeById.has(c.id) || !popupRemovedAt.has(c.id) || nowMs - popupRemovedAt.get(c.id) > POPUP_REAPPEAR_DELAY_MS)
+    .sort((a, b) => b.facing - a.facing || String(a.id).localeCompare(String(b.id)));
+  // 动物、植物、人文景观各自最多 10 张，互相不占名额；
+  // 280 公里内只留一张的规则也只在同一类里比较，打开植物不会挤掉附近的动物。
+  const chosen = [];
+  const groupCount = new Map();
+  for (const item of ranked) {
+    const group = item.group || "landmark";
+    if ((groupCount.get(group) || 0) >= MAX_ROTATION_POPUPS) continue;
+    if (chosen.some((c) => (c.entityId || c.id) === (item.entityId || item.id))) continue;
+    if (chosen.some((other) => (other.group || "landmark") === group && haversineKm(other.lon, other.lat, item.lon, item.lat) < 280)) continue;
+    chosen.push(item);
+    groupCount.set(group, (groupCount.get(group) || 0) + 1);
+  }
+  const key = view.mode + "|" + currentLang + "|" + chosen.map((c) => c.id).join(",");
+  if (key !== lastPopupKey) {
+    const previous = new Map(activePopups.map((p) => [p.id, p]));
+    const next = [];
+    for (const item of chosen) {
+      const existing = previous.get(item.id);
+      if (existing) {
+        previous.delete(item.id);
+        existing.lon = item.lon;
+        existing.lat = item.lat;
+        const existingLabel = existing.el.querySelector(".popup-label");
+        if (existingLabel.textContent !== item.label) {
+          existingLabel.textContent = item.label;
+          existing.el.querySelector("img").alt = item.label;
+        }
+        existing.species = item.species;
+        existing.landmark = item.landmark;
+        next.push(existing);
+        continue;
+      }
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "globe-popup";
+      el.dataset.popupId = item.id;
+      el.addEventListener("pointerdown", (event) => event.stopPropagation());
+      // 卡片重叠时，鼠标移到或键盘聚焦到某一张卡片，就把它提到最上层；离开后恢复原来的层级。
+      const raisePopup = () => { el.style.zIndex = "10"; };
+      const restorePopup = () => { el.style.zIndex = ""; };
+      el.addEventListener("pointerenter", raisePopup);
+      el.addEventListener("pointerleave", restorePopup);
+      el.addEventListener("focus", raisePopup);
+      el.addEventListener("blur", restorePopup);
+      el.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const popup = activePopups.find((p) => p.id === item.id);
+        if (!popup) return;
+        if (popup.species) openDetail(describeSpecies(popup.species, popup.lon, popup.lat, clock.simulatedTimeMs));
+        else if (popup.landmark) openDetail(describeLandmark(popup.landmark, clock.simulatedTimeMs));
+      });
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.label;
+      const label = document.createElement("div");
+      label.className = "popup-label";
+      label.textContent = item.label;
+      el.append(img, label);
+      popupLayer.append(el);
+      next.push({
+        id: item.id,
+        el,
+        lon: item.lon,
+        lat: item.lat,
+        species: item.species,
+        landmark: item.landmark,
+        order: popupSequence++,
+      });
+    }
+    for (const leftover of previous.values()) {
+      leftover.el.remove();
+      popupRemovedAt.set(leftover.id, performance.now());
+    }
+    activePopups = next;
+    lastPopupKey = key;
+  }
+  layoutPopups();
+}
+
+let defaultGlobeRadius = 0;
+
+/** 地球轮廓在屏幕上的半径（像素），随放大缩小变化。 */
+function globeScreenRadius() {
+  const rect = canvasRect();
+  const d = camera.position.length();
+  if (d <= 1) return 0;
+  const axis = camera.position.clone().normalize();
+  let side = new THREE.Vector3().crossVectors(axis, new THREE.Vector3(0, 1, 0));
+  if (side.lengthSq() < 1e-6) side = new THREE.Vector3(1, 0, 0);
+  side.normalize();
+  // 切点处，球心到切点的连线与相机方向的夹角余弦为 1/d
+  const cosA = 1 / d;
+  const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+  const limb = axis.multiplyScalar(cosA).add(side.multiplyScalar(sinA));
+  const center = new THREE.Vector3(0, 0, 0).project(camera);
+  const edge = limb.project(camera);
+  return Math.hypot(((edge.x - center.x) * rect.width) / 2, ((edge.y - center.y) * rect.height) / 2);
+}
+
+/** 动物卡片的角度与所在位置的地球表面一致：正对镜头时不倾斜，越靠近边缘倾斜越大。 */
+function animalCardTilt(lon, lat) {
+  const v = lonLatToVector(lon, lat);
+  const world = earth.localToWorld(new THREE.Vector3(v.x, v.y, v.z));
+  camera.updateMatrixWorld();
+  const n = world.normalize().transformDirection(camera.matrixWorldInverse);
+  // 相机坐标 y 向上，CSS 坐标 y 向下。
+  const x = n.x;
+  const y = -n.y;
+  const z = n.z;
+  const len = Math.hypot(x, y);
+  if (len < 1e-4) return "rotate(0deg)";
+  const angle = (Math.atan2(len, z) * 180) / Math.PI;
+  // 旋转轴为屏幕正前方 (0, 0, 1) 与表面法线的叉积，使卡片外侧远离镜头。
+  return `perspective(600px) rotate3d(${(-y / len).toFixed(4)}, ${(x / len).toFixed(4)}, 0, ${angle.toFixed(2)}deg)`;
+}
+
+function layoutPopups() {
+  const items = [];
+  const radius = globeScreenRadius();
+  if (!defaultGlobeRadius && radius > 0) defaultGlobeRadius = radius;
+  // 缩小时弹窗跟着地球一起变小，卡片底部仍贴在原来的地点上。
+  // 卡片和卡片上的文字不随缩放改变大小。
+  const scale = 1;
+  const top = document.querySelector(".top-bar").getBoundingClientRect().bottom;
+  const controlsTop = document.querySelector(".controls").getBoundingClientRect().top;
+  const viewRect = canvasRect();
+  // 按出现顺序放置，已有弹窗尽量保持原来的位置。
+  const ordered = [...activePopups].sort((a, b) => a.order - b.order);
+  for (const popup of ordered) {
+    const pos = projectLonLat(popup.lon, popup.lat);
+    popup.el.style.scale = String(scale);
+    const offscreen =
+      !pos ||
+      pos.x < viewRect.left ||
+      pos.x > viewRect.right ||
+      pos.y < top ||
+      pos.y > controlsTop;
+    if (offscreen) {
+      popup.el.style.visibility = "hidden";
+      popup.el.style.pointerEvents = "none";
+      continue;
+    }
+    popup.el.style.visibility = "visible";
+    popup.el.style.pointerEvents = "auto";
+    if (popup.species && popup.species.kind !== "plant") {
+      popup.el.style.setProperty("--popup-tilt", animalCardTilt(popup.lon, popup.lat));
+    }
+    popup.el.style.left = pos.x + "px";
+    popup.el.style.top = pos.y + "px";
+    const width = popup.el.offsetWidth;
+    const height = popup.el.offsetHeight;
+    const visualW = width * scale;
+    const visualH = height * scale;
+    const layoutLeft = pos.x - 36;
+    const layoutTop = pos.y - 80;
+    items.push({
+      id: popup.id,
+      x: layoutLeft + width / 2 - visualW / 2,
+      y: layoutTop + height - visualH,
+      width: visualW,
+      height: visualH,
+      anchorX: pos.x,
+      anchorY: pos.y,
+    });
+  }
+  // 卡片固定在所属地点上方，不为了避开重叠而移开，也不因为重叠而隐藏，
+  // 这样位置始终对应真实地点，转动时也不会因为重新排布而跳动。
+  for (const item of items) {
+    const popup = activePopups.find((p) => p.id === item.id);
+    popup.offset = { dx: 0, dy: 0 };
+    popup.el.style.translate = "0px 0px";
+  }
+}
+
 const raycaster = new THREE.Raycaster();
 const pointerDown = { x: 0, y: 0, time: 0 };
 
@@ -343,7 +1297,7 @@ canvas.addEventListener("pointerup", (event) => {
   if (moved > 6 || performance.now() - pointerDown.time > 600) return;
   if (!earth.visible || !dataReady()) return;
 
-  const rect = canvas.getBoundingClientRect();
+  const rect = canvasRect();
   const ndc = new THREE.Vector2(
     ((event.clientX - rect.left) / rect.width) * 2 - 1,
     -((event.clientY - rect.top) / rect.height) * 2 + 1,
@@ -352,35 +1306,45 @@ canvas.addEventListener("pointerup", (event) => {
   const hit = raycaster.intersectObject(earth, false)[0];
   if (!hit) return;
 
-  // 交点转回地球自身坐标，再换成经纬度
   const local = earth.worldToLocal(hit.point.clone());
   const { lon, lat } = vectorToLonLat(local.x, local.y, local.z);
   const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
+  previousCard = null;
   const result =
     view.mode === "admin"
-      ? describeAdmin(geoData, view.provinces, lon, lat, helpers)
-      : describeNature(geoData, view.layers, lon, lat, helpers);
+      ? describeAdmin(geoData, view.provinces, lon, lat, helpers, clock.simulatedTimeMs)
+      : describeNature(geoData, view.layers, lon, lat, helpers, clock.simulatedTimeMs);
+  // 自然地理里点到海洋或没有标注的陆地时不选中，也不改变当前卡片。
+  if (view.mode === "nature" && (!result.feature || result.kind === "海洋" || result.kind === "海")) return;
   showCard(result);
 });
 
 let lastNow = performance.now();
 
+let cachedCanvasRect = null;
+function canvasRect() {
+  if (!cachedCanvasRect) cachedCanvasRect = canvas.getBoundingClientRect();
+  return cachedCanvasRect;
+}
+
 function frame(now) {
+  cachedCanvasRect = null;
   const realDeltaMs = now - lastNow;
   lastNow = now;
 
-  // 先推进时钟，再用模拟时间算出地球朝向
   tickClock(clock, realDeltaMs);
   earth.rotation.y = earthRotationY(clock);
   const sun = sunWorldDirection(clock.simulatedTimeMs, earth.rotation.y);
   sunDirection.set(sun.x, sun.y, sun.z);
 
   controls.update();
+  layoutMarkers();
+  layoutGlobeLabels();
+  updateRotationPopups();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
 
-/** 贴图就绪后再显示地球，并开始动画 */
 function startEarth(texture) {
   texture.colorSpace = THREE.SRGBColorSpace;
   earth.material.map = texture;
@@ -405,3 +1369,30 @@ new THREE.TextureLoader().load(
     loadingText.textContent = "地球贴图加载失败";
   },
 );
+
+
+window.__earthDebug = {
+  showNature(lon, lat) {
+    const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
+    const result = describeNature(geoData, view.layers, lon, lat, helpers, clock.simulatedTimeMs);
+    showCard(result);
+    return result.title;
+  },
+  showAdmin(lon, lat, provinces = false) {
+    view.provinces = provinces;
+    const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
+    const result = describeAdmin(geoData, provinces, lon, lat, helpers, clock.simulatedTimeMs);
+    showCard(result);
+    return result.title;
+  },
+  project(lon, lat) {
+    return projectLonLat(lon, lat);
+  },
+  setAnimals(on) {
+    view.showAnimalDots = Boolean(on);
+    animalDotsToggle.checked = view.showAnimalDots;
+    refreshMarkers();
+  },
+  setMode,
+};
+

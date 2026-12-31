@@ -1,0 +1,1702 @@
+{
+  "landmarks": [
+    {
+      "id": "great-wall",
+      "country": "CHN",
+      "names": {
+        "zh": "长城",
+        "yue": "長城",
+        "en": "Great Wall"
+      },
+      "kind": "landmark",
+      "image": "/media/great-wall.jpg",
+      "coords": [
+        116.57,
+        40.43
+      ],
+      "text": {
+        "zh": "长城是中国古代的防御工程，东起山海关，西至嘉峪关，是世界文化遗产。",
+        "yue": "長城係中國古代嘅防禦工程，東起山海關，西至嘉峪關，係世界文化遺產。",
+        "en": "The Great Wall is an ancient Chinese defense work and a World Heritage Site."
+      }
+    },
+    {
+      "id": "forbidden-city",
+      "country": "CHN",
+      "names": {
+        "zh": "故宫",
+        "yue": "故宮",
+        "en": "Forbidden City"
+      },
+      "kind": "cultural",
+      "image": "/media/forbidden-city.jpg",
+      "coords": [
+        116.397,
+        39.916
+      ],
+      "text": {
+        "zh": "北京故宫是明清两代的皇宫，保存了大量宫殿建筑，现为故宫博物院。",
+        "yue": "北京故宮係明清兩代嘅皇宮，保存咗大量宮殿建築，而家係故宮博物院。",
+        "en": "The Forbidden City in Beijing was the imperial palace of the Ming and Qing dynasties."
+      }
+    },
+    {
+      "id": "west-lake",
+      "country": "CHN",
+      "names": {
+        "zh": "杭州西湖",
+        "yue": "杭州西湖",
+        "en": "West Lake"
+      },
+      "kind": "scenic",
+      "image": "/media/west-lake.jpg",
+      "coords": [
+        120.14,
+        30.24
+      ],
+      "text": {
+        "zh": "西湖位于浙江杭州，湖光山色与园林古迹交融，是著名的风景名胜区。",
+        "yue": "西湖喺浙江杭州，湖光山色同園林古迹交融，係出名嘅風景名勝區。",
+        "en": "West Lake in Hangzhou is a famous scenic area of water, hills and historic gardens."
+      }
+    },
+    {
+      "id": "eiffel-tower",
+      "country": "FRA",
+      "names": {
+        "zh": "埃菲尔铁塔",
+        "yue": "埃菲爾鐵塔",
+        "en": "Eiffel Tower"
+      },
+      "kind": "landmark",
+      "image": "/media/eiffel-tower.jpg",
+      "coords": [
+        2.2945,
+        48.8584
+      ],
+      "text": {
+        "zh": "埃菲尔铁塔位于法国巴黎，建于1889年，是巴黎最知名的地标之一。",
+        "yue": "埃菲爾鐵塔喺法國巴黎，建於1889年，係巴黎最出名嘅地標之一。",
+        "en": "The Eiffel Tower in Paris was built in 1889 and is one of the city's best-known landmarks."
+      },
+      "provinces": [
+        "Paris"
+      ]
+    },
+    {
+      "id": "pyramids-giza",
+      "country": "EGY",
+      "names": {
+        "zh": "吉萨金字塔",
+        "yue": "吉薩金字塔",
+        "en": "Pyramids of Giza"
+      },
+      "kind": "landmark",
+      "image": "/media/pyramids-giza.jpg",
+      "coords": [
+        31.1342,
+        29.9792
+      ],
+      "text": {
+        "zh": "吉萨金字塔群位于埃及开罗附近，是古埃及法老的陵墓，也是世界奇迹之一。",
+        "yue": "吉薩金字塔群喺埃及開羅附近，係古埃及法老嘅陵墓，亦係世界奇蹟之一。",
+        "en": "The Pyramids of Giza near Cairo are ancient royal tombs and a Wonder of the World."
+      }
+    },
+    {
+      "id": "statue-of-liberty",
+      "country": "USA",
+      "names": {
+        "zh": "自由女神像",
+        "yue": "自由女神像",
+        "en": "Statue of Liberty"
+      },
+      "kind": "landmark",
+      "image": "/media/statue-of-liberty.jpg",
+      "coords": [
+        -74.0445,
+        40.6892
+      ],
+      "text": {
+        "zh": "自由女神像矗立在美国纽约港，象征自由与友谊，是纽约的标志性雕塑。",
+        "yue": "自由女神像矗立喺美國紐約港，象徵自由同友誼，係紐約嘅標誌性雕塑。",
+        "en": "The Statue of Liberty stands in New York Harbor as a symbol of freedom and friendship."
+      },
+      "provinces": [
+        "New York"
+      ]
+    },
+    {
+      "id": "tokyo-tower",
+      "country": "JPN",
+      "names": {
+        "zh": "东京塔",
+        "yue": "東京塔",
+        "en": "Tokyo Tower"
+      },
+      "kind": "landmark",
+      "image": "/media/tokyo-tower.jpg",
+      "coords": [
+        139.7454,
+        35.6586
+      ],
+      "text": {
+        "zh": "东京塔位于日本东京，是一座红白相间的电波塔，也是城市天际线的重要组成。",
+        "yue": "東京塔喺日本東京，係一座紅白相間嘅電波塔，亦係城市天際線嘅重要組成。",
+        "en": "Tokyo Tower is a red-and-white communications tower and a key part of Tokyo's skyline."
+      }
+    },
+    {
+      "id": "taj-mahal",
+      "country": "IND",
+      "names": {
+        "zh": "泰姬陵",
+        "yue": "泰姬陵",
+        "en": "Taj Mahal"
+      },
+      "kind": "cultural",
+      "image": "/media/taj-mahal.jpg",
+      "coords": [
+        78.0421,
+        27.1751
+      ],
+      "text": {
+        "zh": "泰姬陵位于印度阿格拉，是莫卧儿皇帝为王后建造的白色大理石陵墓。",
+        "yue": "泰姬陵喺印度阿格拉，係莫卧兒皇帝為王后建造嘅白色大理石陵墓。",
+        "en": "The Taj Mahal in Agra is a white marble mausoleum built by a Mughal emperor."
+      }
+    },
+    {
+      "id": "sydney-opera",
+      "country": "AUS",
+      "names": {
+        "zh": "悉尼歌剧院",
+        "yue": "悉尼歌劇院",
+        "en": "Sydney Opera House"
+      },
+      "kind": "landmark",
+      "image": "/media/sydney-opera.jpg",
+      "coords": [
+        151.2153,
+        -33.8568
+      ],
+      "text": {
+        "zh": "悉尼歌剧院以贝壳形屋顶闻名，坐落在悉尼港畔，是澳大利亚的文化地标。",
+        "yue": "悉尼歌劇院以貝殼形屋頂出名，座落喺悉尼港旁邊，係澳大利亞嘅文化地標。",
+        "en": "The Sydney Opera House is known for its shell-like roofs on Sydney Harbour."
+      }
+    },
+    {
+      "id": "colosseum",
+      "country": "ITA",
+      "names": {
+        "zh": "罗马斗兽场",
+        "yue": "羅馬鬥獸場",
+        "en": "Colosseum"
+      },
+      "kind": "cultural",
+      "image": "/media/colosseum.jpg",
+      "coords": [
+        12.4922,
+        41.8902
+      ],
+      "text": {
+        "zh": "罗马斗兽场是古罗马的椭圆形竞技场，见证了古代公共娱乐与建筑技术。",
+        "yue": "羅馬鬥獸場係古羅馬嘅橢圓形競技場，見證咗古代公共娛樂同建築技術。",
+        "en": "The Colosseum is an ancient Roman amphitheatre that hosted public spectacles."
+      }
+    },
+    {
+      "id": "big-ben",
+      "country": "GBR",
+      "names": {
+        "zh": "大本钟",
+        "yue": "大本鐘",
+        "en": "Big Ben"
+      },
+      "kind": "landmark",
+      "image": "/media/big-ben.jpg",
+      "coords": [
+        -0.1246,
+        51.5007
+      ],
+      "text": {
+        "zh": "大本钟是英国伦敦威斯敏斯特宫的钟楼大钟，常被用来指整座钟楼。",
+        "yue": "大本鐘係英國倫敦威斯敏斯特宮嘅鐘樓大鐘，好多時用嚟指成座鐘樓。",
+        "en": "Big Ben is the great bell of the clock tower at the Palace of Westminster in London."
+      }
+    },
+    {
+      "id": "christ-redeemer",
+      "country": "BRA",
+      "names": {
+        "zh": "基督像",
+        "yue": "基督像",
+        "en": "Christ the Redeemer"
+      },
+      "kind": "landmark",
+      "image": "/media/christ-redeemer.jpg",
+      "coords": [
+        -43.2105,
+        -22.9519
+      ],
+      "text": {
+        "zh": "里约热内卢基督像矗立在科尔科瓦多山顶，双臂张开俯瞰海湾与城市。",
+        "yue": "里約熱內盧基督像矗立喺科爾科瓦多山頂，雙臂張開俯瞰海灣同城市。",
+        "en": "Christ the Redeemer stands on Corcovado Mountain above Rio de Janeiro."
+      }
+    },
+    {
+      "id": "machu-picchu",
+      "country": "PER",
+      "names": {
+        "zh": "马丘比丘",
+        "yue": "馬丘比丘",
+        "en": "Machu Picchu"
+      },
+      "kind": "scenic",
+      "image": "/media/machu-picchu.jpg",
+      "coords": [
+        -72.545,
+        -13.1631
+      ],
+      "text": {
+        "zh": "马丘比丘是印加文明的古城遗址，坐落在安第斯山脉，是著名的考古景区。",
+        "yue": "馬丘比丘係印加文明嘅古城遺址，座落喺安第斯山脈，係出名嘅考古景區。",
+        "en": "Machu Picchu is an Inca citadel high in the Andes and a major archaeological site."
+      }
+    },
+    {
+      "id": "burj-khalifa",
+      "country": "ARE",
+      "names": {
+        "zh": "哈利法塔",
+        "yue": "哈利法塔",
+        "en": "Burj Khalifa"
+      },
+      "kind": "landmark",
+      "image": "/media/burj-khalifa.jpg",
+      "coords": [
+        55.2744,
+        25.1972
+      ],
+      "text": {
+        "zh": "哈利法塔位于阿联酋迪拜，是当今世界最高的摩天大楼之一。",
+        "yue": "哈利法塔喺阿聯酋迪拜，係當今世界最高嘅摩天大樓之一。",
+        "en": "Burj Khalifa in Dubai is one of the tallest skyscrapers in the world."
+      }
+    },
+    {
+      "id": "table-mountain",
+      "country": "ZAF",
+      "names": {
+        "zh": "桌山",
+        "yue": "桌山",
+        "en": "Table Mountain"
+      },
+      "kind": "scenic",
+      "image": "/media/table-mountain.jpg",
+      "coords": [
+        18.4037,
+        -33.9628
+      ],
+      "text": {
+        "zh": "桌山位于南非开普敦，山顶平坦如桌，是城市背后著名的自然景观。",
+        "yue": "桌山喺南非開普敦，山頂平坦好似張檯，係城市背後出名嘅自然景觀。",
+        "en": "Table Mountain overlooking Cape Town is known for its flat summit."
+      }
+    },
+    {
+      "id": "acropolis",
+      "country": "GRC",
+      "kind": "cultural",
+      "names": {
+        "zh": "雅典卫城",
+        "yue": "雅典衛城",
+        "en": "Acropolis of Athens"
+      },
+      "coords": [
+        23.726,
+        37.971
+      ],
+      "text": {
+        "zh": "雅典卫城位于希腊首都雅典，是一座建在平顶岩山上的古代城堡，海拔约157米。山上保存着多座古代建筑，其中最著名的是帕特农神庙。",
+        "yue": "雅典衛城位於希臘首都雅典，係一座建喺平頂岩山上嘅古代城堡，海拔約157米。山上保存住多座古代建築，其中最出名嘅係帕特農神廟。",
+        "en": "The Acropolis of Athens is an ancient citadel on a rocky outcrop above Athens. It contains several ancient buildings, the most famous being the Parthenon."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Acropolis of Athens)",
+      "image": "/media/acropolis.jpg"
+    },
+    {
+      "id": "petra",
+      "country": "JOR",
+      "kind": "cultural",
+      "names": {
+        "zh": "佩特拉",
+        "yue": "佩特拉",
+        "en": "Petra"
+      },
+      "coords": [
+        35.444,
+        30.328
+      ],
+      "text": {
+        "zh": "佩特拉是约旦南部的一座古城和考古遗址，以岩石雕凿的建筑和水道系统闻名。因砂岩呈玫瑰色，它也被称为“玫瑰城”，是联合国教科文组织世界遗产。",
+        "yue": "佩特拉係約旦南部嘅一座古城同考古遺址，以岩石雕鑿嘅建築同水道系統聞名。因為砂岩呈玫瑰色，佢亦被稱為「玫瑰城」，係聯合國教科文組織世界遺產。",
+        "en": "Petra is an ancient city in southern Jordan, famous for its rock-cut architecture and water systems. It is called the Rose City for the colour of its sandstone and is a UNESCO World Heritage Site."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Petra)",
+      "image": "/media/petra.jpg",
+      "provinces": [
+        "Ma'an"
+      ]
+    },
+    {
+      "id": "angkor-wat",
+      "country": "KHM",
+      "kind": "cultural",
+      "names": {
+        "zh": "吴哥窟",
+        "yue": "吳哥窟",
+        "en": "Angkor Wat"
+      },
+      "coords": [
+        103.867,
+        13.412
+      ],
+      "text": {
+        "zh": "吴哥窟位于柬埔寨暹粒，最初是高棉国王苏利耶跋摩二世在位期间建造的印度教神庙，后来成为佛教寺庙。它以建筑宏伟、浮雕细致闻名，是世界上最大的宗教建筑群。",
+        "yue": "吳哥窟位於柬埔寨暹粒，最初係高棉國王蘇利耶跋摩二世在位期間建造嘅印度教神廟，後來成為佛教寺廟。佢以建築宏偉、浮雕細緻聞名，係世界上最大嘅宗教建築群。",
+        "en": "Angkor Wat is a temple complex in Siem Reap, Cambodia, originally built as a Hindu temple in the 12th century. It is known for its grand architecture and fine reliefs, and is the largest religious complex in the world."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Angkor Wat)",
+      "image": "/media/angkor-wat.jpg"
+    },
+    {
+      "id": "stonehenge",
+      "country": "GBR",
+      "kind": "cultural",
+      "names": {
+        "zh": "巨石阵",
+        "yue": "巨石陣",
+        "en": "Stonehenge"
+      },
+      "coords": [
+        -1.826,
+        51.179
+      ],
+      "text": {
+        "zh": "巨石阵是英格兰威尔特郡索尔兹伯里平原上的史前巨石建筑，由竖立的巨石围成圆圈，部分石块高约4米。它已矗立数千年，1986年被列入世界文化遗产。",
+        "yue": "巨石陣係英格蘭威爾特郡索爾茲伯里平原上嘅史前巨石建築，由豎立嘅巨石圍成圓圈，部分石塊高約4米。佢已經矗立咗幾千年，1986年被列入世界文化遺產。",
+        "en": "Stonehenge is a prehistoric megalithic structure on Salisbury Plain in Wiltshire, England. It consists of a ring of standing stones, and it is part of a World Heritage Site."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Stonehenge)",
+      "image": "/media/stonehenge.jpg"
+    },
+    {
+      "id": "chichen-itza",
+      "country": "MEX",
+      "kind": "cultural",
+      "names": {
+        "zh": "奇琴伊察",
+        "yue": "奇琴伊察",
+        "en": "Chichen Itza"
+      },
+      "coords": [
+        -88.568,
+        20.684
+      ],
+      "text": {
+        "zh": "奇琴伊察是玛雅文明建造的古城遗址，位于墨西哥尤卡坦半岛北部，也是世界新七大奇迹之一。它曾是玛雅的主要城市之一。",
+        "yue": "奇琴伊察係瑪雅文明建造嘅古城遺址，位於墨西哥尤卡坦半島北部，亦係世界新七大奇蹟之一。佢曾經係瑪雅嘅主要城市之一。",
+        "en": "Chichen Itza was a large pre-Columbian city built by the Maya people. The site is in Yucatán, Mexico, and is one of the New 7 Wonders of the World."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Chichen Itza)",
+      "image": "/media/chichen-itza.jpg"
+    },
+    {
+      "id": "moai",
+      "country": "CHL",
+      "kind": "cultural",
+      "names": {
+        "zh": "摩艾石像",
+        "yue": "摩艾石像",
+        "en": "Moai"
+      },
+      "coords": [
+        -109.35,
+        -27.12
+      ],
+      "text": {
+        "zh": "摩艾石像是1250年至1500年间由复活节岛上的拉帕努伊人雕刻的石像，多数一体成形。岛上已发现约900多尊，其中近一半仍留在主要采石场。",
+        "yue": "摩艾石像係1250年至1500年間由復活節島上嘅拉帕努伊人雕刻嘅石像，多數一體成形。島上已經發現約900幾尊，其中近一半仍然留喺主要採石場。",
+        "en": "Moai are monolithic human figures carved by the Rapa Nui people on Easter Island between about 1250 and 1500. Nearly half remain at Rano Raraku, the main quarry."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Moai)",
+      "image": "/media/moai.jpg"
+    },
+    {
+      "id": "potala-palace",
+      "country": "CHN",
+      "kind": "cultural",
+      "names": {
+        "zh": "布达拉宫",
+        "yue": "布達拉宮",
+        "en": "Potala Palace"
+      },
+      "coords": [
+        91.117,
+        29.658
+      ],
+      "text": {
+        "zh": "布达拉宫坐落在中国西藏自治区拉萨的红山上，是一座依山而建的宫殿式建筑群。17世纪重建后，它成为历代达赖喇嘛的冬宫，1994年被列入世界文化遗产。",
+        "yue": "布達拉宮坐落喺中國西藏自治區拉薩嘅紅山上，係一座依山而建嘅宮殿式建築群。17世紀重建之後，佢成為歷代達賴喇嘛嘅冬宮，1994年被列入世界文化遺產。",
+        "en": "The Potala Palace stands on a hill in Lhasa, Tibet, China. It was formerly the winter palace of the Dalai Lamas and is part of a World Heritage Site."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Potala Palace)",
+      "image": "/media/potala-palace.jpg"
+    },
+    {
+      "id": "sagrada-familia",
+      "country": "ESP",
+      "kind": "landmark",
+      "names": {
+        "zh": "圣家堂",
+        "yue": "聖家堂",
+        "en": "Sagrada Família"
+      },
+      "coords": [
+        2.174,
+        41.404
+      ],
+      "text": {
+        "zh": "圣家堂是西班牙巴塞罗那的一座天主教教堂，由建筑师安东尼·高迪设计，至今仍在建造中。它是巴塞罗那最知名的景点之一，也是世界遗产“安东尼·高迪的建筑作品”的一部分。",
+        "yue": "聖家堂係西班牙巴塞隆拿嘅一座天主教教堂，由建築師安東尼·高迪設計，至今仍然喺建造中。佢係巴塞隆拿最出名嘅景點之一，亦係世界遺產「安東尼·高迪嘅建築作品」嘅一部分。",
+        "en": "The Sagrada Família is a Catholic basilica under construction in Barcelona, Spain, designed by Antoni Gaudí. It is one of Barcelona's best-known sights and part of a World Heritage Site."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Sagrada Família)",
+      "image": "/media/sagrada-familia.jpg"
+    },
+    {
+      "id": "moscow-kremlin",
+      "country": "RUS",
+      "kind": "cultural",
+      "names": {
+        "zh": "莫斯科克里姆林宫",
+        "yue": "莫斯科克里姆林宮",
+        "en": "Moscow Kremlin"
+      },
+      "coords": [
+        37.617,
+        55.752
+      ],
+      "text": {
+        "zh": "莫斯科克里姆林宫是位于俄罗斯首都莫斯科市中心的要塞建筑群，南面俯瞰莫斯科河，东临红场。园区包括宫殿、大教堂和带塔楼的城墙，是俄罗斯最知名的地标之一。",
+        "yue": "莫斯科克里姆林宮係位於俄羅斯首都莫斯科市中心嘅要塞建築群，南面俯瞰莫斯科河，東臨紅場。園區包括宮殿、大教堂同帶塔樓嘅城牆，係俄羅斯最出名嘅地標之一。",
+        "en": "The Moscow Kremlin is a fortified complex in the historic centre of Moscow. It comprises palaces, cathedrals, and an enclosing wall with towers, and is one of Russia's most recognizable landmarks."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Moscow Kremlin)",
+      "image": "/media/moscow-kremlin.jpg"
+    },
+    {
+      "id": "hagia-sophia",
+      "country": "TUR",
+      "kind": "cultural",
+      "names": {
+        "zh": "圣索菲亚大教堂",
+        "yue": "聖索菲亞大教堂",
+        "en": "Hagia Sophia"
+      },
+      "coords": [
+        28.98,
+        41.008
+      ],
+      "text": {
+        "zh": "圣索菲亚大教堂位于土耳其伊斯坦布尔，537年建成，以巨大的圆顶闻名。它曾先后作为教堂、清真寺和博物馆，2020年起再次作为清真寺使用。",
+        "yue": "聖索菲亞大教堂位於土耳其伊斯坦布爾，537年建成，以巨大嘅圓頂聞名。佢曾經先後作為教堂、清真寺同博物館，2020年起再次作為清真寺使用。",
+        "en": "Hagia Sophia is a major cultural and historical site in Istanbul, completed in AD 537 and famous for its great dome. It has served as a church, a museum, and a mosque."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Hagia Sophia)",
+      "image": "/media/hagia-sophia.jpg"
+    },
+    {
+      "id": "terracotta-army",
+      "country": "CHN",
+      "names": {
+        "zh": "秦始皇兵马俑",
+        "yue": "秦始皇兵馬俑",
+        "en": "Terracotta Army"
+      },
+      "kind": "landmark",
+      "image": "/media/terracotta-army.jpg",
+      "coords": [
+        109.278,
+        34.385
+      ],
+      "text": {
+        "zh": "秦始皇兵马俑在陕西西安附近，是秦始皇陵的一部分。地下埋着成千上万个陶土做的士兵和马，它们守护着皇帝的陵墓。",
+        "yue": "秦始皇兵馬俑喺陝西西安附近，係秦始皇陵嘅一部分。地下埋咗成千上萬個陶土做嘅士兵同馬，佢哋守護住皇帝嘅陵墓。",
+        "en": "The Terracotta Army is near Xi'an in Shaanxi and is part of the tomb of the first emperor of Qin. Thousands of clay soldiers and horses stand underground to guard his tomb."
+      }
+    },
+    {
+      "id": "mogao-caves",
+      "country": "CHN",
+      "names": {
+        "zh": "敦煌莫高窟",
+        "yue": "敦煌莫高窟",
+        "en": "Mogao Caves"
+      },
+      "kind": "cultural",
+      "image": "/media/mogao-caves.jpg",
+      "coords": [
+        94.809,
+        40.041
+      ],
+      "text": {
+        "zh": "莫高窟在甘肃敦煌，是沙漠边悬崖上的石窟群。洞窟里有许多古老的壁画和彩塑，是世界文化遗产。",
+        "yue": "莫高窟喺甘肅敦煌，係沙漠邊懸崖上嘅石窟群。洞窟入面有好多古老嘅壁畫同彩塑，係世界文化遺產。",
+        "en": "The Mogao Caves are near Dunhuang in Gansu, cut into a cliff beside the desert. The caves hold many old wall paintings and painted statues, and they are a World Heritage Site."
+      }
+    },
+    {
+      "id": "li-river",
+      "country": "CHN",
+      "names": {
+        "zh": "桂林漓江",
+        "yue": "桂林灕江",
+        "en": "Li River"
+      },
+      "kind": "scenic",
+      "image": "/media/li-river.jpg",
+      "coords": [
+        110.45,
+        25.05
+      ],
+      "text": {
+        "zh": "漓江在广西桂林一带，江水清清的，两岸有许多奇形怪状的青山，是中国有名的山水风景。",
+        "yue": "灕江喺廣西桂林一帶，江水清清哋，兩岸有好多奇形怪狀嘅青山，係中國有名嘅山水風景。",
+        "en": "The Li River flows through Guilin in Guangxi. Its clear water runs between many strangely shaped green hills, and it is a famous landscape in China."
+      }
+    },
+    {
+      "id": "zhangjiajie",
+      "country": "CHN",
+      "names": {
+        "zh": "张家界",
+        "yue": "張家界",
+        "en": "Zhangjiajie"
+      },
+      "kind": "scenic",
+      "image": "/media/zhangjiajie.jpg",
+      "coords": [
+        110.479,
+        29.347
+      ],
+      "text": {
+        "zh": "张家界在湖南，有许多高高的石柱山峰，山上长着树木，云雾常常绕在山间。",
+        "yue": "張家界喺湖南，有好多高高嘅石柱山峰，山上生住樹木，雲霧成日繞喺山之間。",
+        "en": "Zhangjiajie is in Hunan. It has many tall stone pillar peaks with trees on top, and clouds often float between the mountains."
+      }
+    },
+    {
+      "id": "jiuzhaigou",
+      "country": "CHN",
+      "names": {
+        "zh": "九寨沟",
+        "yue": "九寨溝",
+        "en": "Jiuzhaigou"
+      },
+      "kind": "scenic",
+      "image": "/media/jiuzhaigou.jpg",
+      "coords": [
+        103.918,
+        33.16
+      ],
+      "text": {
+        "zh": "九寨沟在四川北部，有彩色的湖泊、瀑布和森林，湖水蓝绿透明，像童话里的地方。",
+        "yue": "九寨溝喺四川北部，有彩色嘅湖泊、瀑布同森林，湖水藍綠透明，好似童話入面嘅地方。",
+        "en": "Jiuzhaigou is in northern Sichuan. It has colorful lakes, waterfalls and forests, and the clear blue-green water looks like a fairy tale."
+      }
+    },
+    {
+      "id": "lijiang",
+      "country": "CHN",
+      "names": {
+        "zh": "丽江古城",
+        "yue": "麗江古城",
+        "en": "Old Town of Lijiang"
+      },
+      "kind": "cultural",
+      "image": "/media/lijiang.jpg",
+      "coords": [
+        100.234,
+        26.872
+      ],
+      "text": {
+        "zh": "丽江古城在云南，是一座有几百年历史的古城。小河从街道中间流过，两边是古老的房子。",
+        "yue": "麗江古城喺雲南，係一座有幾百年歷史嘅古城。小河由街道中間流過，兩邊係古老嘅屋。",
+        "en": "The Old Town of Lijiang is in Yunnan and is hundreds of years old. Small streams run through its streets, with old houses on both sides."
+      }
+    },
+    {
+      "id": "mount-tai",
+      "country": "CHN",
+      "names": {
+        "zh": "泰山",
+        "yue": "泰山",
+        "en": "Mount Tai"
+      },
+      "kind": "scenic",
+      "image": "/media/mount-tai.jpg",
+      "coords": [
+        117.101,
+        36.256
+      ],
+      "text": {
+        "zh": "泰山在山东，是中国五岳中的东岳。很多人沿着长长的石阶爬上山顶看日出。",
+        "yue": "泰山喺山東，係中國五嶽之中嘅東嶽。好多人沿住長長嘅石級爬上山頂睇日出。",
+        "en": "Mount Tai is in Shandong and is the eastern of China's Five Great Mountains. Many people climb its long stone steps to watch the sunrise from the top."
+      }
+    },
+    {
+      "id": "leshan-buddha",
+      "country": "CHN",
+      "names": {
+        "zh": "乐山大佛",
+        "yue": "樂山大佛",
+        "en": "Leshan Giant Buddha"
+      },
+      "kind": "cultural",
+      "image": "/media/leshan-buddha.jpg",
+      "coords": [
+        103.77,
+        29.545
+      ],
+      "text": {
+        "zh": "乐山大佛在四川乐山，是刻在江边山崖上的巨大佛像，高约71米，是世界上最大的石刻佛像之一。",
+        "yue": "樂山大佛喺四川樂山，係刻喺江邊山崖上嘅巨大佛像，高大約71米，係世界上最大嘅石刻佛像之一。",
+        "en": "The Leshan Giant Buddha is in Leshan, Sichuan. It is a huge Buddha carved into a cliff by the river, about 71 meters tall, and one of the largest stone Buddhas in the world."
+      }
+    },
+    {
+      "id": "yellow-crane-tower",
+      "country": "CHN",
+      "names": {
+        "zh": "黄鹤楼",
+        "yue": "黃鶴樓",
+        "en": "Yellow Crane Tower"
+      },
+      "kind": "landmark",
+      "image": "/media/yellow-crane-tower.jpg",
+      "coords": [
+        114.302,
+        30.545
+      ],
+      "text": {
+        "zh": "黄鹤楼在湖北武汉的长江边，是一座有名的古楼。登上楼顶，可以看见长江和武汉的城市。",
+        "yue": "黃鶴樓喺湖北武漢嘅長江邊，係一座有名嘅古樓。登上樓頂，可以見到長江同武漢嘅城市。",
+        "en": "The Yellow Crane Tower stands by the Yangtze River in Wuhan, Hubei. It is a famous old tower, and from the top you can see the river and the city."
+      }
+    },
+    {
+      "id": "victoria-harbour",
+      "country": "HKG",
+      "names": {
+        "zh": "维多利亚港",
+        "yue": "維多利亞港",
+        "en": "Victoria Harbour"
+      },
+      "kind": "scenic",
+      "image": "/media/victoria-harbour.jpg",
+      "coords": [
+        114.172,
+        22.293
+      ],
+      "text": {
+        "zh": "维多利亚港在香港岛和九龙之间，两岸高楼林立。晚上灯光亮起时，夜景非常漂亮。",
+        "yue": "維多利亞港喺香港島同九龍之間，兩岸高樓林立。夜晚燈光著起嗰陣，夜景非常靚。",
+        "en": "Victoria Harbour lies between Hong Kong Island and Kowloon, with tall buildings on both sides. At night the lights make a beautiful view."
+      }
+    },
+    {
+      "id": "fujian-tulou",
+      "country": "CHN",
+      "names": {
+        "zh": "福建土楼",
+        "yue": "福建土樓",
+        "en": "Fujian Tulou"
+      },
+      "kind": "cultural",
+      "image": "/media/fujian-tulou.jpg",
+      "coords": [
+        116.98,
+        24.65
+      ],
+      "text": {
+        "zh": "福建土楼是福建西南部的大型圆形或方形房子，用泥土夯成厚墙，一个大家族的人一起住在里面。",
+        "yue": "福建土樓係福建西南部嘅大型圓形或者方形屋，用泥土夯成厚牆，一個大家族嘅人一齊住喺入面。",
+        "en": "Fujian Tulou are large round or square houses in southwest Fujian. They have thick walls made of rammed earth, and a whole big family lives inside together."
+      }
+    },
+    {
+      "id": "longmen-grottoes",
+      "country": "CHN",
+      "names": {
+        "zh": "龙门石窟",
+        "yue": "龍門石窟",
+        "en": "Longmen Grottoes"
+      },
+      "kind": "cultural",
+      "image": "/media/longmen-grottoes.jpg",
+      "coords": [
+        112.477,
+        34.556
+      ],
+      "text": {
+        "zh": "龙门石窟在河南洛阳，是刻在河边两岸山崖上的石窟。里面有许多大小不同的佛像，是世界文化遗产。",
+        "yue": "龍門石窟喺河南洛陽，係刻喺河邊兩岸山崖上嘅石窟。入面有好多大細唔同嘅佛像，係世界文化遺產。",
+        "en": "The Longmen Grottoes are in Luoyang, Henan, carved into cliffs on both sides of a river. They hold many Buddha statues of different sizes and are a World Heritage Site."
+      }
+    },
+    {
+      "id": "summer-palace",
+      "country": "CHN",
+      "names": {
+        "zh": "颐和园",
+        "yue": "頤和園",
+        "en": "Summer Palace"
+      },
+      "kind": "cultural",
+      "image": "/media/summer-palace.jpg",
+      "coords": [
+        116.273,
+        39.999
+      ],
+      "text": {
+        "zh": "颐和园在北京西北部，是清朝皇帝的皇家园林，有昆明湖、万寿山和长长的长廊。",
+        "yue": "頤和園喺北京西北部，係清朝皇帝嘅皇家園林，有昆明湖、萬壽山同長長嘅長廊。",
+        "en": "The Summer Palace is in northwest Beijing. It was a royal garden of the Qing emperors, with Kunming Lake, Longevity Hill and a long covered corridor."
+      }
+    },
+    {
+      "id": "temple-of-heaven",
+      "country": "CHN",
+      "names": {
+        "zh": "天坛",
+        "yue": "天壇",
+        "en": "Temple of Heaven"
+      },
+      "kind": "cultural",
+      "image": "/media/temple-of-heaven.jpg",
+      "coords": [
+        116.411,
+        39.882
+      ],
+      "text": {
+        "zh": "天坛在北京，是明清皇帝祭天和祈求丰收的地方。圆形的祈年殿有蓝色的屋顶，非常有名。",
+        "yue": "天壇喺北京，係明清皇帝祭天同祈求豐收嘅地方。圓形嘅祈年殿有藍色嘅屋頂，非常有名。",
+        "en": "The Temple of Heaven is in Beijing, where Ming and Qing emperors prayed to heaven for good harvests. The round Hall of Prayer for Good Harvests has a famous blue roof."
+      }
+    },
+    {
+      "id": "gyeongbokgung",
+      "country": "KOR",
+      "names": {
+        "zh": "景福宫",
+        "yue": "景福宮",
+        "en": "Gyeongbokgung Palace"
+      },
+      "kind": "landmark",
+      "image": "/media/gyeongbokgung.jpg",
+      "coords": [
+        126.977,
+        37.578
+      ],
+      "text": {
+        "zh": "景福宫在韩国首尔，是朝鲜王朝的王宫，有高大的宫门和漂亮的宫殿。",
+        "yue": "景福宮喺韓國首爾，係朝鮮王朝嘅王宮，有高大嘅宮門同靚靚嘅宮殿。",
+        "en": "Gyeongbokgung Palace is in Seoul, South Korea. It was the main royal palace of the Joseon dynasty, with tall gates and beautiful halls."
+      }
+    },
+    {
+      "id": "borobudur",
+      "country": "IDN",
+      "names": {
+        "zh": "婆罗浮屠",
+        "yue": "婆羅浮屠",
+        "en": "Borobudur"
+      },
+      "kind": "cultural",
+      "image": "/media/borobudur.jpg",
+      "coords": [
+        110.204,
+        -7.608
+      ],
+      "text": {
+        "zh": "婆罗浮屠在印度尼西亚的爪哇岛，是一座巨大的佛教寺庙，一层层平台上有许多佛塔和石刻。",
+        "yue": "婆羅浮屠喺印度尼西亞嘅爪哇島，係一座巨大嘅佛教寺廟，一層層平台上有好多佛塔同石刻。",
+        "en": "Borobudur is on the island of Java in Indonesia. It is a huge Buddhist temple, with many stupas and stone carvings on its levels."
+      }
+    },
+    {
+      "id": "mount-fuji",
+      "country": "JPN",
+      "names": {
+        "zh": "富士山",
+        "yue": "富士山",
+        "en": "Mount Fuji"
+      },
+      "kind": "scenic",
+      "image": "/media/mount-fuji.jpg",
+      "coords": [
+        138.727,
+        35.361
+      ],
+      "text": {
+        "zh": "富士山是日本最高的山，山顶常年有白雪，形状像一座对称的圆锥，是日本的象征。",
+        "yue": "富士山係日本最高嘅山，山頂成年有白雪，形狀好似一座對稱嘅圓錐，係日本嘅象徵。",
+        "en": "Mount Fuji is the highest mountain in Japan. Its top is often covered with snow, and its even cone shape is a symbol of Japan."
+      }
+    },
+    {
+      "id": "himeji-castle",
+      "country": "JPN",
+      "names": {
+        "zh": "姬路城",
+        "yue": "姬路城",
+        "en": "Himeji Castle"
+      },
+      "kind": "landmark",
+      "image": "/media/himeji-castle.jpg",
+      "coords": [
+        134.694,
+        34.839
+      ],
+      "text": {
+        "zh": "姬路城在日本姬路市，是一座白色的古城堡，又叫白鹭城，是日本保存最好的城堡之一。",
+        "yue": "姬路城喺日本姬路市，係一座白色嘅古城堡，又叫白鷺城，係日本保存得最好嘅城堡之一。",
+        "en": "Himeji Castle is in Himeji, Japan. It is an old white castle, also called the White Heron Castle, and one of the best preserved castles in Japan."
+      }
+    },
+    {
+      "id": "louvre",
+      "country": "FRA",
+      "names": {
+        "zh": "卢浮宫",
+        "yue": "羅浮宮",
+        "en": "Louvre"
+      },
+      "kind": "landmark",
+      "image": "/media/louvre.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        2.337,
+        48.861
+      ],
+      "text": {
+        "zh": "卢浮宫在法国巴黎，是世界著名的博物馆，入口处有一座玻璃金字塔。",
+        "yue": "羅浮宮喺法國巴黎，係世界著名嘅博物館，入口有一座玻璃金字塔。",
+        "en": "The Louvre in Paris, France, is a world-famous museum. A glass pyramid stands at its entrance."
+      }
+    },
+    {
+      "id": "mont-saint-michel",
+      "country": "FRA",
+      "names": {
+        "zh": "圣米歇尔山",
+        "yue": "聖米歇爾山",
+        "en": "Mont-Saint-Michel"
+      },
+      "kind": "landmark",
+      "image": "/media/mont-saint-michel.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -1.511,
+        48.636
+      ],
+      "text": {
+        "zh": "圣米歇尔山是法国西北部海边的一座小岛，岛上有古老的修道院，涨潮时会被海水包围。",
+        "yue": "聖米歇爾山係法國西北部海邊嘅一座小島，島上有古老嘅修道院，漲潮時會被海水包圍。",
+        "en": "Mont-Saint-Michel is a small island off northwestern France with an old abbey. At high tide the sea surrounds it."
+      }
+    },
+    {
+      "id": "tower-bridge",
+      "country": "GBR",
+      "names": {
+        "zh": "伦敦塔桥",
+        "yue": "倫敦塔橋",
+        "en": "Tower Bridge"
+      },
+      "kind": "landmark",
+      "image": "/media/tower-bridge.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -0.075,
+        51.505
+      ],
+      "text": {
+        "zh": "伦敦塔桥横跨泰晤士河，两座高塔之间的桥面可以打开，让大船通过。",
+        "yue": "倫敦塔橋橫跨泰晤士河，兩座高塔之間嘅橋面可以打開，讓大船通過。",
+        "en": "Tower Bridge crosses the River Thames in London. The road between its two towers can open so tall ships can pass."
+      }
+    },
+    {
+      "id": "edinburgh-castle",
+      "country": "GBR",
+      "names": {
+        "zh": "爱丁堡城堡",
+        "yue": "愛丁堡城堡",
+        "en": "Edinburgh Castle"
+      },
+      "kind": "landmark",
+      "image": "/media/edinburgh-castle.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -3.2,
+        55.949
+      ],
+      "text": {
+        "zh": "爱丁堡城堡建在苏格兰爱丁堡的一座岩石山上，可以俯瞰整座城市。",
+        "yue": "愛丁堡城堡建喺蘇格蘭愛丁堡嘅一座岩石山上，可以俯瞰成個城市。",
+        "en": "Edinburgh Castle stands on a rocky hill in Edinburgh, Scotland, and looks over the city."
+      }
+    },
+    {
+      "id": "neuschwanstein",
+      "country": "DEU",
+      "names": {
+        "zh": "新天鹅堡",
+        "yue": "新天鵝堡",
+        "en": "Neuschwanstein Castle"
+      },
+      "kind": "landmark",
+      "image": "/media/neuschwanstein.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        10.749,
+        47.557
+      ],
+      "text": {
+        "zh": "新天鹅堡在德国巴伐利亚的山间，白色的城堡和尖塔像童话故事里的宫殿。",
+        "yue": "新天鵝堡喺德國巴伐利亞嘅山間，白色嘅城堡同尖塔好似童話故事入面嘅宮殿。",
+        "en": "Neuschwanstein Castle stands among mountains in Bavaria, Germany. Its white walls and towers look like a palace from a fairy tale."
+      }
+    },
+    {
+      "id": "brandenburg-gate",
+      "country": "DEU",
+      "names": {
+        "zh": "勃兰登堡门",
+        "yue": "勃蘭登堡門",
+        "en": "Brandenburg Gate"
+      },
+      "kind": "landmark",
+      "image": "/media/brandenburg-gate.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        13.378,
+        52.516
+      ],
+      "text": {
+        "zh": "勃兰登堡门是德国柏林的著名城门，门顶上有一辆四匹马拉的战车雕像。",
+        "yue": "勃蘭登堡門係德國柏林著名嘅城門，門頂有一架四匹馬拉嘅戰車雕像。",
+        "en": "The Brandenburg Gate is a famous gate in Berlin, Germany. A statue of a chariot pulled by four horses stands on top."
+      }
+    },
+    {
+      "id": "leaning-tower",
+      "country": "ITA",
+      "names": {
+        "zh": "比萨斜塔",
+        "yue": "比薩斜塔",
+        "en": "Leaning Tower of Pisa"
+      },
+      "kind": "landmark",
+      "image": "/media/leaning-tower.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        10.396,
+        43.723
+      ],
+      "text": {
+        "zh": "比萨斜塔在意大利比萨，是一座白色的钟楼，因为地基下沉而微微倾斜。",
+        "yue": "比薩斜塔喺意大利比薩，係一座白色嘅鐘樓，因為地基下沉而微微傾斜。",
+        "en": "The Leaning Tower of Pisa in Italy is a white bell tower that leans because the ground beneath it sank."
+      }
+    },
+    {
+      "id": "st-marks",
+      "country": "ITA",
+      "names": {
+        "zh": "圣马可广场",
+        "yue": "聖馬可廣場",
+        "en": "St Mark's Square"
+      },
+      "kind": "landmark",
+      "image": "/media/st-marks.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        12.339,
+        45.434
+      ],
+      "text": {
+        "zh": "圣马可广场在意大利威尼斯，周围有华丽的教堂和钟楼，广场边就是运河。",
+        "yue": "聖馬可廣場喺意大利威尼斯，周圍有華麗嘅教堂同鐘樓，廣場旁邊就係運河。",
+        "en": "St Mark's Square is in Venice, Italy, surrounded by a grand church and a bell tower, with canals nearby."
+      }
+    },
+    {
+      "id": "matterhorn",
+      "country": "CHE",
+      "names": {
+        "zh": "马特洪峰",
+        "yue": "馬特洪峰",
+        "en": "Matterhorn"
+      },
+      "kind": "landmark",
+      "image": "/media/matterhorn.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        7.658,
+        45.976
+      ],
+      "text": {
+        "zh": "马特洪峰在瑞士和意大利交界的阿尔卑斯山，山峰尖尖的，像一座金字塔。",
+        "yue": "馬特洪峰喺瑞士同意大利交界嘅阿爾卑斯山，山峰尖尖哋，好似一座金字塔。",
+        "en": "The Matterhorn is a peak in the Alps on the border of Switzerland and Italy. Its sharp top looks like a pyramid."
+      }
+    },
+    {
+      "id": "hallstatt",
+      "country": "AUT",
+      "names": {
+        "zh": "哈尔施塔特",
+        "yue": "哈爾施塔特",
+        "en": "Hallstatt"
+      },
+      "kind": "landmark",
+      "image": "/media/hallstatt.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        13.649,
+        47.562
+      ],
+      "text": {
+        "zh": "哈尔施塔特是奥地利湖边的小镇，彩色的房子依山傍水，风景像画一样。",
+        "yue": "哈爾施塔特係奧地利湖邊嘅小鎮，彩色嘅屋依山傍水，風景好似幅畫。",
+        "en": "Hallstatt is a small town beside a lake in Austria. Its colorful houses sit between the mountain and the water."
+      }
+    },
+    {
+      "id": "atomium",
+      "country": "BEL",
+      "names": {
+        "zh": "原子球塔",
+        "yue": "原子球塔",
+        "en": "Atomium"
+      },
+      "kind": "landmark",
+      "image": "/media/atomium.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        4.341,
+        50.895
+      ],
+      "text": {
+        "zh": "原子球塔在比利时布鲁塞尔，由九个巨大的金属球组成，样子像放大的铁原子。",
+        "yue": "原子球塔喺比利時布魯塞爾，由九個巨大嘅金屬球組成，樣貌好似放大咗嘅鐵原子。",
+        "en": "The Atomium in Brussels, Belgium, is made of nine huge metal spheres and looks like an enlarged iron atom."
+      }
+    },
+    {
+      "id": "charles-bridge",
+      "country": "CZE",
+      "names": {
+        "zh": "查理大桥",
+        "yue": "查理大橋",
+        "en": "Charles Bridge"
+      },
+      "kind": "landmark",
+      "image": "/media/charles-bridge.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        14.411,
+        50.086
+      ],
+      "text": {
+        "zh": "查理大桥是捷克布拉格横跨伏尔塔瓦河的古老石桥，桥上立着许多雕像。",
+        "yue": "查理大橋係捷克布拉格橫跨伏爾塔瓦河嘅古老石橋，橋上有好多雕像。",
+        "en": "Charles Bridge is an old stone bridge over the Vltava River in Prague, Czechia, lined with many statues."
+      }
+    },
+    {
+      "id": "meteora",
+      "country": "GRC",
+      "names": {
+        "zh": "迈泰奥拉",
+        "yue": "邁泰奧拉",
+        "en": "Meteora"
+      },
+      "kind": "landmark",
+      "image": "/media/meteora.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        21.63,
+        39.721
+      ],
+      "text": {
+        "zh": "迈泰奥拉在希腊中部，古老的修道院建在高高的岩石柱顶上。",
+        "yue": "邁泰奧拉喺希臘中部，古老嘅修道院建喺高高嘅岩石柱頂。",
+        "en": "Meteora is in central Greece, where old monasteries were built on top of tall rock pillars."
+      }
+    },
+    {
+      "id": "alhambra",
+      "country": "ESP",
+      "names": {
+        "zh": "阿尔罕布拉宫",
+        "yue": "阿爾罕布拉宮",
+        "en": "Alhambra"
+      },
+      "kind": "landmark",
+      "image": "/media/alhambra.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -3.588,
+        37.176
+      ],
+      "text": {
+        "zh": "阿尔罕布拉宫在西班牙格拉纳达，是一座红色的宫殿城堡，里面有精美的雕刻和庭院。",
+        "yue": "阿爾罕布拉宮喺西班牙格拉納達，係一座紅色嘅宮殿城堡，入面有精美嘅雕刻同庭院。",
+        "en": "The Alhambra in Granada, Spain, is a red palace and fortress with fine carvings and courtyards."
+      }
+    },
+    {
+      "id": "saint-basil",
+      "country": "RUS",
+      "names": {
+        "zh": "圣瓦西里大教堂",
+        "yue": "聖瓦西里大教堂",
+        "en": "Saint Basil's Cathedral"
+      },
+      "kind": "landmark",
+      "image": "/media/saint-basil.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        37.623,
+        55.752
+      ],
+      "text": {
+        "zh": "圣瓦西里大教堂在俄罗斯莫斯科红场，彩色的洋葱形圆顶非常醒目。",
+        "yue": "聖瓦西里大教堂喺俄羅斯莫斯科紅場，彩色嘅洋葱形圓頂非常搶眼。",
+        "en": "Saint Basil's Cathedral stands on Red Square in Moscow, Russia, and is famous for its colorful onion-shaped domes."
+      }
+    },
+    {
+      "id": "blue-mosque",
+      "country": "TUR",
+      "names": {
+        "zh": "蓝色清真寺",
+        "yue": "藍色清真寺",
+        "en": "Blue Mosque"
+      },
+      "kind": "landmark",
+      "image": "/media/blue-mosque.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        28.977,
+        41.005
+      ],
+      "text": {
+        "zh": "蓝色清真寺在土耳其伊斯坦布尔，有六座细长的宣礼塔，里面装饰着蓝色瓷砖。",
+        "yue": "藍色清真寺喺土耳其伊斯坦布爾，有六座幼長嘅宣禮塔，入面裝飾住藍色瓷磚。",
+        "en": "The Blue Mosque in Istanbul, Türkiye, has six slender minarets, and its inside is decorated with blue tiles."
+      }
+    },
+    {
+      "id": "cappadocia",
+      "country": "TUR",
+      "names": {
+        "zh": "卡帕多西亚",
+        "yue": "卡帕多西亞",
+        "en": "Cappadocia"
+      },
+      "kind": "landmark",
+      "image": "/media/cappadocia.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        34.83,
+        38.64
+      ],
+      "text": {
+        "zh": "卡帕多西亚在土耳其中部，有奇特的岩石地貌，清晨常有热气球升空。",
+        "yue": "卡帕多西亞喺土耳其中部，有奇特嘅岩石地貌，清晨經常有熱氣球升空。",
+        "en": "Cappadocia in central Türkiye has unusual rock formations, and hot-air balloons often rise there in the morning."
+      }
+    },
+    {
+      "id": "abu-simbel",
+      "country": "EGY",
+      "names": {
+        "zh": "阿布辛贝神庙",
+        "yue": "阿布辛貝神廟",
+        "en": "Abu Simbel"
+      },
+      "kind": "landmark",
+      "image": "/media/abu-simbel.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        31.626,
+        22.337
+      ],
+      "text": {
+        "zh": "阿布辛贝神庙在埃及南部，神庙正面雕刻着巨大的法老坐像。",
+        "yue": "阿布辛貝神廟喺埃及南部，神廟正面雕刻住巨大嘅法老坐像。",
+        "en": "Abu Simbel is a temple in southern Egypt, with huge seated statues of a pharaoh carved into its front."
+      }
+    },
+    {
+      "id": "karnak",
+      "country": "EGY",
+      "names": {
+        "zh": "卡纳克神庙",
+        "yue": "卡納克神廟",
+        "en": "Karnak"
+      },
+      "kind": "landmark",
+      "image": "/media/karnak.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        32.658,
+        25.719
+      ],
+      "text": {
+        "zh": "卡纳克神庙在埃及卢克索，有成排巨大的石柱，是古埃及最大的神庙建筑群。",
+        "yue": "卡納克神廟喺埃及盧克索，有成排巨大嘅石柱，係古埃及最大嘅神廟建築群。",
+        "en": "Karnak in Luxor, Egypt, has rows of huge stone columns and is the largest temple complex of ancient Egypt."
+      }
+    },
+    {
+      "id": "jemaa-el-fnaa",
+      "country": "MAR",
+      "names": {
+        "zh": "德吉玛广场",
+        "yue": "德吉瑪廣場",
+        "en": "Jemaa el-Fnaa"
+      },
+      "kind": "landmark",
+      "image": "/media/jemaa-el-fnaa.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -7.989,
+        31.626
+      ],
+      "text": {
+        "zh": "德吉玛广场在摩洛哥马拉喀什，傍晚有许多小吃摊、乐手和表演者。",
+        "yue": "德吉瑪廣場喺摩洛哥馬拉喀什，傍晚有好多小食檔、樂手同表演者。",
+        "en": "Jemaa el-Fnaa is a square in Marrakesh, Morocco, filled in the evening with food stalls, musicians, and performers."
+      }
+    },
+    {
+      "id": "red-fort",
+      "country": "IND",
+      "names": {
+        "zh": "红堡",
+        "yue": "紅堡",
+        "en": "Red Fort"
+      },
+      "kind": "landmark",
+      "image": "/media/red-fort.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        77.241,
+        28.656
+      ],
+      "text": {
+        "zh": "红堡在印度德里，用红色砂岩建成，曾经是莫卧儿皇帝的宫殿。",
+        "yue": "紅堡喺印度德里，用紅色砂岩建成，曾經係莫臥兒皇帝嘅宮殿。",
+        "en": "The Red Fort in Delhi, India, is built of red sandstone and was once a palace of Mughal emperors."
+      }
+    },
+    {
+      "id": "gateway-of-india",
+      "country": "IND",
+      "names": {
+        "zh": "印度门",
+        "yue": "印度門",
+        "en": "Gateway of India"
+      },
+      "kind": "landmark",
+      "image": "/media/gateway-of-india.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        72.835,
+        18.922
+      ],
+      "text": {
+        "zh": "印度门在印度孟买的海边，是一座黄色玄武岩建成的拱门。",
+        "yue": "印度門喺印度孟買嘅海邊，係一座用黃色玄武岩建成嘅拱門。",
+        "en": "The Gateway of India stands by the sea in Mumbai, India. It is an arch made of yellow basalt."
+      }
+    },
+    {
+      "id": "grand-palace",
+      "country": "THA",
+      "names": {
+        "zh": "大皇宫",
+        "yue": "大皇宮",
+        "en": "Grand Palace"
+      },
+      "kind": "landmark",
+      "image": "/media/grand-palace.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        100.492,
+        13.75
+      ],
+      "text": {
+        "zh": "大皇宫在泰国曼谷，金色的屋顶和尖塔在阳光下闪闪发亮。",
+        "yue": "大皇宮喺泰國曼谷，金色嘅屋頂同尖塔喺陽光下閃閃發光。",
+        "en": "The Grand Palace in Bangkok, Thailand, has golden roofs and spires that shine in the sunlight."
+      }
+    },
+    {
+      "id": "petronas",
+      "country": "MYS",
+      "names": {
+        "zh": "双子塔",
+        "yue": "雙子塔",
+        "en": "Petronas Towers"
+      },
+      "kind": "landmark",
+      "image": "/media/petronas.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        101.712,
+        3.158
+      ],
+      "text": {
+        "zh": "双子塔在马来西亚吉隆坡，两座高塔之间有一座空中天桥相连。",
+        "yue": "雙子塔喺馬來西亞吉隆坡，兩座高塔之間有一座空中天橋相連。",
+        "en": "The Petronas Towers in Kuala Lumpur, Malaysia, are twin skyscrapers joined by a sky bridge."
+      }
+    },
+    {
+      "id": "marina-bay-sands",
+      "country": "SGP",
+      "names": {
+        "zh": "滨海湾金沙",
+        "yue": "濱海灣金沙",
+        "en": "Marina Bay Sands"
+      },
+      "kind": "landmark",
+      "image": "/media/marina-bay-sands.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        103.861,
+        1.283
+      ],
+      "text": {
+        "zh": "滨海湾金沙在新加坡，三座高楼顶上托着一座像船一样的空中花园。",
+        "yue": "濱海灣金沙喺新加坡，三座高樓頂托住一座好似船咁嘅空中花園。",
+        "en": "Marina Bay Sands in Singapore has three tall towers topped by a sky garden shaped like a ship."
+      }
+    },
+    {
+      "id": "ha-long-bay",
+      "country": "VNM",
+      "names": {
+        "zh": "下龙湾",
+        "yue": "下龍灣",
+        "en": "Ha Long Bay"
+      },
+      "kind": "landmark",
+      "image": "/media/ha-long-bay.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        107.1,
+        20.9
+      ],
+      "text": {
+        "zh": "下龙湾在越南东北部的海上，成千上万座石灰岩小岛从碧绿的海水中升起。",
+        "yue": "下龍灣喺越南東北部嘅海上，成千上萬座石灰岩小島由碧綠嘅海水中升起。",
+        "en": "Ha Long Bay is on the sea in northeastern Vietnam, where thousands of limestone islands rise from green water."
+      }
+    },
+    {
+      "id": "canton-tower",
+      "country": "CHN",
+      "names": {
+        "zh": "广州塔",
+        "yue": "廣州塔",
+        "en": "Canton Tower"
+      },
+      "kind": "landmark",
+      "image": "/media/canton-tower.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        113.324,
+        23.106
+      ],
+      "text": {
+        "zh": "广州塔在中国广州的珠江边，高高的塔身像被轻轻扭过一样，夜晚会亮起彩色灯光。",
+        "yue": "廣州塔喺中國廣州嘅珠江邊，高高嘅塔身好似被輕輕扭過，夜晚會亮起彩色燈光。",
+        "en": "The Canton Tower stands beside the Pearl River in Guangzhou, China. Its tall body looks gently twisted and lights up in color at night."
+      }
+    },
+    {
+      "id": "cn-tower",
+      "country": "CAN",
+      "names": {
+        "zh": "加拿大国家电视塔",
+        "yue": "加拿大國家電視塔",
+        "en": "CN Tower"
+      },
+      "kind": "landmark",
+      "image": "/media/cn-tower.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -79.387,
+        43.643
+      ],
+      "text": {
+        "zh": "加拿大国家电视塔在多伦多，是一座非常高的观景塔，可以俯瞰安大略湖。",
+        "yue": "加拿大國家電視塔喺多倫多，係一座非常高嘅觀景塔，可以俯瞰安大略湖。",
+        "en": "The CN Tower in Toronto, Canada, is a very tall observation tower with views over Lake Ontario."
+      }
+    },
+    {
+      "id": "golden-gate-bridge",
+      "country": "USA",
+      "names": {
+        "zh": "金门大桥",
+        "yue": "金門大橋",
+        "en": "Golden Gate Bridge"
+      },
+      "kind": "landmark",
+      "image": "/media/golden-gate-bridge.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -122.478,
+        37.819
+      ],
+      "text": {
+        "zh": "金门大桥在美国旧金山，是一座橘红色的悬索桥，横跨金门海峡。",
+        "yue": "金門大橋喺美國三藩市，係一座橘紅色嘅吊橋，橫跨金門海峽。",
+        "en": "The Golden Gate Bridge in San Francisco, United States, is an orange-red suspension bridge across the Golden Gate strait."
+      }
+    },
+    {
+      "id": "niagara-falls",
+      "country": "USA",
+      "names": {
+        "zh": "尼亚加拉瀑布",
+        "yue": "尼亞加拉瀑布",
+        "en": "Niagara Falls"
+      },
+      "kind": "landmark",
+      "image": "/media/niagara-falls.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -79.045,
+        43.09
+      ],
+      "text": {
+        "zh": "尼亚加拉瀑布位于美国和加拿大边境，宽阔的水流从高处倾泻而下，水雾弥漫。",
+        "yue": "尼亞加拉瀑布位於美國同加拿大邊境，闊闊嘅水流由高處傾瀉而下，水霧瀰漫。",
+        "en": "Niagara Falls lies on the border of the United States and Canada, where a wide river pours over a high cliff and sends up mist."
+      }
+    },
+    {
+      "id": "grand-canyon",
+      "country": "USA",
+      "names": {
+        "zh": "大峡谷",
+        "yue": "大峽谷",
+        "en": "Grand Canyon"
+      },
+      "kind": "landmark",
+      "image": "/media/grand-canyon.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -112.14,
+        36.06
+      ],
+      "text": {
+        "zh": "大峡谷在美国亚利桑那州，科罗拉多河经过漫长岁月切出了深深的峡谷，岩层色彩丰富。",
+        "yue": "大峽谷喺美國亞利桑那州，科羅拉多河經過漫長歲月切出深深嘅峽谷，岩層色彩豐富。",
+        "en": "The Grand Canyon in Arizona, United States, was carved over a very long time by the Colorado River, and its rock layers show many colors."
+      }
+    },
+    {
+      "id": "mount-rushmore",
+      "country": "USA",
+      "names": {
+        "zh": "拉什莫尔山",
+        "yue": "拉什莫爾山",
+        "en": "Mount Rushmore"
+      },
+      "kind": "landmark",
+      "image": "/media/mount-rushmore.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -103.459,
+        43.879
+      ],
+      "text": {
+        "zh": "拉什莫尔山在美国南达科他州，山壁上雕刻着四位美国总统的巨大头像。",
+        "yue": "拉什莫爾山喺美國南達科他州，山壁上雕刻住四位美國總統嘅巨大頭像。",
+        "en": "Mount Rushmore in South Dakota, United States, has huge faces of four American presidents carved into the rock."
+      }
+    },
+    {
+      "id": "yellowstone",
+      "country": "USA",
+      "names": {
+        "zh": "黄石国家公园",
+        "yue": "黃石國家公園",
+        "en": "Yellowstone"
+      },
+      "kind": "landmark",
+      "image": "/media/yellowstone.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -110.83,
+        44.46
+      ],
+      "text": {
+        "zh": "黄石国家公园在美国西部，有喷泉、温泉和野牛等野生动物。",
+        "yue": "黃石國家公園喺美國西部，有噴泉、溫泉同野牛等野生動物。",
+        "en": "Yellowstone National Park in the western United States has geysers, hot springs, and wildlife such as bison."
+      }
+    },
+    {
+      "id": "teotihuacan",
+      "country": "MEX",
+      "names": {
+        "zh": "特奥蒂瓦坎",
+        "yue": "特奧蒂瓦坎",
+        "en": "Teotihuacan"
+      },
+      "kind": "landmark",
+      "image": "/media/teotihuacan.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -98.844,
+        19.692
+      ],
+      "text": {
+        "zh": "特奥蒂瓦坎在墨西哥城附近，有巨大的太阳金字塔和月亮金字塔。",
+        "yue": "特奧蒂瓦坎喺墨西哥城附近，有巨大嘅太陽金字塔同月亮金字塔。",
+        "en": "Teotihuacan, near Mexico City, has the huge Pyramid of the Sun and Pyramid of the Moon."
+      }
+    },
+    {
+      "id": "iguazu-falls",
+      "country": "ARG",
+      "names": {
+        "zh": "伊瓜苏瀑布",
+        "yue": "伊瓜蘇瀑布",
+        "en": "Iguazu Falls"
+      },
+      "kind": "landmark",
+      "image": "/media/iguazu-falls.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -54.44,
+        -25.69
+      ],
+      "text": {
+        "zh": "伊瓜苏瀑布位于阿根廷和巴西边境，数百道瀑布从悬崖上落下，周围是茂密的森林。",
+        "yue": "伊瓜蘇瀑布位於阿根廷同巴西邊境，數百道瀑布由懸崖上落下，周圍係茂密嘅森林。",
+        "en": "Iguazu Falls lies on the border of Argentina and Brazil, where hundreds of waterfalls drop from cliffs amid thick forest."
+      }
+    },
+    {
+      "id": "sugarloaf",
+      "country": "BRA",
+      "names": {
+        "zh": "糖面包山",
+        "yue": "糖麵包山",
+        "en": "Sugarloaf Mountain"
+      },
+      "kind": "landmark",
+      "image": "/media/sugarloaf.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        -43.157,
+        -22.949
+      ],
+      "text": {
+        "zh": "糖面包山在巴西里约热内卢的海边，圆圆的山峰像一块糖面包，可以坐缆车上去。",
+        "yue": "糖麵包山喺巴西里約熱內盧嘅海邊，圓圓嘅山峰好似一塊糖麵包，可以坐纜車上去。",
+        "en": "Sugarloaf Mountain by the sea in Rio de Janeiro, Brazil, has a rounded peak, and a cable car goes to the top."
+      }
+    },
+    {
+      "id": "sydney-harbour-bridge",
+      "country": "AUS",
+      "names": {
+        "zh": "悉尼海港大桥",
+        "yue": "悉尼海港大橋",
+        "en": "Sydney Harbour Bridge"
+      },
+      "kind": "landmark",
+      "image": "/media/sydney-harbour-bridge.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        151.211,
+        -33.852
+      ],
+      "text": {
+        "zh": "悉尼海港大桥在澳大利亚悉尼，巨大的钢拱横跨海港，旁边就是悉尼歌剧院。",
+        "yue": "悉尼海港大橋喺澳洲悉尼，巨大嘅鋼拱橫跨海港，旁邊就係悉尼歌劇院。",
+        "en": "The Sydney Harbour Bridge in Australia has a huge steel arch across the harbour, next to the Sydney Opera House."
+      }
+    },
+    {
+      "id": "uluru",
+      "country": "AUS",
+      "names": {
+        "zh": "乌鲁鲁",
+        "yue": "烏魯魯",
+        "en": "Uluru"
+      },
+      "kind": "landmark",
+      "image": "/media/uluru.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        131.036,
+        -25.345
+      ],
+      "text": {
+        "zh": "乌鲁鲁是澳大利亚中部的一块巨大红色岩石，日出和日落时会变成鲜艳的红色。",
+        "yue": "烏魯魯係澳洲中部嘅一塊巨大紅色岩石，日出同日落時會變成鮮艷嘅紅色。",
+        "en": "Uluru is a huge red rock in central Australia. At sunrise and sunset it turns a bright red."
+      }
+    },
+    {
+      "id": "milford-sound",
+      "country": "NZL",
+      "names": {
+        "zh": "米尔福德峡湾",
+        "yue": "米爾福德峽灣",
+        "en": "Milford Sound"
+      },
+      "kind": "landmark",
+      "image": "/media/milford-sound.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        167.9,
+        -44.65
+      ],
+      "text": {
+        "zh": "米尔福德峡湾在新西兰南岛，陡峭的山壁夹着深蓝的海水，常有瀑布从山上落下。",
+        "yue": "米爾福德峽灣喺新西蘭南島，陡峭嘅山壁夾住深藍嘅海水，經常有瀑布由山上落下。",
+        "en": "Milford Sound on New Zealand's South Island has steep cliffs around deep blue water, with waterfalls falling from the mountains."
+      }
+    }
+  ]
+}

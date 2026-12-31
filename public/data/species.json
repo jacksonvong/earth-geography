@@ -1,0 +1,2340 @@
+{
+  "species": [
+    {
+      "id": "snow-leopard",
+      "kind": "animal",
+      "names": {
+        "zh": "雪豹",
+        "yue": "雪豹",
+        "en": "Snow leopard"
+      },
+      "image": "/media/snow-leopard.jpg",
+      "imageSource": "Wikimedia Commons (Snow leopard)",
+      "coords": [
+        [
+          88,
+          35
+        ],
+        [
+          75,
+          38.5
+        ],
+        [
+          95,
+          32
+        ]
+      ],
+      "regions": [
+        "Tibetan Plateau",
+        "Himalaya",
+        "青藏高原",
+        "喜马拉雅",
+        "喜马拉雅山脉",
+        "Himalayas",
+        "Pamir mountains",
+        "Karakoram",
+        "Kunlun Mountains",
+        "Hindu Kush",
+        "Tian Shan"
+      ],
+      "text": {
+        "zh": "雪豹生活在中亚和喜马拉雅等高海拔山地，善于在悬崖和岩石间活动，是高原生态系统的旗舰物种。",
+        "yue": "雪豹生活喺中亞同喜馬拉雅等高海拔山地，擅長喺懸崖同岩石之間活動，係高原生態系統嘅旗艦物種。",
+        "en": "Snow leopards live in high mountains of Central Asia and the Himalaya. They move agilely among cliffs and rocks."
+      }
+    },
+    {
+      "id": "tibetan-antelope",
+      "kind": "animal",
+      "names": {
+        "zh": "藏羚羊",
+        "yue": "藏羚羊",
+        "en": "Tibetan antelope"
+      },
+      "image": "/media/tibetan-antelope.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          90,
+          34.5
+        ],
+        [
+          85,
+          35.5
+        ]
+      ],
+      "regions": [
+        "Tibetan Plateau",
+        "青藏高原",
+        "Kunlun Mountains"
+      ],
+      "text": {
+        "zh": "藏羚羊主要分布在青藏高原，适应高寒缺氧环境，是中国国家一级保护动物。",
+        "yue": "藏羚羊主要分布喺青藏高原，適應高寒缺氧環境，係中國國家一級保護動物。",
+        "en": "Tibetan antelopes live mainly on the Qinghai–Tibet Plateau and are adapted to cold, thin air."
+      }
+    },
+    {
+      "id": "snow-lotus",
+      "kind": "plant",
+      "names": {
+        "zh": "雪莲",
+        "yue": "雪蓮",
+        "en": "Snow lotus"
+      },
+      "image": "/media/snow-lotus.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          87,
+          36
+        ],
+        [
+          92,
+          33.5
+        ]
+      ],
+      "regions": [
+        "Tibetan Plateau",
+        "Tianshan",
+        "青藏高原",
+        "天山",
+        "Tian Shan",
+        "Kunlun Mountains",
+        "Karakoram"
+      ],
+      "text": {
+        "zh": "雪莲生长在高海拔岩石缝隙中，耐寒耐旱，是高原地区著名的高山植物。",
+        "yue": "雪蓮生長喺高海拔岩石縫隙入面，耐寒耐旱，係高原地區出名嘅高山植物。",
+        "en": "Snow lotuses grow in rocky crevices at high altitude and tolerate cold and drought."
+      }
+    },
+    {
+      "id": "giant-panda",
+      "kind": "animal",
+      "names": {
+        "zh": "大熊猫",
+        "yue": "大熊貓",
+        "en": "Giant panda"
+      },
+      "image": "/media/giant-panda.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          103.5,
+          30.5
+        ],
+        [
+          104.2,
+          33
+        ]
+      ],
+      "regions": [
+        "Sichuan",
+        "Qinling",
+        "四川盆地",
+        "秦岭",
+        "Sichuan Basin"
+      ],
+      "text": {
+        "zh": "大熊猫主要生活在中国四川、陕西、甘肃的山地竹林中，以竹子为主要食物。",
+        "yue": "大熊貓主要生活喺中國四川、陝西、甘肅嘅山地竹林，主要以竹子做食物。",
+        "en": "Giant pandas live in mountain bamboo forests of Sichuan, Shaanxi and Gansu in China."
+      },
+      "forest": {
+        "biomes": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "bamboo",
+      "kind": "plant",
+      "names": {
+        "zh": "竹子",
+        "yue": "竹",
+        "en": "Bamboo"
+      },
+      "image": "/media/bamboo.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          104,
+          30
+        ],
+        [
+          113,
+          25
+        ],
+        [
+          121,
+          24.5
+        ]
+      ],
+      "regions": [
+        "四川盆地",
+        "长江中下游平原",
+        "江南",
+        "Sichuan Basin",
+        "Nanling Mountains"
+      ],
+      "text": {
+        "zh": "竹子生长快，分布在东亚等温暖湿润地区，是大熊猫的主要食物，也常见于山地和丘陵。",
+        "yue": "竹生長快，分布喺東亞等溫暖潮濕地區，係大熊貓嘅主要食物，山區同丘陵都常見。",
+        "en": "Bamboo grows quickly in warm, humid parts of East Asia and is the main food of giant pandas."
+      },
+      "forest": {
+        "biomes": [
+          1,
+          4,
+          5
+        ],
+        "provinces": [
+          "CHN:Guangdong",
+          "CHN:Fujian",
+          "CHN:Zhejiang",
+          "CHN:Jiangxi",
+          "CHN:Hunan"
+        ]
+      }
+    },
+    {
+      "id": "yangtze-alligator",
+      "kind": "animal",
+      "names": {
+        "zh": "扬子鳄",
+        "yue": "揚子鱷",
+        "en": "Chinese alligator"
+      },
+      "image": "/media/yangtze-alligator.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          118.5,
+          31
+        ]
+      ],
+      "regions": [
+        "长江",
+        "Yangtze",
+        "长江中下游平原"
+      ],
+      "text": {
+        "zh": "扬子鳄是中国特有的淡水鳄类，主要分布在长江中下游一带的湿地和湖泊。",
+        "yue": "揚子鱷係中國特有嘅淡水鱷類，主要分布喺長江中下游一帶嘅濕地同湖泊。",
+        "en": "The Chinese alligator is a freshwater crocodile endemic to wetlands of the lower Yangtze."
+      }
+    },
+    {
+      "id": "metasequoia",
+      "kind": "plant",
+      "names": {
+        "zh": "水杉",
+        "yue": "水杉",
+        "en": "Dawn redwood"
+      },
+      "image": "/media/metasequoia.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          109,
+          30
+        ],
+        [
+          118,
+          30.5
+        ]
+      ],
+      "regions": [
+        "长江",
+        "四川盆地",
+        "长江中下游平原",
+        "Sichuan Basin",
+        "Yangtze"
+      ],
+      "text": {
+        "zh": "水杉曾被认为已灭绝，后来在中国重新发现，是著名的“活化石”树木。",
+        "yue": "水杉曾經被認為已經絕種，後來喺中國重新發現，係出名嘅「活化石」樹木。",
+        "en": "Dawn redwood was once thought extinct and was rediscovered in China; it is a living-fossil tree."
+      },
+      "forest": {
+        "biomes": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "jaguar",
+      "kind": "animal",
+      "names": {
+        "zh": "美洲豹",
+        "yue": "美洲豹",
+        "en": "Jaguar"
+      },
+      "image": "/media/jaguar.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          -60,
+          -5
+        ],
+        [
+          -70,
+          -10
+        ]
+      ],
+      "regions": [
+        "Amazon Basin",
+        "亚马孙平原",
+        "Amazon",
+        "亞馬遜盆地",
+        "Amazon basin",
+        "亚马孙",
+        "Amazonas",
+        "Mato Grosso Plateau"
+      ],
+      "text": {
+        "zh": "美洲豹是美洲最大的猫科动物，常见于亚马孙雨林，善于游泳和伏击猎物。",
+        "yue": "美洲豹係美洲最大嘅貓科動物，常見於亞馬孫雨林，擅長游水同伏擊獵物。",
+        "en": "Jaguars are the largest cats in the Americas and live in Amazon rainforests; they swim well."
+      },
+      "forest": {
+        "biomes": [
+          1,
+          2
+        ],
+        "provinces": [
+          "BRA:Amazonas",
+          "BRA:Acre",
+          "BRA:Pará",
+          "BRA:Amapá",
+          "BRA:Rondônia",
+          "BRA:Roraima",
+          "BRA:Mato Grosso"
+        ]
+      }
+    },
+    {
+      "id": "brazil-nut",
+      "kind": "plant",
+      "names": {
+        "zh": "巴西坚果树",
+        "yue": "巴西堅果樹",
+        "en": "Brazil nut tree"
+      },
+      "image": "/media/brazil-nut.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          -63,
+          -8
+        ]
+      ],
+      "regions": [
+        "Amazon Basin",
+        "亚马孙平原",
+        "亞馬遜盆地",
+        "Amazon basin",
+        "Amazonas"
+      ],
+      "text": {
+        "zh": "巴西坚果树是亚马孙雨林中的高大乔木，依赖雨林中的特定蜜蜂传粉。",
+        "yue": "巴西堅果樹係亞馬孫雨林入面嘅高大喬木，依靠雨林入面特定蜜蜂傳粉。",
+        "en": "Brazil nut trees are tall Amazon rainforest trees that depend on specific bees for pollination."
+      },
+      "forest": {
+        "biomes": [
+          1
+        ],
+        "provinces": [
+          "BRA:Amazonas",
+          "BRA:Acre",
+          "BRA:Pará",
+          "BRA:Amapá",
+          "BRA:Rondônia",
+          "BRA:Roraima",
+          "BRA:Mato Grosso"
+        ]
+      }
+    },
+    {
+      "id": "african-elephant",
+      "kind": "animal",
+      "names": {
+        "zh": "非洲象",
+        "yue": "非洲象",
+        "en": "African elephant"
+      },
+      "image": "/media/african-elephant.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          35,
+          0
+        ],
+        [
+          25,
+          -15
+        ],
+        [
+          37,
+          -2.5
+        ]
+      ],
+      "regions": [
+        "East African Plateau",
+        "Savanna",
+        "东非高原",
+        "East African"
+      ],
+      "text": {
+        "zh": "非洲象是陆地上最大的动物之一，生活在非洲草原和疏林地带，以植物为食。",
+        "yue": "非洲象係陸地上最大嘅動物之一，生活喺非洲草原同疏林地帶，食植物。",
+        "en": "African elephants are among the largest land animals and live in African savannas and woodlands."
+      },
+      "forest": {
+        "biomes": [
+          1,
+          2
+        ],
+        "regions": [
+          "Congo basin"
+        ]
+      }
+    },
+    {
+      "id": "acacia",
+      "kind": "plant",
+      "names": {
+        "zh": "金合欢",
+        "yue": "金合歡",
+        "en": "Acacia"
+      },
+      "image": "/media/acacia.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          36,
+          -1.5
+        ],
+        [
+          25,
+          -20
+        ]
+      ],
+      "regions": [
+        "East African Plateau",
+        "Savanna",
+        "东非高原",
+        "East African",
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "金合欢常见于非洲稀树草原，树冠常呈伞状，是草原景观的重要组成部分。",
+        "yue": "金合歡常見於非洲稀樹草原，樹冠好多時好似遮傘，係草原景觀嘅重要部分。",
+        "en": "Acacias are common on African savannas; many have umbrella-shaped crowns."
+      }
+    },
+    {
+      "id": "polar-bear",
+      "kind": "animal",
+      "names": {
+        "zh": "北极熊",
+        "yue": "北極熊",
+        "en": "Polar bear"
+      },
+      "image": "/media/polar-bear.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          -40,
+          75
+        ],
+        [
+          50,
+          78
+        ],
+        [
+          -100,
+          72
+        ]
+      ],
+      "regions": [
+        "Arctic",
+        "北极",
+        "Arctic Ocean"
+      ],
+      "text": {
+        "zh": "北极熊生活在北极海冰附近，主要以海豹为食，是北极地区的代表性动物。",
+        "yue": "北極熊生活喺北極海冰附近，主要以海豹做食物，係北極地區嘅代表性動物。",
+        "en": "Polar bears live near Arctic sea ice and mainly hunt seals."
+      }
+    },
+    {
+      "id": "kangaroo",
+      "kind": "animal",
+      "names": {
+        "zh": "袋鼠",
+        "yue": "袋鼠",
+        "en": "Kangaroo"
+      },
+      "image": "/media/kangaroo.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          135,
+          -25
+        ],
+        [
+          145,
+          -32
+        ]
+      ],
+      "regions": [
+        "Australian Shield",
+        "Great Dividing Range",
+        "澳大利亚",
+        "Western Plateau",
+        "Great Sandy Desert",
+        "Great Victoria Desert",
+        "Gibson Desert",
+        "Great Artesian Basin",
+        "Murray–Darling basin"
+      ],
+      "text": {
+        "zh": "袋鼠是澳大利亚特有的有袋动物，善于用后肢跳跃，生活在草原和疏林中。",
+        "yue": "袋鼠係澳大利亞特有嘅有袋動物，擅長用後肢跳躍，生活喺草原同疏林。",
+        "en": "Kangaroos are marsupials native to Australia and hop on strong hind legs."
+      }
+    },
+    {
+      "id": "eucalyptus",
+      "kind": "plant",
+      "names": {
+        "zh": "桉树",
+        "yue": "桉樹",
+        "en": "Eucalyptus"
+      },
+      "image": "/media/eucalyptus.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          145,
+          -37
+        ],
+        [
+          150,
+          -33
+        ]
+      ],
+      "regions": [
+        "Great Dividing Range",
+        "澳大利亚",
+        "Western Plateau",
+        "Great Sandy Desert",
+        "Great Victoria Desert",
+        "Gibson Desert",
+        "Great Artesian Basin",
+        "Murray–Darling basin"
+      ],
+      "text": {
+        "zh": "桉树原产澳大利亚，种类很多，是考拉等动物的重要食物来源。",
+        "yue": "桉樹原產澳大利亞，種類好多，係樹熊等動物嘅重要食物來源。",
+        "en": "Eucalyptus trees are native to Australia and are an important food source for koalas."
+      },
+      "forest": {
+        "biomes": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "brown-bear",
+      "kind": "animal",
+      "names": {
+        "zh": "棕熊",
+        "yue": "棕熊",
+        "en": "Brown bear"
+      },
+      "image": "/media/brown-bear.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          140,
+          44
+        ],
+        [
+          -115,
+          50
+        ],
+        [
+          25,
+          65
+        ]
+      ],
+      "regions": [
+        "Rocky Mountains",
+        "Alps",
+        "西伯利亚",
+        "Rocky",
+        "洛磯山脈",
+        "阿尔卑斯山",
+        "West Siberian Plain",
+        "Central Siberian Plateau"
+      ],
+      "text": {
+        "zh": "棕熊分布广泛，出现在北美、欧洲和亚洲的森林与山地，食性较杂。",
+        "yue": "棕熊分布好廣，出現喺北美、歐洲同亞洲嘅森林同山地，食性比較雜。",
+        "en": "Brown bears live across forests and mountains of North America, Europe and Asia."
+      },
+      "forest": {
+        "biomes": [
+          4,
+          5,
+          6
+        ],
+        "countries": [
+          {
+            "code": "FIN",
+            "biomes": [
+              6
+            ]
+          },
+          {
+            "code": "SWE",
+            "biomes": [
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edelveiss",
+      "kind": "plant",
+      "names": {
+        "zh": "雪绒花",
+        "yue": "雪絨花",
+        "en": "Edelweiss"
+      },
+      "image": "/media/edelweiss.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          10,
+          46.5
+        ],
+        [
+          8,
+          46
+        ]
+      ],
+      "regions": [
+        "Alps",
+        "阿尔卑斯"
+      ],
+      "text": {
+        "zh": "雪绒花生长在阿尔卑斯等高海拔草甸和岩缝中，是高山地区的著名花卉。",
+        "yue": "雪絨花生長喺阿爾卑斯等高海拔草甸同岩縫，係高山地區出名嘅花卉。",
+        "en": "Edelweiss grows in high Alpine meadows and rocky crevices."
+      }
+    },
+    {
+      "id": "camel",
+      "kind": "animal",
+      "names": {
+        "zh": "骆驼",
+        "yue": "駱駝",
+        "en": "Camel"
+      },
+      "image": "/media/camel.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          55,
+          25
+        ],
+        [
+          105,
+          40
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "regions": [
+        "Sahara",
+        "Arabian Desert",
+        "Gobi",
+        "塔克拉玛干",
+        "撒哈拉",
+        "撒哈拉沙漠",
+        "Gobi Desert",
+        "Rub' al Khali",
+        "Syrian Desert",
+        "Thar Desert",
+        "Karakum Desert",
+        "Kyzyl Kum",
+        "Ordos Desert",
+        "Mongolian Plateau",
+        "Sahel",
+        "Western Desert",
+        "Nubian Desert",
+        "Libyan Desert",
+        "Murzuq Desert",
+        "Hamada du Draa",
+        "Ténéré",
+        "Tassili oua-n-Ahaggar",
+        "Tassili n'Ajjer",
+        "Calanshio Sand Sea",
+        "Grand Erg Oriental",
+        "Grand Erg Occidental",
+        "Erg Chech",
+        "El Djouf",
+        "塔克拉玛干沙漠",
+        "Taklamakan"
+      ],
+      "text": {
+        "zh": "骆驼善于在沙漠中行走和储水，是干旱地区重要的运输和伴侣动物。",
+        "yue": "駱駝擅長喺沙漠入面行同儲水，係乾旱地區重要嘅運輸同伴侶動物。",
+        "en": "Camels travel and store water well in deserts and have long helped people in dry lands."
+      }
+    },
+    {
+      "id": "date-palm",
+      "kind": "plant",
+      "names": {
+        "zh": "椰枣树",
+        "yue": "椰棗樹",
+        "en": "Date palm"
+      },
+      "image": "/media/date-palm.jpg",
+      "imageSource": "Wikimedia Commons",
+      "coords": [
+        [
+          45,
+          25
+        ],
+        [
+          55,
+          24
+        ]
+      ],
+      "regions": [
+        "Arabian Desert",
+        "Sahara",
+        "撒哈拉",
+        "撒哈拉沙漠",
+        "Rub' al Khali",
+        "Syrian Desert",
+        "Western Desert",
+        "Nubian Desert",
+        "Libyan Desert",
+        "Murzuq Desert",
+        "Hamada du Draa",
+        "Ténéré",
+        "Tassili oua-n-Ahaggar",
+        "Tassili n'Ajjer",
+        "Calanshio Sand Sea",
+        "Grand Erg Oriental",
+        "Grand Erg Occidental",
+        "Erg Chech",
+        "El Djouf"
+      ],
+      "text": {
+        "zh": "椰枣树常见于西亚和北非绿洲，果实可食用，是沙漠绿洲农业的重要作物。",
+        "yue": "椰棗樹常見於西亞同北非綠洲，果實可以食，係沙漠綠洲農業嘅重要作物。",
+        "en": "Date palms grow in West Asian and North African oases and produce edible dates."
+      }
+    },
+    {
+      "id": "lion",
+      "kind": "animal",
+      "names": {
+        "zh": "狮子",
+        "yue": "獅子",
+        "en": "Lion"
+      },
+      "coords": [
+        [
+          31.5,
+          -24
+        ]
+      ],
+      "regions": [
+        "热带草原",
+        "Savanna",
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "狮子是产自非洲和亚洲的大型猫科动物，栖息于热带草原、半沙漠地带和较稀疏的旱林与灌木丛。成年雄狮的脖颈到脸周有长毛环绕，是它显著的特征。",
+        "yue": "獅子係產自非洲同亞洲嘅大型貓科動物，棲息喺熱帶草原、半沙漠地帶同較稀疏嘅旱林同灌木叢。成年雄獅由脖頸到臉周有長毛環繞，係佢顯著嘅特徵。",
+        "en": "The lion is a large cat that occurs in sub-Saharan Africa and India. Adult males are larger than females and have a prominent mane that extends from the head to the shoulders and chest."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Lion)",
+      "image": "/media/lion.jpg"
+    },
+    {
+      "id": "tiger",
+      "kind": "animal",
+      "names": {
+        "zh": "老虎",
+        "yue": "老虎",
+        "en": "Tiger"
+      },
+      "coords": [
+        [
+          80,
+          22
+        ]
+      ],
+      "regions": [
+        "亚洲",
+        "Asia",
+        "印度",
+        "India",
+        "Deccan Plateau",
+        "Indo-Gangetic Plain",
+        "Western Ghats"
+      ],
+      "text": {
+        "zh": "虎俗称老虎，是现存体型最大的猫科动物之一，原产于亚洲。它最明显的特征是白色到橘黄色的毛皮上有黑色垂直条纹，有助于捕猎时隐蔽自身。",
+        "yue": "虎俗稱老虎，係現存體型最大嘅貓科動物之一，原產於亞洲。佢最明顯嘅特徵係白色到橘黃色嘅毛皮上有黑色垂直條紋，有助於捕獵時隱蔽自身。",
+        "en": "The tiger is a large cat native to Asia. Its most obvious feature is the black vertical stripes on fur that ranges from white to orange, which help conceal it while hunting."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Tiger)",
+      "image": "/media/tiger.jpg",
+      "forest": {
+        "biomes": [
+          1,
+          2
+        ],
+        "provinces": [
+          "IND:Madhya Pradesh",
+          "IND:Assam",
+          "IND:Uttarakhand",
+          "IND:Karnataka",
+          "IND:Kerala"
+        ]
+      }
+    },
+    {
+      "id": "koala",
+      "kind": "animal",
+      "names": {
+        "zh": "考拉",
+        "yue": "樹熊",
+        "en": "Koala"
+      },
+      "coords": [
+        [
+          152.5,
+          -27.5
+        ]
+      ],
+      "regions": [
+        "澳大利亚",
+        "Australia",
+        "Great Dividing Range"
+      ],
+      "text": {
+        "zh": "考拉又称树袋熊，是澳大利亚特有的有袋类动物。它分布在澳大利亚东部和南部低海拔、不密集的桉树林中，以桉树叶为食。",
+        "yue": "樹熊又音譯考拉，係澳洲特有嘅有袋類動物。佢分布喺澳洲東部同南部低海拔、唔密集嘅桉樹林中。",
+        "en": "The koala is an arboreal marsupial native to Australia. It lives in eucalyptus forests of the continent's eastern and southern regions and is recognisable by its stout body and large, fluffy ears."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Koala)",
+      "image": "/media/koala.jpg",
+      "forest": {
+        "biomes": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "emperor-penguin",
+      "kind": "animal",
+      "names": {
+        "zh": "帝企鹅",
+        "yue": "帝企鵝",
+        "en": "Emperor penguin"
+      },
+      "coords": [
+        [
+          20,
+          -72
+        ]
+      ],
+      "regions": [
+        "南极洲",
+        "Antarctica",
+        "南极",
+        "Southern Ocean"
+      ],
+      "text": {
+        "zh": "帝企鹅是企鹅科中体型最大的物种，仅分布于南极洲。成年帝企鹅身高可达约120厘米，头部和背部为黑色，腹部为白色。",
+        "yue": "帝企鵝係企鵝科中體型最大嘅物種，只分布喺南極洲。成年帝企鵝身高可達約120厘米，頭部同背部係黑色，腹部係白色。",
+        "en": "The emperor penguin is the tallest and heaviest living penguin species and is endemic to Antarctica. Its head and back are black, sharply delineated from the white belly."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Emperor penguin)",
+      "image": "/media/emperor-penguin.jpg"
+    },
+    {
+      "id": "mountain-gorilla",
+      "kind": "animal",
+      "names": {
+        "zh": "山地大猩猩",
+        "yue": "山地大猩猩",
+        "en": "Mountain gorilla"
+      },
+      "coords": [
+        [
+          29.5,
+          -1.4
+        ]
+      ],
+      "regions": [
+        "中非"
+      ],
+      "text": {
+        "zh": "山地大猩猩是东部大猩猩的两个亚种之一，被世界自然保护联盟列为濒危物种。其中一群生活在中非维龙加山脉的国家公园里。",
+        "yue": "山地大猩猩係東部大猩猩兩個亞種之一，被世界自然保護聯盟列為瀕危物種。其中一群生活喺中非維龍加山脈嘅國家公園。",
+        "en": "The mountain gorilla is one of the two subspecies of the eastern gorilla and is listed as endangered by the IUCN. One population lives in national parks of the Virunga Mountains in central Africa."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Mountain gorilla)",
+      "image": "/media/mountain-gorilla.jpg",
+      "forest": {
+        "biomes": [
+          1
+        ],
+        "provinces": [
+          "COD:North Kivu"
+        ]
+      }
+    },
+    {
+      "id": "red-panda",
+      "kind": "animal",
+      "names": {
+        "zh": "小熊猫",
+        "yue": "小熊貓",
+        "en": "Red panda"
+      },
+      "coords": [
+        [
+          88,
+          27.4
+        ]
+      ],
+      "regions": [
+        "喜马拉雅",
+        "Himalaya",
+        "中国西南",
+        "Himalayas"
+      ],
+      "text": {
+        "zh": "小熊猫是一种小型哺乳动物，原产于喜马拉雅东部和中国西南地区。它有红褐色的皮毛和长而蓬松的尾巴，善于爬树，主要以竹笋为食。",
+        "yue": "小熊貓係一種小型哺乳動物，原產於喜馬拉雅東部同中國西南地區。佢有紅褐色嘅皮毛同長而蓬鬆嘅尾巴，善於爬樹，主要以竹筍為食。",
+        "en": "The red panda is a small mammal native to the eastern Himalayas and southwestern China. It has dense reddish-brown fur and a ringed tail, and is well adapted to climbing."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Red panda)",
+      "image": "/media/red-panda.jpg",
+      "forest": {
+        "biomes": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "baobab",
+      "kind": "plant",
+      "names": {
+        "zh": "猴面包树",
+        "yue": "猴麵包樹",
+        "en": "Baobab"
+      },
+      "coords": [
+        [
+          44.7,
+          -20.2
+        ],
+        [
+          35,
+          -5
+        ]
+      ],
+      "regions": [
+        "马达加斯加",
+        "Madagascar"
+      ],
+      "text": {
+        "zh": "猴面包树是一种大型落叶乔木，原产于热带非洲、马达加斯加和澳大利亚。它会开出巨大的白花，果实在非洲是一种传统的食用植物。",
+        "yue": "猴麵包樹係一種大型落葉喬木，原產於熱帶非洲、馬達加斯加同澳洲。佢會開出巨大嘅白花，果實喺非洲係一種傳統嘅食用植物。",
+        "en": "Baobabs are medium-to-large deciduous trees native to Africa, Australia and Madagascar. They produce large white flowers, and the fruit is a traditional food plant in Africa."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Adansonia_grandidieri04.jpg)",
+      "image": "/media/baobab-v2.jpg",
+      "forest": {
+        "biomes": [
+          2
+        ],
+        "countries": [
+          {
+            "code": "MDG",
+            "biomes": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "saguaro",
+      "kind": "plant",
+      "names": {
+        "zh": "巨人柱",
+        "yue": "巨人柱",
+        "en": "Saguaro"
+      },
+      "coords": [
+        [
+          -111,
+          32.3
+        ]
+      ],
+      "regions": [
+        "北美洲",
+        "North America",
+        "索诺拉沙漠",
+        "Sonoran Desert"
+      ],
+      "text": {
+        "zh": "巨人柱是仙人掌科巨人柱属的唯一物种，高度可超过12米，原产于美国亚利桑那州和墨西哥索诺拉州等地的索诺拉沙漠。它的花是亚利桑那州的州花。",
+        "yue": "巨人柱係仙人掌科巨人柱屬嘅唯一物種，高度可超過12米，原產於美國亞利桑那州同墨西哥索諾拉州等地嘅索諾拉沙漠。佢嘅花係亞利桑那州嘅州花。",
+        "en": "The saguaro is a tree-like cactus that can grow over 12 meters tall. It is native to the Sonoran Desert in Arizona and the Mexican state of Sonora, and its blossom is the state flower of Arizona."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Saguaro)",
+      "image": "/media/saguaro.jpg"
+    },
+    {
+      "id": "giant-sequoia",
+      "kind": "plant",
+      "names": {
+        "zh": "巨杉",
+        "yue": "巨杉",
+        "en": "Giant sequoia"
+      },
+      "coords": [
+        [
+          -118.8,
+          36.6
+        ]
+      ],
+      "regions": [
+        "北美洲",
+        "North America",
+        "加利福尼亚",
+        "Sierra Nevada"
+      ],
+      "text": {
+        "zh": "巨杉是地球上最庞大的现存生物之一，主要分布在美国加利福尼亚州内华达山脉西坡。它平均可长到50至85米高，树龄极长。",
+        "yue": "巨杉係地球上最龐大嘅現存生物之一，主要分布喺美國加利福尼亞州內華達山脈西坡。佢平均可以長到50至85米高，樹齡極長。",
+        "en": "Giant sequoia specimens are among the largest trees on Earth. They are native to groves on the western slopes of the Sierra Nevada in California."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Sequoiadendron giganteum)",
+      "image": "/media/giant-sequoia.jpg",
+      "forest": {
+        "biomes": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "coconut",
+      "kind": "plant",
+      "names": {
+        "zh": "椰子",
+        "yue": "椰子",
+        "en": "Coconut"
+      },
+      "coords": [
+        [
+          121,
+          14
+        ]
+      ],
+      "regions": [
+        "热带",
+        "东南亚",
+        "Southeast Asia"
+      ],
+      "text": {
+        "zh": "椰子是棕榈科椰子属的唯一物种，原产于东南亚、新几内亚和西南太平洋，常见于热带沿海地区。它的果实可以随海浪漂流很远，再在远处生根。",
+        "yue": "椰子係棕櫚科椰子屬嘅唯一物種，原產於東南亞、新幾內亞同西南太平洋，常見於熱帶沿海地區。佢嘅果實可以隨海浪漂流好遠，再喺遠處生根。",
+        "en": "The coconut palm is the only living species of the genus Cocos. Originally native to Southeast Asia, New Guinea and the southwestern Pacific, it is widespread in coastal tropical regions."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Coconut)",
+      "image": "/media/coconut.jpg"
+    },
+    {
+      "id": "olive",
+      "kind": "plant",
+      "names": {
+        "zh": "油橄榄",
+        "yue": "油橄欖",
+        "en": "Olive"
+      },
+      "coords": [
+        [
+          23.5,
+          37.6
+        ]
+      ],
+      "regions": [
+        "地中海",
+        "Mediterranean",
+        "欧洲",
+        "Europe",
+        "Mediterranean Sea",
+        "Iberian Peninsula"
+      ],
+      "text": {
+        "zh": "油橄榄是一种常绿乔木，原产于东地中海沿岸等地。它的果实主要用于榨制橄榄油，是地中海地区的主要农作物之一，在西方也被用作和平的象征。",
+        "yue": "油橄欖係一種常綠喬木，原產於東地中海沿岸等地。佢嘅果實主要用嚟榨橄欖油，係地中海地區嘅主要農作物之一，喺西方亦被用作和平嘅象徵。",
+        "en": "The cultivated olive is an evergreen tree traced mainly to the Near East and the Mediterranean. Its fruit is a major Mediterranean crop used to produce olive oil."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Olive)",
+      "image": "/media/olive.jpg"
+    },
+    {
+      "id": "king-protea",
+      "kind": "plant",
+      "names": {
+        "zh": "帝王花",
+        "yue": "帝王花",
+        "en": "King protea"
+      },
+      "coords": [
+        [
+          19.2,
+          -33.4
+        ]
+      ],
+      "regions": [
+        "南非",
+        "South Africa",
+        "非洲"
+      ],
+      "text": {
+        "zh": "帝王花是南非的国花，广泛分布于南非西南部和南部的凡波斯地区。它拥有该属中最大的花序，花蜜会吸引鸟类前来取食并帮助传粉。",
+        "yue": "帝王花係南非嘅國花，廣泛分布喺南非西南部同南部嘅凡波斯地區。佢擁有該屬中最大嘅花序，花蜜會吸引鳥類嚟取食並幫助傳粉。",
+        "en": "The king protea has the largest flower head in its genus and is widely distributed in the fynbos of southwestern and southern South Africa. It is the national flower of South Africa."
+      },
+      "imageSource": "Wikimedia Commons / Wikipedia (Protea cynaroides)",
+      "image": "/media/king-protea.jpg"
+    },
+    {
+      "id": "giraffe",
+      "kind": "animal",
+      "names": {
+        "zh": "长颈鹿",
+        "yue": "長頸鹿",
+        "en": "Giraffe"
+      },
+      "coords": [
+        [
+          34.8,
+          -2.3
+        ],
+        [
+          27,
+          -20
+        ],
+        [
+          24,
+          -19
+        ]
+      ],
+      "regions": [
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "长颈鹿是现存陆地上最高的动物，常见于非洲稀树草原。它用长颈取食金合欢等高处树木的叶子。",
+        "yue": "長頸鹿係現存陸地上最高嘅動物，常見於非洲稀樹草原。佢用長頸食金合歡等高處樹木嘅葉。",
+        "en": "The giraffe is the tallest living land animal. It lives mainly in African savannas and uses its long neck to feed on leaves, including those of acacia trees."
+      },
+      "image": "/media/giraffe.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Giraffe_Mikumi_National_Park.jpg)"
+    },
+    {
+      "id": "spotted-hyena",
+      "kind": "animal",
+      "names": {
+        "zh": "斑鬣狗",
+        "yue": "斑鬣狗",
+        "en": "Spotted hyena"
+      },
+      "coords": [
+        [
+          35.2,
+          -1.5
+        ],
+        [
+          22,
+          -22
+        ],
+        [
+          31,
+          -6
+        ]
+      ],
+      "regions": [
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "斑鬣狗主要生活在非洲撒哈拉以南地区，身上有深色斑点。它们通常成群生活，既能合作捕猎，也会吃动物尸体。",
+        "yue": "斑鬣狗主要生活喺非洲撒哈拉以南地區，身上有深色斑點。佢哋通常成群生活，識得合作捕獵，亦會食動物屍體。",
+        "en": "Spotted hyenas live mainly in sub-Saharan Africa and have dark spots on their coats. They usually live in clans, hunt cooperatively, and also scavenge."
+      },
+      "image": "/media/spotted-hyena.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Spotted_hyena_(Crocuta_crocuta).jpg)"
+    },
+    {
+      "id": "zebra",
+      "kind": "animal",
+      "names": {
+        "zh": "斑马",
+        "yue": "斑馬",
+        "en": "Plains zebra"
+      },
+      "coords": [
+        [
+          35.8,
+          -2.8
+        ],
+        [
+          24,
+          -20
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "平原斑马是非洲草原上的食草动物，身上有黑白条纹，每匹斑马的条纹都不完全相同。它们成群活动，随季节寻找水源和草地。",
+        "yue": "平原斑馬係非洲草原上嘅食草動物，身上有黑白條紋，每匹斑馬嘅條紋都唔完全相同。佢哋成群活動，隨季節搵水源同草地。",
+        "en": "Plains zebras are grazing animals of African grasslands. Each has a distinctive pattern of black and white stripes, and herds move seasonally to find water and grass."
+      },
+      "image": "/media/zebra.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Equus_quagga_burchellii_-_Etosha,_2014.jpg)"
+    },
+    {
+      "id": "hippopotamus",
+      "kind": "animal",
+      "names": {
+        "zh": "河马",
+        "yue": "河馬",
+        "en": "Hippopotamus"
+      },
+      "coords": [
+        [
+          30.5,
+          -1
+        ],
+        [
+          26,
+          -16
+        ],
+        [
+          22.8,
+          -19.2
+        ]
+      ],
+      "regions": [
+        "Zambezi",
+        "Okavango",
+        "Limpopo",
+        "White Nile",
+        "Mountain Nile",
+        "Victoria Nile",
+        "Albert Nile"
+      ],
+      "text": {
+        "zh": "河马生活在非洲撒哈拉以南的河流、湖泊和沼泽中。白天大多待在水里，夜晚常上岸吃草。",
+        "yue": "河馬生活喺非洲撒哈拉以南嘅河流、湖泊同沼澤。日頭大多留喺水入面，夜晚通常會上岸食草。",
+        "en": "Hippopotamuses live in rivers, lakes, and swamps in sub-Saharan Africa. They spend much of the day in water and usually come ashore at night to graze."
+      },
+      "image": "/media/hippopotamus.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Portrait_Hippopotamus_in_the_water.jpg)"
+    },
+    {
+      "id": "black-rhinoceros",
+      "kind": "animal",
+      "names": {
+        "zh": "黑犀牛",
+        "yue": "黑犀牛",
+        "en": "Black rhinoceros"
+      },
+      "coords": [
+        [
+          36,
+          -1.5
+        ],
+        [
+          16,
+          -20
+        ]
+      ],
+      "regions": [
+        "Namib"
+      ],
+      "text": {
+        "zh": "黑犀牛分布于非洲东部和南部的稀树草原与灌木丛，鼻子上方长着两只角。它以树叶和嫩枝为食，是极度濒危的动物。",
+        "yue": "黑犀牛分布喺非洲東部同南部嘅稀樹草原同灌木叢，鼻上面長咗兩隻角。佢食樹葉同嫩枝，係極度瀕危嘅動物。",
+        "en": "Black rhinoceroses live in savannas and shrublands of eastern and southern Africa. They have two horns, feed on leaves and shoots, and are critically endangered."
+      },
+      "image": "/media/black-rhinoceros.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Black_Rhino_at_Working_with_Wildlife.jpg)"
+    },
+    {
+      "id": "cheetah",
+      "kind": "animal",
+      "names": {
+        "zh": "猎豹",
+        "yue": "獵豹",
+        "en": "Cheetah"
+      },
+      "coords": [
+        [
+          36.8,
+          -2.5
+        ],
+        [
+          17,
+          -23
+        ],
+        [
+          21,
+          -24
+        ]
+      ],
+      "regions": [
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "猎豹是陆地上奔跑最快的动物，身上布满黑色实心斑点。它常见于非洲开阔的草原，擅长短距离追逐猎物。",
+        "yue": "獵豹係陸地上跑得最快嘅動物，身上布滿黑色斑點。佢常見於非洲開闊嘅草原，擅長短距離追逐獵物。",
+        "en": "The cheetah is the fastest land animal and has solid black spots. It usually hunts in short bursts across open African grasslands."
+      },
+      "image": "/media/cheetah.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Male_cheetah_facing_left_in_South_Africa.jpg)"
+    },
+    {
+      "id": "meerkat",
+      "kind": "animal",
+      "names": {
+        "zh": "狐獴",
+        "yue": "狐獴",
+        "en": "Meerkat"
+      },
+      "coords": [
+        [
+          21.5,
+          -25
+        ],
+        [
+          18.5,
+          -25
+        ]
+      ],
+      "regions": [
+        "Kalahari Desert"
+      ],
+      "text": {
+        "zh": "狐獴生活在非洲南部的干旱草原和沙漠地区，喜欢在地下洞穴中群居。寻找食物时，常有一只狐獴站起来瞭望。",
+        "yue": "狐獴生活喺非洲南部嘅乾旱草原同沙漠地區，鍾意喺地下洞穴群居。搵食物嗰陣，通常有一隻狐獴站起身睇有冇危險。",
+        "en": "Meerkats live in dry grasslands and deserts of southern Africa. They live in groups in burrows, and members take turns standing watch while the others search for food."
+      },
+      "image": "/media/meerkat.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Meerkat_(Suricata_suricatta)_Tswalu.jpg)"
+    },
+    {
+      "id": "ostrich",
+      "kind": "animal",
+      "names": {
+        "zh": "鸵鸟",
+        "yue": "鴕鳥",
+        "en": "Ostrich"
+      },
+      "coords": [
+        [
+          33,
+          -4
+        ],
+        [
+          25,
+          -23
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "regions": [
+        "Kalahari Desert",
+        "Namib",
+        "Sahel"
+      ],
+      "text": {
+        "zh": "鸵鸟是现存体型最大的鸟类，不会飞，但能快速奔跑。它生活在非洲的稀树草原和半荒漠地区。",
+        "yue": "鴕鳥係現存體型最大嘅雀鳥，唔識飛，但跑得好快。佢生活喺非洲嘅稀樹草原同半荒漠地區。",
+        "en": "The ostrich is the largest living bird. It cannot fly but runs very fast, and it lives in African savannas and semi-deserts."
+      },
+      "image": "/media/ostrich.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Struthio_camelus_-_Etosha_2014_(3).jpg)"
+    },
+    {
+      "id": "lemur",
+      "kind": "animal",
+      "names": {
+        "zh": "环尾狐猴",
+        "yue": "環尾狐猴",
+        "en": "Ring-tailed lemur"
+      },
+      "coords": [
+        [
+          46,
+          -24
+        ],
+        [
+          45.5,
+          -22
+        ]
+      ],
+      "regions": [
+        "Madagascar"
+      ],
+      "text": {
+        "zh": "环尾狐猴是马达加斯加特有的动物，尾巴上有黑白相间的环纹。它们主要生活在马达加斯加南部和西南部的干燥森林与灌木丛中。",
+        "yue": "環尾狐猴係馬達加斯加特有嘅動物，尾巴有黑白相間嘅環紋。佢哋主要生活喺馬達加斯加南部同西南部嘅乾燥森林同灌木叢。",
+        "en": "The ring-tailed lemur is found only in Madagascar and has a tail with black and white rings. It mainly inhabits dry forests and scrub in the south and southwest of the island."
+      },
+      "image": "/media/lemur.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Ring-tailed_lemur_(Lemur_catta).jpg)",
+      "forest": {
+        "biomes": [
+          2
+        ],
+        "bounds": [
+          [
+            44,
+            -25.5
+          ],
+          [
+            47,
+            -21
+          ]
+        ]
+      }
+    },
+    {
+      "id": "okapi",
+      "kind": "animal",
+      "names": {
+        "zh": "霍加狓",
+        "yue": "霍加狓",
+        "en": "Okapi"
+      },
+      "coords": [
+        [
+          29,
+          1.6
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "霍加狓生活在刚果民主共和国东北部的热带雨林中，是长颈鹿的近亲。它的腿部和臀部有黑白条纹，喜欢独居，以树叶为食。",
+        "yue": "霍加狓生活喺剛果民主共和國東北部嘅熱帶雨林，係長頸鹿嘅近親。佢嘅腿同臀部有黑白條紋，鍾意獨居，以樹葉為食。",
+        "en": "The okapi lives in tropical rainforests of northeastern Democratic Republic of the Congo and is related to the giraffe. It has striped legs and hindquarters, mostly lives alone, and eats leaves."
+      },
+      "image": "/media/okapi.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Saint-Aignan_(Loir-et-Cher)._Okapi.jpg)",
+      "forest": {
+        "biomes": [
+          1
+        ],
+        "bounds": [
+          [
+            27,
+            0
+          ],
+          [
+            30,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "welwitschia",
+      "kind": "plant",
+      "names": {
+        "zh": "千岁兰",
+        "yue": "千歲蘭",
+        "en": "Welwitschia"
+      },
+      "coords": [
+        [
+          14.6,
+          -22.5
+        ],
+        [
+          13.5,
+          -20
+        ]
+      ],
+      "regions": [
+        "Namib"
+      ],
+      "text": {
+        "zh": "千岁兰生长在非洲西南部的纳米布沙漠，一生通常只长出两片持续生长的叶子。它非常耐旱，可以存活数百年甚至更久。",
+        "yue": "千歲蘭生長喺非洲西南部嘅納米布沙漠，一生通常只長出兩片持續生長嘅葉。佢好耐旱，可以生存幾百年甚至更耐。",
+        "en": "Welwitschia grows in the Namib Desert of southwestern Africa and usually produces only two leaves, which keep growing throughout its life. It tolerates drought and can live for hundreds of years or longer."
+      },
+      "image": "/media/welwitschia.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Welwitschia_mirabilis(2).jpg)"
+    },
+    {
+      "id": "quiver-tree",
+      "kind": "plant",
+      "names": {
+        "zh": "箭袋树",
+        "yue": "箭袋樹",
+        "en": "Quiver tree"
+      },
+      "coords": [
+        [
+          18,
+          -26.5
+        ],
+        [
+          17,
+          -27
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "箭袋树是一种大型多肉植物，原产于非洲南部的干旱地区。它的粗树干和分枝能储存水分，当地人曾用中空的树枝制作箭袋。",
+        "yue": "箭袋樹係一種大型多肉植物，原產於非洲南部嘅乾旱地區。佢嘅粗樹幹同分支可以儲存水分，當地人以前會用中空嘅樹枝做箭袋。",
+        "en": "The quiver tree is a large succulent native to arid southern Africa. Its thick trunk and branches store water, and local people once used its hollowed branches to make quivers for arrows."
+      },
+      "image": "/media/quiver-tree.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (QuiverTree-Namibia-2015.JPG)"
+    },
+    {
+      "id": "marula",
+      "kind": "plant",
+      "names": {
+        "zh": "马鲁拉果树",
+        "yue": "馬魯拉果樹",
+        "en": "Marula"
+      },
+      "coords": [
+        [
+          31.5,
+          -23.5
+        ],
+        [
+          28,
+          -18
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "马鲁拉果树是非洲稀树草原上常见的落叶乔木，结出黄色果实。果实味道酸甜，大象等许多动物都喜欢吃。",
+        "yue": "馬魯拉果樹係非洲稀樹草原上常見嘅落葉喬木，結出黃色果實。果實味道酸甜，大象等好多動物都鍾意食。",
+        "en": "The marula is a deciduous tree common in African savannas. Its sweet and sour yellow fruit is eaten by elephants and many other animals."
+      },
+      "image": "/media/marula.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Marula02.jpg)"
+    },
+    {
+      "id": "papyrus",
+      "kind": "plant",
+      "names": {
+        "zh": "纸莎草",
+        "yue": "紙莎草",
+        "en": "Papyrus"
+      },
+      "coords": [
+        [
+          33,
+          0.4
+        ],
+        [
+          31,
+          9
+        ],
+        [
+          22.8,
+          -19.5
+        ]
+      ],
+      "regions": [
+        "White Nile",
+        "Victoria Nile",
+        "Albert Nile",
+        "Okavango"
+      ],
+      "text": {
+        "zh": "纸莎草是原产于非洲的高大湿地植物，生长在河流、湖泊和沼泽边缘。古埃及人曾用它的茎制作类似纸的书写材料。",
+        "yue": "紙莎草係原產於非洲嘅高大濕地植物，生長喺河流、湖泊同沼澤邊緣。古埃及人以前用佢嘅莖整類似紙嘅書寫材料。",
+        "en": "Papyrus is a tall wetland plant native to Africa, growing along rivers, lakes, and marshes. Ancient Egyptians made a paper-like writing material from its stems."
+      },
+      "image": "/media/papyrus.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Papyrus_(Cyperus_papyrus)_(7079191471).jpg)"
+    },
+    {
+      "id": "dragon-tree",
+      "kind": "plant",
+      "names": {
+        "zh": "龙血树",
+        "yue": "龍血樹",
+        "en": "Socotra dragon tree"
+      },
+      "coords": [
+        [
+          54,
+          12.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "索科特拉龙血树是索科特拉岛特有的树木，树冠像一把倒置的伞。它的树干受伤时会流出红色树脂，因此被称为龙血树。",
+        "yue": "索科特拉龍血樹係索科特拉島特有嘅樹木，樹冠好似一把倒轉嘅雨傘。佢嘅樹幹受傷時會流出紅色樹脂，所以叫龍血樹。",
+        "en": "The Socotra dragon tree is endemic to Socotra and has an umbrella-shaped crown. It produces red resin when its bark is damaged, which gives it its name."
+      },
+      "image": "/media/dragon-tree.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Dragonblood_tree_in_Socotra_2.jpg)"
+    },
+    {
+      "id": "bird-of-paradise",
+      "kind": "plant",
+      "names": {
+        "zh": "鹤望兰",
+        "yue": "鶴望蘭",
+        "en": "Bird of paradise"
+      },
+      "coords": [
+        [
+          27,
+          -33.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "鹤望兰原产于南非东部和南部的沿海地区，花朵呈鲜艳的橙色和蓝色，形状像一只展开翅膀的鸟。",
+        "yue": "鶴望蘭原產於南非東部同南部嘅沿海地區，花朵係鮮艷嘅橙色同藍色，形狀好似一隻張開翼嘅雀鳥。",
+        "en": "The bird of paradise flower is native to coastal areas of eastern and southern South Africa. Its bright orange and blue flowers resemble a bird spreading its wings."
+      },
+      "image": "/media/bird-of-paradise.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Ave-do-paraíso,_Strelitzia_reginae,_em_Bagé,_Rio_Grande_do_Sul,_Brasil_-_55211233712.jpg)"
+    },
+    {
+      "id": "shea",
+      "kind": "plant",
+      "names": {
+        "zh": "乳木果树",
+        "yue": "乳木果樹",
+        "en": "Shea tree"
+      },
+      "coords": [
+        [
+          -2,
+          11
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          27,
+          8.5
+        ]
+      ],
+      "regions": [
+        "Adamawa Plateau"
+      ],
+      "text": {
+        "zh": "乳木果树生长在非洲萨赫勒以南的稀树草原地带。它的种子可以榨取乳木果油，用于制作护肤品和食品。",
+        "yue": "乳木果樹生長喺非洲薩赫勒以南嘅稀樹草原地帶。佢嘅種子可以榨取乳木果油，用嚟整護膚品同食品。",
+        "en": "The shea tree grows in the savanna belt south of the Sahel. Its seeds produce shea butter, which is used in skin care products and food."
+      },
+      "image": "/media/shea.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Vitellaria_paradoxa_MS_6563.JPG)"
+    },
+    {
+      "id": "travellers-tree",
+      "kind": "plant",
+      "names": {
+        "zh": "旅人蕉",
+        "yue": "旅人蕉",
+        "en": "Traveller's tree"
+      },
+      "coords": [
+        [
+          48.8,
+          -18.5
+        ],
+        [
+          47,
+          -21
+        ]
+      ],
+      "regions": [
+        "Madagascar"
+      ],
+      "text": {
+        "zh": "旅人蕉原产于马达加斯加，巨大的叶片排列成扇形。叶柄基部能积存雨水，因此得名。",
+        "yue": "旅人蕉原產於馬達加斯加，巨大嘅葉排列成扇形。葉柄基部可以積存雨水，所以有呢個名。",
+        "en": "The traveller's tree is native to Madagascar and has large leaves arranged like a fan. Rainwater collects at the bases of its leaf stalks, which inspired its name."
+      },
+      "image": "/media/travellers-tree.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Ravenala,_travellers_palms,_on_Maui.jpg)",
+      "forest": {
+        "biomes": [
+          1
+        ],
+        "provinces": [
+          "MDG:Toamasina",
+          "MDG:Fianarantsoa"
+        ]
+      }
+    },
+    {
+      "id": "sugar-maple",
+      "kind": "plant",
+      "names": {
+        "zh": "糖枫",
+        "yue": "糖楓",
+        "en": "Sugar maple"
+      },
+      "coords": [
+        [
+          -75,
+          43
+        ],
+        [
+          -78,
+          40
+        ]
+      ],
+      "regions": [
+        "Appalachian Mountains",
+        "Allegheny Plateau"
+      ],
+      "text": {
+        "zh": "糖枫是北美东部的落叶乔木，秋天叶片会变成黄色、橙色或红色。它的树液可以熬制成枫糖浆。",
+        "yue": "糖楓係北美東部嘅落葉喬木，秋天葉會變成黃色、橙色或者紅色。佢嘅樹液可以熬成楓糖漿。",
+        "en": "The sugar maple is a deciduous tree of eastern North America. Its leaves turn yellow, orange, or red in autumn, and maple syrup is made from its sap."
+      },
+      "image": "/media/sugar-maple.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Acer_saccharum_1-jgreenlee_(5098070608).jpg)",
+      "forest": {
+        "biomes": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "siberian-larch",
+      "kind": "plant",
+      "names": {
+        "zh": "西伯利亚落叶松",
+        "yue": "西伯利亞落葉松",
+        "en": "Siberian larch"
+      },
+      "coords": [
+        [
+          90,
+          60
+        ],
+        [
+          100,
+          58
+        ]
+      ],
+      "regions": [
+        "Central Siberian Plateau",
+        "West Siberian Plain"
+      ],
+      "text": {
+        "zh": "西伯利亚落叶松是耐寒的针叶树，分布在西伯利亚等地的北方森林中。与大多数常绿针叶树不同，它会在秋天落叶。",
+        "yue": "西伯利亞落葉松係耐寒嘅針葉樹，分布喺西伯利亞等地嘅北方森林。同大多數常綠針葉樹唔同，佢會喺秋天落葉。",
+        "en": "The Siberian larch is a cold-hardy conifer found in northern forests, including Siberia. Unlike most evergreen conifers, it sheds its needles in autumn."
+      },
+      "image": "/media/siberian-larch.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Siberian-larch.jpg)",
+      "forest": {
+        "biomes": [
+          6
+        ]
+      }
+    },
+    {
+      "id": "american-bison",
+      "kind": "animal",
+      "names": {
+        "zh": "美洲野牛",
+        "yue": "美洲野牛",
+        "en": "American bison"
+      },
+      "image": "/media/american-bison.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -110,
+          44
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "北美大草原上体型巨大的野牛，成群生活，头上长着弯弯的角。",
+        "yue": "北美大草原上體型巨大嘅野牛，成群生活，頭上長住彎彎嘅角。",
+        "en": "The American bison is a huge wild cattle of North American grasslands. It lives in herds and has curved horns."
+      }
+    },
+    {
+      "id": "bald-eagle",
+      "kind": "animal",
+      "names": {
+        "zh": "白头海雕",
+        "yue": "白頭海鵰",
+        "en": "Bald eagle"
+      },
+      "image": "/media/bald-eagle.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -122,
+          47
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "白头海雕是北美洲的大型猛禽，头和尾巴是白色的，擅长从空中捕捉鱼类。",
+        "yue": "白頭海鵰係北美洲嘅大型猛禽，頭同尾巴係白色，擅長喺空中捉魚。",
+        "en": "The bald eagle is a large bird of prey in North America, with a white head and tail, and it catches fish from the air."
+      }
+    },
+    {
+      "id": "moose",
+      "kind": "animal",
+      "names": {
+        "zh": "驼鹿",
+        "yue": "駝鹿",
+        "en": "Moose"
+      },
+      "image": "/media/moose.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -105,
+          55
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "驼鹿是世界上最大的鹿，雄鹿长着宽大的掌状角，喜欢在北方森林和湖泊边生活。",
+        "yue": "駝鹿係世界上最大嘅鹿，雄鹿長住闊大嘅掌狀角，鍾意喺北方森林同湖邊生活。",
+        "en": "The moose is the largest deer in the world. Males have broad, flat antlers and live in northern forests near lakes."
+      }
+    },
+    {
+      "id": "capybara",
+      "kind": "animal",
+      "names": {
+        "zh": "水豚",
+        "yue": "水豚",
+        "en": "Capybara"
+      },
+      "image": "/media/capybara.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -57,
+          -15
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "水豚是世界上最大的啮齿动物，生活在南美洲的河流和湿地边，喜欢游泳。",
+        "yue": "水豚係世界上最大嘅齧齒動物，生活喺南美洲嘅河流同濕地邊，鍾意游水。",
+        "en": "The capybara is the largest rodent in the world. It lives beside rivers and wetlands in South America and loves to swim."
+      }
+    },
+    {
+      "id": "sloth",
+      "kind": "animal",
+      "names": {
+        "zh": "树懒",
+        "yue": "樹懶",
+        "en": "Sloth"
+      },
+      "image": "/media/sloth.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -70,
+          -4
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "树懒生活在南美洲的热带雨林里，大部分时间倒挂在树上，动作非常缓慢。",
+        "yue": "樹懶生活喺南美洲嘅熱帶雨林，大部分時間倒掛喺樹上，動作非常慢。",
+        "en": "Sloths live in the tropical rainforests of South America. They hang upside down in trees and move very slowly."
+      }
+    },
+    {
+      "id": "toucan",
+      "kind": "animal",
+      "names": {
+        "zh": "巨嘴鸟",
+        "yue": "巨嘴鳥",
+        "en": "Toucan"
+      },
+      "image": "/media/toucan.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -60,
+          -3
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "巨嘴鸟有一张又大又鲜艳的嘴，生活在中南美洲的森林里，爱吃水果。",
+        "yue": "巨嘴鳥有一張又大又鮮艷嘅嘴，生活喺中南美洲嘅森林，鍾意食生果。",
+        "en": "Toucans have a large, colorful bill. They live in forests of Central and South America and like to eat fruit."
+      }
+    },
+    {
+      "id": "andean-condor",
+      "kind": "animal",
+      "names": {
+        "zh": "安第斯神鹰",
+        "yue": "安第斯神鷹",
+        "en": "Andean condor"
+      },
+      "image": "/media/andean-condor.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -70,
+          -20
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "安第斯神鹰是南美洲安第斯山脉的大型猛禽，翅膀展开时非常宽，能在高空长时间滑翔。",
+        "yue": "安第斯神鷹係南美洲安第斯山脈嘅大型猛禽，翼展開時非常闊，可以喺高空長時間滑翔。",
+        "en": "The Andean condor is a large bird of the Andes in South America. Its wings are very wide, and it can glide high for a long time."
+      }
+    },
+    {
+      "id": "llama",
+      "kind": "animal",
+      "names": {
+        "zh": "羊驼",
+        "yue": "羊駝",
+        "en": "Llama"
+      },
+      "image": "/media/llama.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -68,
+          -16
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "羊驼生活在南美洲安第斯高原，毛很厚，能在寒冷的高山上驮运货物。",
+        "yue": "羊駝生活喺南美洲安第斯高原，毛好厚，可以喺寒冷嘅高山上馱運貨物。",
+        "en": "Llamas live on the high Andes of South America. Their thick wool helps them carry loads in cold mountains."
+      }
+    },
+    {
+      "id": "alpine-ibex",
+      "kind": "animal",
+      "names": {
+        "zh": "阿尔卑斯野山羊",
+        "yue": "阿爾卑斯野山羊",
+        "en": "Alpine ibex"
+      },
+      "image": "/media/alpine-ibex.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          7.6,
+          45.9
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "阿尔卑斯野山羊生活在欧洲阿尔卑斯山的陡峭山坡上，蹄子能牢牢抓住岩石。",
+        "yue": "阿爾卑斯野山羊生活喺歐洲阿爾卑斯山嘅陡峭山坡，蹄可以穩穩抓住岩石。",
+        "en": "The Alpine ibex lives on steep slopes of the Alps in Europe. Its hooves grip rocks firmly."
+      }
+    },
+    {
+      "id": "european-bison",
+      "kind": "animal",
+      "names": {
+        "zh": "欧洲野牛",
+        "yue": "歐洲野牛",
+        "en": "European bison"
+      },
+      "image": "/media/european-bison.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          23.8,
+          52.7
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "欧洲野牛是欧洲最大的陆生动物，生活在波兰和白俄罗斯交界的古老森林里。",
+        "yue": "歐洲野牛係歐洲最大嘅陸上動物，生活喺波蘭同白俄羅斯交界嘅古老森林。",
+        "en": "The European bison is the largest land animal in Europe. It lives in ancient forests around Poland and Belarus."
+      }
+    },
+    {
+      "id": "atlantic-puffin",
+      "kind": "animal",
+      "names": {
+        "zh": "北极海鹦",
+        "yue": "北極海鸚",
+        "en": "Atlantic puffin"
+      },
+      "image": "/media/atlantic-puffin.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -20,
+          65
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "北极海鹦是北大西洋的海鸟，嘴是彩色的，擅长潜水捕鱼，常在海边悬崖上筑巢。",
+        "yue": "北極海鸚係北大西洋嘅海鳥，嘴係彩色，擅長潛水捉魚，經常喺海邊懸崖築巢。",
+        "en": "The Atlantic puffin is a seabird of the North Atlantic. It has a colorful bill, dives for fish, and nests on sea cliffs."
+      }
+    },
+    {
+      "id": "fennec-fox",
+      "kind": "animal",
+      "names": {
+        "zh": "耳廓狐",
+        "yue": "耳廓狐",
+        "en": "Fennec fox"
+      },
+      "image": "/media/fennec-fox.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          5,
+          27
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "耳廓狐是世界上最小的狐狸，住在撒哈拉沙漠，大大的耳朵帮助它散热和听声音。",
+        "yue": "耳廓狐係世界上最細嘅狐狸，住喺撒哈拉沙漠，大大嘅耳仔幫佢散熱同聽聲。",
+        "en": "The fennec fox is the smallest fox in the world. It lives in the Sahara, and its big ears help it lose heat and hear well."
+      }
+    },
+    {
+      "id": "japanese-macaque",
+      "kind": "animal",
+      "names": {
+        "zh": "日本猕猴",
+        "yue": "日本獼猴",
+        "en": "Japanese macaque"
+      },
+      "image": "/media/japanese-macaque.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          138.5,
+          36.7
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "日本猕猴生活在日本，冬天会泡温泉取暖，因此也被称为雪猴。",
+        "yue": "日本獼猴生活喺日本，冬天會浸溫泉取暖，所以又叫雪猴。",
+        "en": "Japanese macaques live in Japan. In winter some soak in hot springs, so they are also called snow monkeys."
+      }
+    },
+    {
+      "id": "orangutan",
+      "kind": "animal",
+      "names": {
+        "zh": "猩猩",
+        "yue": "猩猩",
+        "en": "Orangutan"
+      },
+      "image": "/media/orangutan.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          114,
+          0.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "猩猩生活在婆罗洲和苏门答腊的热带雨林，手臂很长，大部分时间在树上活动。",
+        "yue": "猩猩生活喺婆羅洲同蘇門答臘嘅熱帶雨林，手臂好長，大部分時間喺樹上活動。",
+        "en": "Orangutans live in the rainforests of Borneo and Sumatra. They have long arms and spend most of their time in trees."
+      }
+    },
+    {
+      "id": "komodo-dragon",
+      "kind": "animal",
+      "names": {
+        "zh": "科莫多巨蜥",
+        "yue": "科莫多巨蜥",
+        "en": "Komodo dragon"
+      },
+      "image": "/media/komodo-dragon.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          119.5,
+          -8.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "科莫多巨蜥是世界上最大的蜥蜴，生活在印度尼西亚的几座小岛上。",
+        "yue": "科莫多巨蜥係世界上最大嘅蜥蜴，生活喺印度尼西亞嘅幾座小島。",
+        "en": "The Komodo dragon is the largest lizard in the world. It lives on a few small islands in Indonesia."
+      }
+    },
+    {
+      "id": "kiwi",
+      "kind": "animal",
+      "names": {
+        "zh": "几维鸟",
+        "yue": "奇異鳥",
+        "en": "Kiwi"
+      },
+      "image": "/media/kiwi.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          175.5,
+          -38.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "几维鸟是新西兰特有的鸟，不会飞，晚上出来找食物，是新西兰的象征。",
+        "yue": "奇異鳥係新西蘭特有嘅鳥，唔識飛，夜晚先出嚟搵食，係新西蘭嘅象徵。",
+        "en": "The kiwi is a bird found only in New Zealand. It cannot fly, looks for food at night, and is a symbol of New Zealand."
+      }
+    },
+    {
+      "id": "platypus",
+      "kind": "animal",
+      "names": {
+        "zh": "鸭嘴兽",
+        "yue": "鴨嘴獸",
+        "en": "Platypus"
+      },
+      "image": "/media/platypus.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          147,
+          -36
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "鸭嘴兽生活在澳大利亚东部的河流里，有像鸭子一样的嘴，会游泳，而且会产卵。",
+        "yue": "鴨嘴獸生活喺澳洲東部嘅河流，有好似鴨咁嘅嘴，識游水，而且會生蛋。",
+        "en": "The platypus lives in rivers of eastern Australia. It has a duck-like bill, can swim, and lays eggs."
+      }
+    },
+    {
+      "id": "tasmanian-devil",
+      "kind": "animal",
+      "names": {
+        "zh": "袋獾",
+        "yue": "袋獾",
+        "en": "Tasmanian devil"
+      },
+      "image": "/media/tasmanian-devil.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          146.5,
+          -42
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "袋獾生活在澳大利亚的塔斯马尼亚岛，是会发出响亮叫声的有袋动物。",
+        "yue": "袋獾生活喺澳洲嘅塔斯曼尼亞島，係會發出響亮叫聲嘅有袋動物。",
+        "en": "The Tasmanian devil lives on the island of Tasmania in Australia. It is a marsupial known for its loud calls."
+      }
+    },
+    {
+      "id": "joshua-tree",
+      "kind": "plant",
+      "names": {
+        "zh": "约书亚树",
+        "yue": "約書亞樹",
+        "en": "Joshua tree"
+      },
+      "image": "/media/joshua-tree.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -115.8,
+          34.8
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "约书亚树生长在美国西南部的莫哈韦沙漠，枝条向上伸展，耐旱。",
+        "yue": "約書亞樹生長喺美國西南部嘅莫哈韋沙漠，枝條向上伸展，耐旱。",
+        "en": "The Joshua tree grows in the Mojave Desert of the southwestern United States. Its branches reach upward, and it can live with little water."
+      }
+    },
+    {
+      "id": "redwood",
+      "kind": "plant",
+      "names": {
+        "zh": "北美红杉",
+        "yue": "北美紅杉",
+        "en": "Coast redwood"
+      },
+      "image": "/media/redwood.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -124,
+          41
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "北美红杉是世界上最高的树，生长在美国西海岸多雾的森林里。",
+        "yue": "北美紅杉係世界上最高嘅樹，生長喺美國西海岸多霧嘅森林。",
+        "en": "The coast redwood is the tallest tree in the world. It grows in foggy forests on the west coast of the United States."
+      }
+    },
+    {
+      "id": "victoria-amazonica",
+      "kind": "plant",
+      "names": {
+        "zh": "王莲",
+        "yue": "王蓮",
+        "en": "Victoria amazonica"
+      },
+      "image": "/media/victoria-amazonica.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          -60,
+          -3.2
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "王莲生长在亚马孙河流域，巨大的圆形叶子漂在水面上，能承受小孩的重量。",
+        "yue": "王蓮生長喺亞馬遜河流域，巨大嘅圓形葉浮喺水面，可以承受細路嘅重量。",
+        "en": "Victoria amazonica grows in the Amazon basin. Its huge round leaves float on the water and can hold a child's weight."
+      }
+    },
+    {
+      "id": "lavender",
+      "kind": "plant",
+      "names": {
+        "zh": "薰衣草",
+        "yue": "薰衣草",
+        "en": "Lavender"
+      },
+      "image": "/media/lavender.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          5.8,
+          43.9
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "薰衣草是一种开紫色花、有香味的植物，在法国南部的普罗旺斯大片种植。",
+        "yue": "薰衣草係一種開紫色花、有香味嘅植物，喺法國南部嘅普羅旺斯大片種植。",
+        "en": "Lavender is a fragrant plant with purple flowers. Large fields of it grow in Provence in southern France."
+      }
+    },
+    {
+      "id": "cherry-blossom",
+      "kind": "plant",
+      "names": {
+        "zh": "樱花",
+        "yue": "櫻花",
+        "en": "Cherry blossom"
+      },
+      "image": "/media/cherry-blossom.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          139.7,
+          35.7
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "樱花是日本很受欢迎的花，春天开放时一片粉白色，人们会到树下赏花。",
+        "yue": "櫻花係日本好受歡迎嘅花，春天開花時一片粉白色，大家會去樹下賞花。",
+        "en": "Cherry blossoms are a much-loved flower in Japan. In spring they bloom pink and white, and people gather under the trees to see them."
+      }
+    },
+    {
+      "id": "lotus",
+      "kind": "plant",
+      "names": {
+        "zh": "荷花",
+        "yue": "荷花",
+        "en": "Lotus"
+      },
+      "image": "/media/lotus.jpg",
+      "imageSource": "Wikipedia / Wikimedia Commons",
+      "coords": [
+        [
+          116.3,
+          30.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "荷花生长在池塘和湖泊里，叶子圆圆的，夏天开出粉色或白色的花。",
+        "yue": "荷花生長喺池塘同湖泊，葉圓圓哋，夏天開出粉紅色或者白色嘅花。",
+        "en": "The lotus grows in ponds and lakes. It has round leaves and opens pink or white flowers in summer."
+      }
+    }
+  ]
+}
