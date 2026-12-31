@@ -21,6 +21,15 @@ test("动植物记录不重复，且都有三种语言和图片", () => {
   }
 });
 
+test("每种动物和植物的中文介绍不少于约两百字", () => {
+  const han = (text) => (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  for (const s of species) {
+    assert.ok(han(s.text.zh) >= 200, s.id + " zh " + han(s.text.zh));
+    assert.ok(han(s.text.yue) >= 200, s.id + " yue " + han(s.text.yue));
+    assert.ok(s.text.en.split(/\s+/).length >= 120, s.id + " en");
+  }
+});
+
 test("新增非洲动物不会出现在其他大陆的沙漠", () => {
   const african = ["giraffe", "spotted-hyena", "zebra", "hippopotamus", "black-rhinoceros", "cheetah", "meerkat", "ostrich", "lemur", "okapi"];
   for (const nameEn of ["Sahara", "Sonoran Desert", "Great Sandy Desert", "Gobi Desert", "Africa", "非洲"]) {
