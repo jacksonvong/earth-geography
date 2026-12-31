@@ -293,6 +293,7 @@ const speechAdapter = browserSpeechAdapter();
 const speech = createSpeechController({
   ...speechAdapter,
   getText: (langId) => speechTextFromCard(currentCard, langId),
+  onChange: () => updateSpeechButtons(),
 });
 
 function dataReady() {
@@ -480,6 +481,8 @@ function goBack() {
 }
 
 function showCard(result) {
+  // 换卡片时先停掉上一次朗读，并把按钮恢复成未朗读。否则要点两次才会读新卡片。
+  speech.stop();
   currentCard = result;
   if (result.flag) {
     infoFlag.src = result.flag;

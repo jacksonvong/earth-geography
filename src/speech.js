@@ -38,14 +38,28 @@ export function hasCantoneseVoice(voices) {
  * 创建朗读控制器。
  * getText(langId) 返回当前卡片要读的文字。
  */
-export function createSpeechController({ getVoices, speak, cancel, getText }) {
+export function createSpeechController({ getVoices, speak, cancel, getText, onChange }) {
   let activeLang = null;
   let speaking = false;
+  // 每次开始或停止都换一代，避免上一次朗读结束时把新的朗读状态清掉。
+  let generation = 0;
+
+  function notify() {
+    onChange?.();
+  }
 
   function stop() {
+    generation += 1;
     cancel();
     speaking = false;
     activeLang = null;
+  }
+
+  function finish(gen) {
+    if (gen !== generation) return;
+    speaking = false;
+    activeLang = null;
+    notify();
   }
 
   function toggle(langId) {
@@ -59,18 +73,19 @@ export function createSpeechController({ getVoices, speak, cancel, getText }) {
       return { speaking: false, activeLang: null };
     }
     cancel();
+    generation += 1;
+    const gen = generation;
     const voices = getVoices();
     const preset = SPEECH_LANGS.find((l) => l.id === langId) || SPEECH_LANGS[0];
     const voice = pickVoice(voices, preset.langTags);
-    speak({ text, lang: preset.langTags[0], voice });
+    speak({ text, lang: preset.langTags[0], voice, onEnd: () => finish(gen) });
     speaking = true;
     activeLang = langId;
     return { speaking: true, activeLang: langId };
   }
 
   function onEnd() {
-    speaking = false;
-    activeLang = null;
+    finish(generation);
   }
 
   return {
@@ -89,13 +104,16 @@ export function browserSpeechAdapter() {
     cancel: () => {
       if (synth) synth.cancel();
     },
-    speak: ({ text, lang, voice }) => {
+    speak: ({ text, lang, voice, onEnd }) => {
       if (!synth || typeof SpeechSynthesisUtterance === "undefined") return;
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
       if (voice && (typeof SpeechSynthesisVoice === "undefined" || voice instanceof SpeechSynthesisVoice)) {
         utter.voice = voice;
       }
+      // 读完或出错后回到未朗读，下一次点击才能重新开始。
+      utter.onend = () => onEnd?.();
+      utter.onerror = () => onEnd?.();
       synth.speak(utter);
     },
   };

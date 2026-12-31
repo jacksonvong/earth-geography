@@ -45,6 +45,30 @@ test("切换语言会重读，再点同语言暂停", () => {
   assert.equal(second.activeLang, null);
 });
 
+test("朗读结束后再点一次会重新开始，换内容前的结束事件不会清掉新朗读", () => {
+  const spoken = [];
+  let endFirst = null;
+  const controller = createSpeechController({
+    getVoices: () => voices,
+    cancel: () => spoken.push("cancel"),
+    speak: (opts) => {
+      spoken.push(opts.text);
+      endFirst = opts.onEnd;
+    },
+    getText: (id) => ({ zh: "你好", yue: "你好呀", en: "Hello" })[id],
+  });
+  controller.toggle("zh");
+  const staleEnd = endFirst;
+  controller.onEnd();
+  assert.equal(controller.getState().speaking, false);
+  const again = controller.toggle("zh");
+  assert.equal(again.speaking, true);
+  staleEnd();
+  assert.equal(controller.getState().speaking, true);
+  controller.stop();
+  assert.equal(controller.getState().speaking, false);
+});
+
 test("三种语言标签齐全", () => {
   assert.deepEqual(
     SPEECH_LANGS.map((l) => l.id),
