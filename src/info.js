@@ -95,6 +95,7 @@ const KIND_YUE = {
   标志建筑: "標誌建築",
   景区: "景區",
   人文景观: "人文景觀",
+  自然景观: "自然景觀",
 };
 
 export const KIND_EN = {
@@ -114,6 +115,7 @@ export const KIND_EN = {
   标志建筑: "Landmark",
   景区: "Scenic spot",
   人文景观: "Cultural site",
+  自然景观: "Natural landscape",
   海洋: "Ocean",
   海: "Sea",
   行政区域: "Administrative region",
@@ -250,7 +252,7 @@ function galleryFromSpecies(list) {
 function galleryFromLandmarks(list) {
   return (list || []).map((lm) => ({
     id: lm.id,
-    type: lm.kind === "scenic" ? "景区" : lm.kind === "cultural" ? "人文景观" : "标志建筑",
+    type: lm.kind === "natural" ? "自然景观" : lm.kind === "scenic" ? "景区" : lm.kind === "cultural" ? "人文景观" : "标志建筑",
     names: lm.names,
     text: lm.text,
     image: lm.image,
@@ -717,7 +719,13 @@ export function describeSpecies(species, lon, lat, timeMs = Date.now()) {
 export function describeLandmark(landmark, timeMs = Date.now()) {
   const [lon, lat] = landmark.coords;
   const kind =
-    landmark.kind === "scenic" ? "景区" : landmark.kind === "cultural" ? "人文景观" : "标志建筑";
+    landmark.kind === "natural"
+      ? "自然景观"
+      : landmark.kind === "scenic"
+        ? "景区"
+        : landmark.kind === "cultural"
+          ? "人文景观"
+          : "标志建筑";
   return finishCard(
     {
       title: landmark.names.zh,

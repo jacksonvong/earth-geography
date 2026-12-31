@@ -1,0 +1,884 @@
+{
+  "places": [
+    {
+      "id": "zhangjiajie",
+      "country": "CHN",
+      "names": {
+        "zh": "张家界",
+        "yue": "張家界",
+        "en": "Zhangjiajie"
+      },
+      "kind": "natural",
+      "image": "/media/zhangjiajie.jpg",
+      "coords": [
+        110.479,
+        29.347
+      ],
+      "text": {
+        "zh": "张家界在湖南，有许多高高的石柱山峰，山上长着树木，云雾常常绕在山间。",
+        "yue": "張家界喺湖南，有好多高高嘅石柱山峰，山上生住樹木，雲霧成日繞喺山之間。",
+        "en": "Zhangjiajie is in Hunan. It has many tall stone pillar peaks with trees on top, and clouds often float between the mountains."
+      }
+    },
+    {
+      "id": "jiuzhaigou",
+      "country": "CHN",
+      "names": {
+        "zh": "九寨沟",
+        "yue": "九寨溝",
+        "en": "Jiuzhaigou"
+      },
+      "kind": "natural",
+      "image": "/media/jiuzhaigou.jpg",
+      "coords": [
+        103.918,
+        33.16
+      ],
+      "text": {
+        "zh": "九寨沟在四川北部，有彩色的湖泊、瀑布和森林，湖水蓝绿透明，像童话里的地方。",
+        "yue": "九寨溝喺四川北部，有彩色嘅湖泊、瀑布同森林，湖水藍綠透明，好似童話入面嘅地方。",
+        "en": "Jiuzhaigou is in northern Sichuan. It has colorful lakes, waterfalls and forests, and the clear blue-green water looks like a fairy tale."
+      }
+    },
+    {
+      "id": "li-river",
+      "country": "CHN",
+      "names": {
+        "zh": "桂林漓江",
+        "yue": "桂林灕江",
+        "en": "Li River"
+      },
+      "kind": "natural",
+      "image": "/media/li-river.jpg",
+      "coords": [
+        110.45,
+        25.05
+      ],
+      "text": {
+        "zh": "漓江在广西桂林一带，江水清清的，两岸有许多奇形怪状的青山，是中国有名的山水风景。",
+        "yue": "灕江喺廣西桂林一帶，江水清清哋，兩岸有好多奇形怪狀嘅青山，係中國有名嘅山水風景。",
+        "en": "The Li River flows through Guilin in Guangxi. Its clear water runs between many strangely shaped green hills, and it is a famous landscape in China."
+      }
+    },
+    {
+      "id": "mount-fuji",
+      "country": "JPN",
+      "names": {
+        "zh": "富士山",
+        "yue": "富士山",
+        "en": "Mount Fuji"
+      },
+      "kind": "natural",
+      "image": "/media/mount-fuji.jpg",
+      "coords": [
+        138.727,
+        35.361
+      ],
+      "text": {
+        "zh": "富士山是日本最高的山，山顶常年有白雪，形状像一座对称的圆锥，是日本的象征。",
+        "yue": "富士山係日本最高嘅山，山頂成年有白雪，形狀好似一座對稱嘅圓錐，係日本嘅象徵。",
+        "en": "Mount Fuji is the highest mountain in Japan. Its top is often covered with snow, and its even cone shape is a symbol of Japan."
+      }
+    },
+    {
+      "id": "niagara-falls",
+      "country": "USA",
+      "names": {
+        "zh": "尼亚加拉瀑布",
+        "yue": "尼亞加拉瀑布",
+        "en": "Niagara Falls"
+      },
+      "kind": "natural",
+      "image": "/media/niagara-falls.jpg",
+      "coords": [
+        -79.045,
+        43.09
+      ],
+      "text": {
+        "zh": "尼亚加拉瀑布位于美国和加拿大边境，宽阔的水流从高处倾泻而下，水雾弥漫。",
+        "yue": "尼亞加拉瀑布位於美國同加拿大邊境，闊闊嘅水流由高處傾瀉而下，水霧瀰漫。",
+        "en": "Niagara Falls lies on the border of the United States and Canada, where a wide river pours over a high cliff and sends up mist."
+      }
+    },
+    {
+      "id": "grand-canyon",
+      "country": "USA",
+      "names": {
+        "zh": "大峡谷",
+        "yue": "大峽谷",
+        "en": "Grand Canyon"
+      },
+      "kind": "natural",
+      "image": "/media/grand-canyon.jpg",
+      "coords": [
+        -112.14,
+        36.06
+      ],
+      "text": {
+        "zh": "大峡谷在美国亚利桑那州，科罗拉多河经过漫长岁月切出了深深的峡谷，岩层色彩丰富。",
+        "yue": "大峽谷喺美國亞利桑那州，科羅拉多河經過漫長歲月切出深深嘅峽谷，岩層色彩豐富。",
+        "en": "The Grand Canyon in Arizona, United States, was carved over a very long time by the Colorado River, and its rock layers show many colors."
+      }
+    },
+    {
+      "id": "yellowstone",
+      "country": "USA",
+      "names": {
+        "zh": "黄石国家公园",
+        "yue": "黃石國家公園",
+        "en": "Yellowstone"
+      },
+      "kind": "natural",
+      "image": "/media/yellowstone.jpg",
+      "coords": [
+        -110.83,
+        44.46
+      ],
+      "text": {
+        "zh": "黄石国家公园在美国西部，有喷泉、温泉和野牛等野生动物。",
+        "yue": "黃石國家公園喺美國西部，有噴泉、溫泉同野牛等野生動物。",
+        "en": "Yellowstone National Park in the western United States has geysers, hot springs, and wildlife such as bison."
+      }
+    },
+    {
+      "id": "iguazu-falls",
+      "country": "ARG",
+      "names": {
+        "zh": "伊瓜苏瀑布",
+        "yue": "伊瓜蘇瀑布",
+        "en": "Iguazu Falls"
+      },
+      "kind": "natural",
+      "image": "/media/iguazu-falls.jpg",
+      "coords": [
+        -54.44,
+        -25.69
+      ],
+      "text": {
+        "zh": "伊瓜苏瀑布位于阿根廷和巴西边境，数百道瀑布从悬崖上落下，周围是茂密的森林。",
+        "yue": "伊瓜蘇瀑布位於阿根廷同巴西邊境，數百道瀑布由懸崖上落下，周圍係茂密嘅森林。",
+        "en": "Iguazu Falls lies on the border of Argentina and Brazil, where hundreds of waterfalls drop from cliffs amid thick forest."
+      }
+    },
+    {
+      "id": "uluru",
+      "country": "AUS",
+      "names": {
+        "zh": "乌鲁鲁",
+        "yue": "烏魯魯",
+        "en": "Uluru"
+      },
+      "kind": "natural",
+      "image": "/media/uluru.jpg",
+      "coords": [
+        131.036,
+        -25.345
+      ],
+      "text": {
+        "zh": "乌鲁鲁是澳大利亚中部的一块巨大红色岩石，日出和日落时会变成鲜艳的红色。",
+        "yue": "烏魯魯係澳洲中部嘅一塊巨大紅色岩石，日出同日落時會變成鮮艷嘅紅色。",
+        "en": "Uluru is a huge red rock in central Australia. At sunrise and sunset it turns a bright red."
+      }
+    },
+    {
+      "id": "ha-long-bay",
+      "country": "VNM",
+      "names": {
+        "zh": "下龙湾",
+        "yue": "下龍灣",
+        "en": "Ha Long Bay"
+      },
+      "kind": "natural",
+      "image": "/media/ha-long-bay.jpg",
+      "coords": [
+        107.1,
+        20.9
+      ],
+      "text": {
+        "zh": "下龙湾在越南东北部的海上，成千上万座石灰岩小岛从碧绿的海水中升起。",
+        "yue": "下龍灣喺越南東北部嘅海上，成千上萬座石灰岩小島由碧綠嘅海水中升起。",
+        "en": "Ha Long Bay is on the sea in northeastern Vietnam, where thousands of limestone islands rise from green water."
+      }
+    },
+    {
+      "id": "table-mountain",
+      "country": "ZAF",
+      "names": {
+        "zh": "桌山",
+        "yue": "桌山",
+        "en": "Table Mountain"
+      },
+      "kind": "natural",
+      "image": "/media/table-mountain.jpg",
+      "coords": [
+        18.4037,
+        -33.9628
+      ],
+      "text": {
+        "zh": "桌山位于南非开普敦，山顶平坦如桌，是城市背后著名的自然景观。",
+        "yue": "桌山喺南非開普敦，山頂平坦好似張檯，係城市背後出名嘅自然景觀。",
+        "en": "Table Mountain overlooking Cape Town is known for its flat summit."
+      }
+    },
+    {
+      "id": "matterhorn",
+      "country": "CHE",
+      "names": {
+        "zh": "马特洪峰",
+        "yue": "馬特洪峰",
+        "en": "Matterhorn"
+      },
+      "kind": "natural",
+      "image": "/media/matterhorn.jpg",
+      "coords": [
+        7.658,
+        45.976
+      ],
+      "text": {
+        "zh": "马特洪峰在瑞士和意大利交界的阿尔卑斯山，山峰尖尖的，像一座金字塔。",
+        "yue": "馬特洪峰喺瑞士同意大利交界嘅阿爾卑斯山，山峰尖尖哋，好似一座金字塔。",
+        "en": "The Matterhorn is a peak in the Alps on the border of Switzerland and Italy. Its sharp top looks like a pyramid."
+      }
+    },
+    {
+      "id": "milford-sound",
+      "country": "NZL",
+      "names": {
+        "zh": "米尔福德峡湾",
+        "yue": "米爾福德峽灣",
+        "en": "Milford Sound"
+      },
+      "kind": "natural",
+      "image": "/media/milford-sound.jpg",
+      "coords": [
+        167.9,
+        -44.65
+      ],
+      "text": {
+        "zh": "米尔福德峡湾在新西兰南岛，陡峭的山壁夹着深蓝的海水，常有瀑布从山上落下。",
+        "yue": "米爾福德峽灣喺新西蘭南島，陡峭嘅山壁夾住深藍嘅海水，經常有瀑布由山上落下。",
+        "en": "Milford Sound on New Zealand's South Island has steep cliffs around deep blue water, with waterfalls falling from the mountains."
+      }
+    },
+    {
+      "id": "west-lake",
+      "country": "CHN",
+      "names": {
+        "zh": "杭州西湖",
+        "yue": "杭州西湖",
+        "en": "West Lake"
+      },
+      "kind": "natural",
+      "image": "/media/west-lake.jpg",
+      "coords": [
+        120.14,
+        30.24
+      ],
+      "text": {
+        "zh": "西湖位于浙江杭州，湖光山色与园林古迹交融，是著名的风景名胜区。",
+        "yue": "西湖喺浙江杭州，湖光山色同園林古迹交融，係出名嘅風景名勝區。",
+        "en": "West Lake in Hangzhou is a famous scenic area of water, hills and historic gardens."
+      }
+    },
+    {
+      "id": "mount-tai",
+      "country": "CHN",
+      "names": {
+        "zh": "泰山",
+        "yue": "泰山",
+        "en": "Mount Tai"
+      },
+      "kind": "natural",
+      "image": "/media/mount-tai.jpg",
+      "coords": [
+        117.101,
+        36.256
+      ],
+      "text": {
+        "zh": "泰山在山东，是中国五岳中的东岳。很多人沿着长长的石阶爬上山顶看日出。",
+        "yue": "泰山喺山東，係中國五嶽之中嘅東嶽。好多人沿住長長嘅石級爬上山頂睇日出。",
+        "en": "Mount Tai is in Shandong and is the eastern of China's Five Great Mountains. Many people climb its long stone steps to watch the sunrise from the top."
+      }
+    },
+    {
+      "id": "sugarloaf",
+      "country": "BRA",
+      "names": {
+        "zh": "糖面包山",
+        "yue": "糖麵包山",
+        "en": "Sugarloaf Mountain"
+      },
+      "kind": "natural",
+      "image": "/media/sugarloaf.jpg",
+      "coords": [
+        -43.157,
+        -22.949
+      ],
+      "text": {
+        "zh": "糖面包山在巴西里约热内卢的海边，圆圆的山峰像一块糖面包，可以坐缆车上去。",
+        "yue": "糖麵包山喺巴西里約熱內盧嘅海邊，圓圓嘅山峰好似一塊糖麵包，可以坐纜車上去。",
+        "en": "Sugarloaf Mountain by the sea in Rio de Janeiro, Brazil, has a rounded peak, and a cable car goes to the top."
+      }
+    },
+    {
+      "id": "huangshan",
+      "country": "CHN",
+      "names": {
+        "zh": "黄山",
+        "yue": "黃山",
+        "en": "Huangshan"
+      },
+      "kind": "natural",
+      "image": "/media/huangshan.jpg",
+      "coords": [
+        118.167,
+        30.125
+      ],
+      "text": {
+        "zh": "黄山在安徽南部，以奇松、怪石、云海和温泉闻名，山峰常从云雾中露出来。",
+        "yue": "黃山喺安徽南部，以奇松、怪石、雲海同溫泉聞名，山峰成日由雲霧中露出嚟。",
+        "en": "Huangshan in southern Anhui is famous for its pines, strange rocks, sea of clouds and hot springs."
+      }
+    },
+    {
+      "id": "huangguoshu",
+      "country": "CHN",
+      "names": {
+        "zh": "黄果树瀑布",
+        "yue": "黃果樹瀑布",
+        "en": "Huangguoshu Waterfall"
+      },
+      "kind": "natural",
+      "image": "/media/huangguoshu.jpg",
+      "coords": [
+        105.666,
+        25.992
+      ],
+      "text": {
+        "zh": "黄果树瀑布在贵州安顺，是中国最大的瀑布之一，河水从宽阔的崖壁上落下，水雾很大。",
+        "yue": "黃果樹瀑布喺貴州安順，係中國最大嘅瀑布之一，河水由闊闊嘅崖壁上落下，水霧好大。",
+        "en": "Huangguoshu Waterfall in Anshun, Guizhou, is one of China's largest waterfalls, with a wide curtain of water and heavy mist."
+      }
+    },
+    {
+      "id": "three-gorges",
+      "country": "CHN",
+      "names": {
+        "zh": "长江三峡",
+        "yue": "長江三峽",
+        "en": "Three Gorges"
+      },
+      "kind": "natural",
+      "image": "/media/three-gorges.jpg",
+      "coords": [
+        110.229,
+        31.018
+      ],
+      "text": {
+        "zh": "长江三峡是瞿塘峡、巫峡和西陵峡，江水从陡峭的峡谷中流过，两岸山峰高耸。",
+        "yue": "長江三峽係瞿塘峽、巫峽同西陵峽，江水由陡峭嘅峽谷中流過，兩岸山峰高聳。",
+        "en": "The Three Gorges are Qutang, Wu and Xiling gorges on the Yangtze, where the river runs between steep mountain walls."
+      }
+    },
+    {
+      "id": "kanas",
+      "country": "CHN",
+      "names": {
+        "zh": "喀纳斯湖",
+        "yue": "喀納斯湖",
+        "en": "Kanas Lake"
+      },
+      "kind": "natural",
+      "image": "/media/kanas.jpg",
+      "coords": [
+        87.04,
+        48.815
+      ],
+      "text": {
+        "zh": "喀纳斯湖在新疆北部的阿尔泰山中，湖水随季节变色，周围有森林和雪山。",
+        "yue": "喀納斯湖喺新疆北部嘅阿爾泰山中，湖水隨季節變色，周圍有森林同雪山。",
+        "en": "Kanas Lake lies in the Altai Mountains of northern Xinjiang. Its water changes color with the seasons, and forests and snowy peaks surround it."
+      }
+    },
+    {
+      "id": "namtso",
+      "country": "CHN",
+      "names": {
+        "zh": "纳木错",
+        "yue": "納木錯",
+        "en": "Namtso"
+      },
+      "kind": "natural",
+      "image": "/media/namtso.jpg",
+      "coords": [
+        90.55,
+        30.7
+      ],
+      "text": {
+        "zh": "纳木错是西藏高原上的大湖，湖水湛蓝，远处是念青唐古拉山的雪峰。",
+        "yue": "納木錯係西藏高原上嘅大湖，湖水湛藍，遠處係念青唐古拉山嘅雪峰。",
+        "en": "Namtso is a large lake on the Tibetan Plateau, with deep blue water and the snowy Nyenchen Tanglha mountains beyond."
+      }
+    },
+    {
+      "id": "everest",
+      "country": "NPL",
+      "names": {
+        "zh": "珠穆朗玛峰",
+        "yue": "珠穆朗瑪峰",
+        "en": "Mount Everest"
+      },
+      "kind": "natural",
+      "image": "/media/everest.jpg",
+      "coords": [
+        86.925,
+        27.988
+      ],
+      "text": {
+        "zh": "珠穆朗玛峰位于中国和尼泊尔边境，是地球上海拔最高的山峰。",
+        "yue": "珠穆朗瑪峰位於中國同尼泊爾邊境，係地球上海拔最高嘅山峰。",
+        "en": "Mount Everest on the China-Nepal border is the highest mountain on Earth above sea level."
+      }
+    },
+    {
+      "id": "victoria-falls",
+      "country": "ZMB",
+      "names": {
+        "zh": "维多利亚瀑布",
+        "yue": "維多利亞瀑布",
+        "en": "Victoria Falls"
+      },
+      "kind": "natural",
+      "image": "/media/victoria-falls.jpg",
+      "coords": [
+        25.857,
+        -17.924
+      ],
+      "text": {
+        "zh": "维多利亚瀑布在赞比亚和津巴布韦边境的赞比西河上，宽阔的水流跌入深谷，水雾升得很高。",
+        "yue": "維多利亞瀑布喺贊比亞同津巴布韋邊境嘅贊比西河上，闊闊嘅水流跌入深谷，水霧升得好高。",
+        "en": "Victoria Falls on the Zambezi River, at the Zambia-Zimbabwe border, sends a wide sheet of water into a deep gorge and raises a tall cloud of mist."
+      }
+    },
+    {
+      "id": "angel-falls",
+      "country": "VEN",
+      "names": {
+        "zh": "安赫尔瀑布",
+        "yue": "安赫爾瀑布",
+        "en": "Angel Falls"
+      },
+      "kind": "natural",
+      "image": "/media/angel-falls.jpg",
+      "coords": [
+        -62.536,
+        5.968
+      ],
+      "text": {
+        "zh": "安赫尔瀑布在委内瑞拉的奥扬特普伊山上，是世界上落差最大的瀑布之一，水流从高崖落下。",
+        "yue": "安赫爾瀑布喺委內瑞拉嘅奧揚特普伊山上，係世界上落差最大嘅瀑布之一，水流由高崖落下。",
+        "en": "Angel Falls in Venezuela drops from Auyán-tepui and is one of the world's tallest waterfalls."
+      }
+    },
+    {
+      "id": "kilimanjaro",
+      "country": "TZA",
+      "names": {
+        "zh": "乞力马扎罗山",
+        "yue": "乞力馬扎羅山",
+        "en": "Mount Kilimanjaro"
+      },
+      "kind": "natural",
+      "image": "/media/kilimanjaro.jpg",
+      "coords": [
+        37.355,
+        -3.076
+      ],
+      "text": {
+        "zh": "乞力马扎罗山在坦桑尼亚，是非洲最高的山，山顶附近常年有冰雪。",
+        "yue": "乞力馬扎羅山喺坦桑尼亞，係非洲最高嘅山，山頂附近成年有冰雪。",
+        "en": "Mount Kilimanjaro in Tanzania is Africa's highest mountain, and ice and snow remain near its summit."
+      }
+    },
+    {
+      "id": "mount-kenya",
+      "country": "KEN",
+      "names": {
+        "zh": "肯尼亚山",
+        "yue": "肯尼亞山",
+        "en": "Mount Kenya"
+      },
+      "kind": "natural",
+      "image": "/media/mount-kenya.jpg",
+      "coords": [
+        37.308,
+        -0.151
+      ],
+      "text": {
+        "zh": "肯尼亚山在肯尼亚中部，是非洲第二高峰，山顶有冰川，山坡上是森林。",
+        "yue": "肯尼亞山喺肯尼亞中部，係非洲第二高峰，山頂有冰川，山坡上係森林。",
+        "en": "Mount Kenya is Africa's second-highest mountain, with glaciers near the peaks and forest on the slopes."
+      }
+    },
+    {
+      "id": "yosemite",
+      "country": "USA",
+      "names": {
+        "zh": "优胜美地",
+        "yue": "優勝美地",
+        "en": "Yosemite"
+      },
+      "kind": "natural",
+      "image": "/media/yosemite.jpg",
+      "coords": [
+        -119.517,
+        37.85
+      ],
+      "text": {
+        "zh": "优胜美地在美国加利福尼亚州，有花岗岩峭壁、瀑布和巨大的红杉树。",
+        "yue": "優勝美地喺美國加利福尼亞州，有花崗岩峭壁、瀑布同巨大嘅紅杉樹。",
+        "en": "Yosemite in California has granite cliffs, waterfalls and giant sequoia trees."
+      }
+    },
+    {
+      "id": "monument-valley",
+      "country": "USA",
+      "names": {
+        "zh": "纪念碑谷",
+        "yue": "紀念碑谷",
+        "en": "Monument Valley"
+      },
+      "kind": "natural",
+      "image": "/media/monument-valley.jpg",
+      "coords": [
+        -110.1,
+        36.983
+      ],
+      "text": {
+        "zh": "纪念碑谷在美国亚利桑那州和犹他州交界，红色砂岩孤峰从平坦的谷地中升起。",
+        "yue": "紀念碑谷喺美國亞利桑那州同猶他州交界，紅色砂岩孤峰由平坦嘅谷地中升起。",
+        "en": "Monument Valley on the Arizona-Utah border has red sandstone buttes rising from a flat desert floor."
+      }
+    },
+    {
+      "id": "antelope-canyon",
+      "country": "USA",
+      "names": {
+        "zh": "羚羊峡谷",
+        "yue": "羚羊峽谷",
+        "en": "Antelope Canyon"
+      },
+      "kind": "natural",
+      "image": "/media/antelope-canyon.jpg",
+      "coords": [
+        -111.374,
+        36.862
+      ],
+      "text": {
+        "zh": "羚羊峡谷在美国亚利桑那州，是狭窄的砂岩峡谷，阳光照进来时岩壁会呈现橙红色。",
+        "yue": "羚羊峽谷喺美國亞利桑那州，係狹窄嘅砂岩峽谷，陽光照射入嚟時岩壁會呈現橙紅色。",
+        "en": "Antelope Canyon in Arizona is a narrow sandstone slot canyon whose walls glow orange when sunlight enters."
+      }
+    },
+    {
+      "id": "great-barrier-reef",
+      "country": "AUS",
+      "names": {
+        "zh": "大堡礁",
+        "yue": "大堡礁",
+        "en": "Great Barrier Reef"
+      },
+      "kind": "natural",
+      "image": "/media/great-barrier-reef.jpg",
+      "coords": [
+        145.8,
+        -16.4
+      ],
+      "text": {
+        "zh": "大堡礁在澳大利亚东北海岸外，是世界上最大的珊瑚礁群，海水清澈，海洋生物很多。",
+        "yue": "大堡礁喺澳洲東北海岸外，係世界上最大嘅珊瑚礁群，海水清澈，海洋生物好多。",
+        "en": "The Great Barrier Reef off northeastern Australia is the world's largest coral reef system, with clear water and rich marine life."
+      }
+    },
+    {
+      "id": "lake-baikal",
+      "country": "RUS",
+      "names": {
+        "zh": "贝加尔湖",
+        "yue": "貝加爾湖",
+        "en": "Lake Baikal"
+      },
+      "kind": "natural",
+      "image": "/media/lake-baikal.jpg",
+      "coords": [
+        108.0,
+        53.5
+      ],
+      "text": {
+        "zh": "贝加尔湖在俄罗斯西伯利亚，是世界上最深的湖，湖水清澈，冬季湖面会结冰。",
+        "yue": "貝加爾湖喺俄羅斯西伯利亞，係世界上最深嘅湖，湖水清澈，冬季湖面會結冰。",
+        "en": "Lake Baikal in Siberia is the world's deepest lake. Its water is clear, and the surface freezes in winter."
+      }
+    },
+    {
+      "id": "dead-sea",
+      "country": "JOR",
+      "names": {
+        "zh": "死海",
+        "yue": "死海",
+        "en": "Dead Sea"
+      },
+      "kind": "natural",
+      "image": "/media/dead-sea.jpg",
+      "coords": [
+        35.5,
+        31.5
+      ],
+      "text": {
+        "zh": "死海位于约旦、以色列和巴勒斯坦之间，湖面低于海平面，湖水盐度很高，人可以轻松浮在水面上。",
+        "yue": "死海位於約旦、以色列同巴勒斯坦之間，湖面低過海平面，湖水鹽度好高，人可以輕鬆浮喺水面上。",
+        "en": "The Dead Sea lies between Jordan, Israel and Palestine. Its shore is below sea level, and the very salty water makes floating easy."
+      }
+    },
+    {
+      "id": "plitvice",
+      "country": "HRV",
+      "names": {
+        "zh": "普利特维采湖群",
+        "yue": "普利特維采湖群",
+        "en": "Plitvice Lakes"
+      },
+      "kind": "natural",
+      "image": "/media/plitvice.jpg",
+      "coords": [
+        15.616,
+        44.881
+      ],
+      "text": {
+        "zh": "普利特维采湖群在克罗地亚，一连串湖泊由瀑布相连，湖水颜色从碧绿到深蓝。",
+        "yue": "普利特維采湖群喺克羅地亞，一連串湖泊由瀑布相連，湖水顏色由碧綠到深藍。",
+        "en": "The Plitvice Lakes in Croatia are a chain of lakes joined by waterfalls, with water ranging from green to deep blue."
+      }
+    },
+    {
+      "id": "giants-causeway",
+      "country": "GBR",
+      "names": {
+        "zh": "巨人之路",
+        "yue": "巨人之路",
+        "en": "Giant's Causeway"
+      },
+      "kind": "natural",
+      "image": "/media/giants-causeway.jpg",
+      "coords": [
+        -6.512,
+        55.241
+      ],
+      "text": {
+        "zh": "巨人之路在北爱尔兰海边，由许多玄武岩柱组成，石柱一根挨一根，像通向大海的台阶。",
+        "yue": "巨人之路喺北愛爾蘭海邊，由好多玄武岩柱組成，石柱一根挨一根，好似通向大海嘅台階。",
+        "en": "The Giant's Causeway on Northern Ireland's coast is made of interlocking basalt columns that look like stepping stones into the sea."
+      }
+    },
+    {
+      "id": "cliffs-of-moher",
+      "country": "IRL",
+      "names": {
+        "zh": "莫赫悬崖",
+        "yue": "莫赫懸崖",
+        "en": "Cliffs of Moher"
+      },
+      "kind": "natural",
+      "image": "/media/cliffs-of-moher.jpg",
+      "coords": [
+        -9.426,
+        52.972
+      ],
+      "text": {
+        "zh": "莫赫悬崖在爱尔兰西海岸，陡峭的岩壁高出大西洋海面一百多米。",
+        "yue": "莫赫懸崖喺愛爾蘭西海岸，陡峭嘅岩壁高出大西洋海面一百幾米。",
+        "en": "The Cliffs of Moher on Ireland's west coast rise more than 100 metres above the Atlantic Ocean."
+      }
+    },
+    {
+      "id": "geirangerfjord",
+      "country": "NOR",
+      "names": {
+        "zh": "盖朗厄尔峡湾",
+        "yue": "蓋朗厄爾峽灣",
+        "en": "Geirangerfjord"
+      },
+      "kind": "natural",
+      "image": "/media/geirangerfjord.jpg",
+      "coords": [
+        7.129,
+        62.121
+      ],
+      "text": {
+        "zh": "盖朗厄尔峡湾在挪威西部，深蓝的海水伸入高山之间，崖壁上常有瀑布落下。",
+        "yue": "蓋朗厄爾峽灣喺挪威西部，深藍嘅海水伸入高山之間，崖壁上成日有瀑布落下。",
+        "en": "Geirangerfjord in western Norway is a deep blue inlet between high mountains, with waterfalls on the cliffs."
+      }
+    },
+    {
+      "id": "gullfoss",
+      "country": "ISL",
+      "names": {
+        "zh": "黄金瀑布",
+        "yue": "黃金瀑布",
+        "en": "Gullfoss"
+      },
+      "kind": "natural",
+      "image": "/media/gullfoss.jpg",
+      "coords": [
+        -20.121,
+        64.326
+      ],
+      "text": {
+        "zh": "黄金瀑布在冰岛西南部，河水跌入峡谷，晴天时水雾中常能看见彩虹。",
+        "yue": "黃金瀑布喺冰島西南部，河水跌入峽谷，晴天時水霧中成日能見到彩虹。",
+        "en": "Gullfoss in southwest Iceland is a waterfall that drops into a canyon, and rainbows often appear in its mist."
+      }
+    },
+    {
+      "id": "salar-uyuni",
+      "country": "BOL",
+      "names": {
+        "zh": "乌尤尼盐沼",
+        "yue": "烏尤尼鹽沼",
+        "en": "Salar de Uyuni"
+      },
+      "kind": "natural",
+      "image": "/media/salar-uyuni.jpg",
+      "coords": [
+        -67.489,
+        -20.134
+      ],
+      "text": {
+        "zh": "乌尤尼盐沼在玻利维亚高原上，是世界最大的盐滩，雨后积水时像一面巨大的镜子。",
+        "yue": "烏尤尼鹽沼喺玻利維亞高原上，係世界最大嘅鹽灘，雨後積水時好似一面巨大嘅鏡。",
+        "en": "Salar de Uyuni on Bolivia's high plateau is the world's largest salt flat, and after rain it can look like a giant mirror."
+      }
+    },
+    {
+      "id": "galapagos",
+      "country": "ECU",
+      "names": {
+        "zh": "加拉帕戈斯群岛",
+        "yue": "加拉帕戈斯群島",
+        "en": "Galápagos Islands"
+      },
+      "kind": "natural",
+      "image": "/media/galapagos.jpg",
+      "coords": [
+        -90.5,
+        -0.5
+      ],
+      "text": {
+        "zh": "加拉帕戈斯群岛在厄瓜多尔以西的太平洋上，是火山岛，生活着许多独特的动物。",
+        "yue": "加拉帕戈斯群島喺厄瓜多爾以西嘅太平洋上，係火山島，生活住好多獨特嘅動物。",
+        "en": "The Galápagos Islands in the Pacific west of Ecuador are volcanic islands home to many unique animals."
+      }
+    },
+    {
+      "id": "lake-louise",
+      "country": "CAN",
+      "names": {
+        "zh": "路易斯湖",
+        "yue": "路易斯湖",
+        "en": "Lake Louise"
+      },
+      "kind": "natural",
+      "image": "/media/lake-louise.jpg",
+      "coords": [
+        -116.228,
+        51.412
+      ],
+      "text": {
+        "zh": "路易斯湖在加拿大班夫国家公园，湖水呈碧绿色，背后是雪山和冰川。",
+        "yue": "路易斯湖喺加拿大班夫國家公園，湖水呈碧綠色，背後係雪山同冰川。",
+        "en": "Lake Louise in Banff National Park, Canada, has turquoise water backed by snowy peaks and glaciers."
+      }
+    },
+    {
+      "id": "torres-del-paine",
+      "country": "CHL",
+      "names": {
+        "zh": "百内国家公园",
+        "yue": "百內國家公園",
+        "en": "Torres del Paine"
+      },
+      "kind": "natural",
+      "image": "/media/torres-del-paine.jpg",
+      "coords": [
+        -73.0,
+        -51.0
+      ],
+      "text": {
+        "zh": "百内国家公园在智利南部，有尖峭的花岗岩山峰、冰川和蓝色湖泊。",
+        "yue": "百內國家公園喺智利南部，有尖峭嘅花崗岩山峰、冰川同藍色湖泊。",
+        "en": "Torres del Paine in southern Chile has sharp granite peaks, glaciers and blue lakes."
+      }
+    },
+    {
+      "id": "mount-cook",
+      "country": "NZL",
+      "names": {
+        "zh": "库克山",
+        "yue": "庫克山",
+        "en": "Aoraki / Mount Cook"
+      },
+      "kind": "natural",
+      "image": "/media/mount-cook.jpg",
+      "coords": [
+        170.142,
+        -43.595
+      ],
+      "text": {
+        "zh": "库克山是新西兰最高的山，山顶积雪，周围有冰川和高山湖泊。",
+        "yue": "庫克山係新西蘭最高嘅山，山頂積雪，周圍有冰川同高山湖泊。",
+        "en": "Aoraki / Mount Cook is New Zealand's highest mountain, with snow on the summit and glaciers and alpine lakes around it."
+      }
+    },
+    {
+      "id": "hallasan",
+      "country": "KOR",
+      "names": {
+        "zh": "汉拿山",
+        "yue": "漢拏山",
+        "en": "Hallasan"
+      },
+      "kind": "natural",
+      "image": "/media/hallasan.jpg",
+      "coords": [
+        126.529,
+        33.362
+      ],
+      "text": {
+        "zh": "汉拿山在韩国济州岛，是一座盾状火山，也是韩国最高的山。",
+        "yue": "漢拏山喺韓國濟州島，係一座盾狀火山，亦係韓國最高嘅山。",
+        "en": "Hallasan on Jeju Island is a shield volcano and the highest mountain in South Korea."
+      }
+    },
+    {
+      "id": "pamukkale",
+      "country": "TUR",
+      "names": {
+        "zh": "棉花堡",
+        "yue": "棉花堡",
+        "en": "Pamukkale"
+      },
+      "kind": "natural",
+      "image": "/media/pamukkale.jpg",
+      "coords": [
+        29.123,
+        37.924
+      ],
+      "text": {
+        "zh": "棉花堡在土耳其西南部，温泉水流过山坡，留下白色的钙华台阶和浅池。",
+        "yue": "棉花堡喺土耳其西南部，溫泉流過山坡，留下白色嘅鈣華台階同淺池。",
+        "en": "Pamukkale in southwestern Turkey has white travertine terraces and shallow pools left by thermal spring water."
+      }
+    }
+  ]
+}

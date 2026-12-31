@@ -815,7 +815,7 @@ button.is-active,
   flex: none;
 }
 #admin-layers .life-buttons {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr 1fr;
 }
 
 .info-title-row {

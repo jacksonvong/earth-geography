@@ -35,3 +35,36 @@
 - sugar-maple.jpg：[Wikimedia Commons《Acer_saccharum_1-jgreenlee_(5098070608).jpg》](https://commons.wikimedia.org/wiki/File:Acer_saccharum_1-jgreenlee_(5098070608).jpg)
 - siberian-larch.jpg：[Wikimedia Commons《Siberian-larch.jpg》](https://commons.wikimedia.org/wiki/File:Siberian-larch.jpg)
 - baobab-v2.jpg：[Wikimedia Commons《Adansonia_grandidieri04.jpg》](https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri04.jpg)
+
+## 自然景观图片
+
+下列缩略图来自对应 Wikipedia 条目的 Wikimedia Commons 图片，许可多为 CC BY / CC BY-SA / 公有领域。已有地标图如张家界、九寨沟、漓江、富士山等继续使用原来的 `/media` 文件。
+
+- huangshan.jpg：https://en.wikipedia.org/wiki/Huangshan
+- huangguoshu.jpg：https://en.wikipedia.org/wiki/Huangguoshu_Waterfall
+- three-gorges.jpg：https://en.wikipedia.org/wiki/Three_Gorges
+- kanas.jpg：https://en.wikipedia.org/wiki/Kanas_Lake
+- namtso.jpg：https://en.wikipedia.org/wiki/Namtso
+- everest.jpg：https://en.wikipedia.org/wiki/Mount_Everest
+- victoria-falls.jpg：https://en.wikipedia.org/wiki/Victoria_Falls
+- angel-falls.jpg：https://en.wikipedia.org/wiki/Angel_Falls
+- kilimanjaro.jpg：https://en.wikipedia.org/wiki/Mount_Kilimanjaro
+- mount-kenya.jpg：https://en.wikipedia.org/wiki/Mount_Kenya
+- yosemite.jpg：https://en.wikipedia.org/wiki/Yosemite_National_Park
+- monument-valley.jpg：https://en.wikipedia.org/wiki/Monument_Valley
+- antelope-canyon.jpg：https://en.wikipedia.org/wiki/Antelope_Canyon
+- great-barrier-reef.jpg：https://en.wikipedia.org/wiki/Great_Barrier_Reef
+- lake-baikal.jpg：https://en.wikipedia.org/wiki/Lake_Baikal
+- dead-sea.jpg：https://en.wikipedia.org/wiki/Dead_Sea
+- plitvice.jpg：https://en.wikipedia.org/wiki/Plitvice_Lakes_National_Park
+- giants-causeway.jpg：https://en.wikipedia.org/wiki/Giant%27s_Causeway
+- cliffs-of-moher.jpg：https://en.wikipedia.org/wiki/Cliffs_of_Moher
+- geirangerfjord.jpg：https://en.wikipedia.org/wiki/Geirangerfjord
+- gullfoss.jpg：https://en.wikipedia.org/wiki/Gullfoss
+- salar-uyuni.jpg：https://en.wikipedia.org/wiki/Salar_de_Uyuni
+- galapagos.jpg：https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands
+- lake-louise.jpg：https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)
+- torres-del-paine.jpg：https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park
+- mount-cook.jpg：https://en.wikipedia.org/wiki/Aoraki_/_Mount_Cook
+- hallasan.jpg：https://en.wikipedia.org/wiki/Hallasan
+- pamukkale.jpg：https://en.wikipedia.org/wiki/Pamukkale

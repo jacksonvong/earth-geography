@@ -165,6 +165,8 @@ const view = {
   showPlantCards: false,
   // 行政区域里的人文景观按钮：弹出的人文景观图片卡片
   showLandmarkCards: true,
+  // 行政区域里的自然景观按钮：弹出的自然景观图片卡片，默认关闭
+  showNaturalCards: false,
   textbookOverlay: null,
   textbookTopic: null,
   axisTilt: false,
@@ -255,6 +257,7 @@ const landmarkDotsToggle = document.querySelector("#landmark-dots-toggle");
 const animalsCardToggle = document.querySelector("#animals-card-toggle");
 const plantsCardToggle = document.querySelector("#plants-card-toggle");
 const landmarkCardToggle = document.querySelector("#landmark-card-toggle");
+const naturalCardToggle = document.querySelector("#natural-card-toggle");
 const adminLayers = document.querySelector("#admin-layers");
 const textbookLayers = document.querySelector("#textbook-layers");
 const topicList = document.querySelector("#topic-list");
@@ -554,6 +557,7 @@ function bindCardButton(button, key) {
 bindCardButton(animalsCardToggle, "showAnimalCards");
 bindCardButton(plantsCardToggle, "showPlantCards");
 bindCardButton(landmarkCardToggle, "showLandmarkCards");
+bindCardButton(naturalCardToggle, "showNaturalCards");
 
 speechButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -624,6 +628,7 @@ async function loadGeoData() {
     introsLang: "/data/intros-lang.json",
     species: "/data/species.json",
     landmarks: "/data/landmarks.json",
+    naturalLandscapes: "/data/natural-landscapes.json",
     countryAreas: "/data/country-areas.json",
     cities: "/data/cities.json",
   };
@@ -1103,20 +1108,39 @@ function rotationPopupCandidates() {
         });
       });
     }
-  } else if (view.mode === "admin" && view.showLandmarkCards) {
-    const landmarks = geoData.landmarks?.landmarks || geoData.landmarks || [];
-    for (const lm of landmarks) {
-      if (!lm.coords) continue;
-      items.push({
-        id: lm.id,
-        entityId: lm.id,
-        group: "landmark",
-        landmark: lm,
-        lon: lm.coords[0],
-        lat: lm.coords[1],
-        image: lm.image,
-        label: lm.names?.[currentLang] || lm.names?.zh || "",
-      });
+  } else if (view.mode === "admin") {
+    if (view.showLandmarkCards) {
+      const landmarks = geoData.landmarks?.landmarks || geoData.landmarks || [];
+      for (const lm of landmarks) {
+        if (!lm.coords) continue;
+        items.push({
+          id: lm.id,
+          entityId: lm.id,
+          group: "landmark",
+          landmark: lm,
+          lon: lm.coords[0],
+          lat: lm.coords[1],
+          image: lm.image,
+          label: lm.names?.[currentLang] || lm.names?.zh || "",
+        });
+      }
+    }
+    // 自然景观卡片默认关闭，打开后与人文景观卡片同样弹出、倾斜和点击。
+    if (view.showNaturalCards) {
+      const places = geoData.naturalLandscapes?.places || [];
+      for (const place of places) {
+        if (!place.coords) continue;
+        items.push({
+          id: "natural-" + place.id,
+          entityId: place.id,
+          group: "natural",
+          landmark: place,
+          lon: place.coords[0],
+          lat: place.coords[1],
+          image: place.image,
+          label: place.names?.[currentLang] || place.names?.zh || "",
+        });
+      }
     }
   }
   return items;
@@ -1884,6 +1908,20 @@ window.__earthDebug = {
     refreshMarkers();
   },
   setMode,
+  setNaturalCards(on) {
+    view.showNaturalCards = Boolean(on);
+    naturalCardToggle.classList.toggle("is-active", view.showNaturalCards);
+    naturalCardToggle.setAttribute("aria-pressed", String(view.showNaturalCards));
+    lastPopupKey = "";
+    updateRotationPopups();
+  },
+  setLandmarkCards(on) {
+    view.showLandmarkCards = Boolean(on);
+    landmarkCardToggle.classList.toggle("is-active", view.showLandmarkCards);
+    landmarkCardToggle.setAttribute("aria-pressed", String(view.showLandmarkCards));
+    lastPopupKey = "";
+    updateRotationPopups();
+  },
   setGraticule,
   setSeasons,
   selectTopic,
