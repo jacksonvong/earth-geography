@@ -780,13 +780,9 @@ function drawSelection(ctx, selection, width, height) {
     for (const polygon of polygonsOf(selection.geometry)) {
       addPolygonPath(ctx, polygon, width, height);
     }
+    // 选中时只保留浅色填充。黄框改由屏幕上的 1 像素线绘制，放大后也不会变粗。
     ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
     ctx.fill("evenodd");
-    ctx.strokeStyle = "rgba(255, 240, 120, 0.98)";
-    ctx.lineWidth = 5;
-    ctx.stroke();
-  } else if (selection.geometry) {
-    drawLines(ctx, [selection], "rgba(255, 240, 120, 0.98)", width, height, 7);
   }
   // 点击位置不再画黄色圆点。
   ctx.restore();

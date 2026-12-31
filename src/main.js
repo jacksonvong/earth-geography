@@ -10,6 +10,10 @@ import {
 } from "./clock.js";
 import { sunWorldDirection, subsolarLocalDirection, subsolarLatitudeDeg } from "./sun.js";
 import { vectorToLonLat, lonLatToVector, findContainingFeature, findNearestLineFeature, distanceToLineGeometry } from "./geo.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { SELECTION_OUTLINE_PX, selectionOutlinePaths } from "./selection-outline.js";
 import { drawOverlay, getOverlayLabels, OVERLAY_WIDTH, OVERLAY_HEIGHT } from "./overlay.js";
 import { describeNature, describeAdmin, describeSpecies, describeLandmark, KIND_EN } from "./info.js";
 import { markerPoints, landmarkPoints, landmarkPopupsWithoutNaturalDupes, speechTextFromCard, pickLangPack, haversineKm } from "./life.js";
@@ -310,6 +314,7 @@ function hideCard() {
   currentCard = null;
   view.selection = null;
   redrawOverlay();
+  rebuildSelectionOutline();
   clearPopups();
 }
 
@@ -485,6 +490,7 @@ function showCard(result) {
     ? { geometry: result.feature.geometry }
     : { marker: result.marker };
   redrawOverlay();
+  rebuildSelectionOutline();
   updateSpeechButtons();
   updateBackButton();
 }
@@ -609,6 +615,7 @@ window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  updateSelectionOutlineResolution();
   layoutCamera();
 });
 
@@ -1474,6 +1481,52 @@ new THREE.TextureLoader().load(
   },
 );
 
+
+/** 选中黄框挂在地球上，线宽按屏幕像素计算，放大后仍大约 1 像素。 */
+const selectionOutlineGroup = new THREE.Group();
+earth.add(selectionOutlineGroup);
+const selectionOutlineMaterial = new LineMaterial({
+  color: 0xfff078,
+  linewidth: SELECTION_OUTLINE_PX * renderer.getPixelRatio(),
+  transparent: true,
+  opacity: 0.98,
+  depthTest: true,
+});
+selectionOutlineMaterial.resolution.set(window.innerWidth * renderer.getPixelRatio(), window.innerHeight * renderer.getPixelRatio());
+
+function updateSelectionOutlineResolution() {
+  const ratio = renderer.getPixelRatio();
+  selectionOutlineMaterial.linewidth = SELECTION_OUTLINE_PX * ratio;
+  selectionOutlineMaterial.resolution.set(window.innerWidth * ratio, window.innerHeight * ratio);
+}
+
+function clearSelectionOutline() {
+  for (const child of [...selectionOutlineGroup.children]) {
+    selectionOutlineGroup.remove(child);
+    child.geometry.dispose();
+  }
+}
+
+/** 按当前选中的国家、山脉、平原或河流重画 1 像素黄框。 */
+function rebuildSelectionOutline() {
+  clearSelectionOutline();
+  const geometry = view.selection?.geometry;
+  if (!geometry) return;
+  updateSelectionOutlineResolution();
+  for (const path of selectionOutlinePaths(geometry)) {
+    const positions = [];
+    for (const [lon, lat] of path) {
+      const point = lonLatToVector(lon, lat, 1.014);
+      positions.push(point.x, point.y, point.z);
+    }
+    if (positions.length < 6) continue;
+    const lineGeometry = new LineGeometry();
+    lineGeometry.setPositions(positions);
+    const line = new Line2(lineGeometry, selectionOutlineMaterial);
+    line.computeLineDistances();
+    selectionOutlineGroup.add(line);
+  }
+}
 
 /** 经纬网、地轴、影子杆、直射点和方向标记，都挂在地球上，跟着自转。 */
 const graticuleGroup = new THREE.Group();
