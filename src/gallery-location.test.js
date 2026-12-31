@@ -18,7 +18,7 @@ test("森林卡片只显示点击地点实际存在的动植物", () => {
     [29.5, -1.4, ["mountain-gorilla"]],
     [20, 0, ["african-elephant"]],
     [80, 22, ["tiger"]],
-    [110, -1, []],
+    [110, -1, ["reticulated-python"]],
     [104, 30, ["giant-panda", "bamboo", "metasequoia"]],
     [-118.8, 36.6, ["giant-sequoia"]],
     [145, -37, ["eucalyptus", "koala"]],

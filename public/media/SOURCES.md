@@ -36,6 +36,14 @@
 - siberian-larch.jpg：[Wikimedia Commons《Siberian-larch.jpg》](https://commons.wikimedia.org/wiki/File:Siberian-larch.jpg)
 - baobab-v2.jpg：[Wikimedia Commons《Adansonia_grandidieri04.jpg》](https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri04.jpg)
 
+## 雨林与草原新增动物图片
+
+- reticulated-python.jpg：[Wikimedia Commons《Python_reticulatus_сетчатый_питон-2.jpg》](https://commons.wikimedia.org/wiki/File:Python_reticulatus_%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D1%8B%D0%B9_%D0%BF%D0%B8%D1%82%D0%BE%D0%BD-2.jpg)，作者 Mariluna，许可 CC BY-SA 3.0。
+- burmese-python.jpg：[Wikimedia Commons《Brooding_female_Python_molurus_bivittatus.jpg》](https://commons.wikimedia.org/wiki/File:Brooding_female_Python_molurus_bivittatus.jpg)，作者 Tigerpython，许可 CC BY 3.0。
+- thomsons-gazelle.jpg：[Wikimedia Commons《Gacela de Thomson (Eudorcas thomsonii), parque nacional de Amboseli, Kenia, 2024-05-23, DD 11.jpg》](https://commons.wikimedia.org/wiki/File:Gacela_de_Thomson_%28Eudorcas_thomsonii%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-23%2C_DD_11.jpg)，许可 CC BY-SA 4.0。
+- nile-crocodile.jpg：[Wikimedia Commons《NileCrocodile.jpg》](https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg)，作者 Dewet，许可 CC BY-SA 2.0。
+- blue-wildebeest.jpg：[Wikimedia Commons《Blue Wildebeest, Ngorongoro.jpg》](https://commons.wikimedia.org/wiki/File:Blue_Wildebeest%2C_Ngorongoro.jpg)，作者 Muhammad Mahdi Karim，许可 GFDL 1.2。
+
 ## 自然景观图片
 
 下列缩略图来自对应 Wikipedia 条目的 Wikimedia Commons 图片，许可多为 CC BY / CC BY-SA / 公有领域。已有地标图如张家界、九寨沟、漓江、富士山等继续使用原来的 `/media` 文件。

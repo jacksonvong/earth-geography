@@ -2335,6 +2335,173 @@
         "yue": "荷花學名 Nelumbo nucifera，亦叫蓮、蓮花或者印度蓮，係蓮科現存嘅兩個物種之一。人們有時將佢叫做睡蓮，但睡蓮通常指睡蓮科植物，荷花同睡蓮並唔係同一類。荷花嘅根狀莖生長喺池塘或者河底嘅泥土入面，葉可以浮喺水面，亦可以高出水面。葉柄可以長達大約兩米，因此可以生長喺相應深度嘅水入面。葉片盾狀，直徑可以達到大約八十到一百厘米。花通常開喺高出葉片嘅粗壯花莖上，直徑可以達到大約三十五厘米，顏色多為粉紅或者白色。荷花可以調節花朵溫度，即使氣溫較低，花亦可以保持喺大約三十到三十五攝氏度。果實入面有十到三十粒種子，種子可以喺長時間休眠之後仍然保持發芽能力。荷花原產於東亞到印度一帶，後來亦分布到東南亞同澳大利亞北部等地，呢好可能同人類引種有關。根狀莖同種子都可以食用，荷花喺好多亞洲文化入面亦有象徵意義。",
         "en": "The sacred lotus (Nelumbo nucifera), also called the Indian lotus, is one of the two living species in the lotus family. People sometimes call it a water lily, but water lilies usually belong to another family, and lotus and water lily are not the same kind of plant. The rhizome grows in the mud of a pond or river bottom. Leaves may float on the surface or stand above the water. Leaf stalks can reach about 2 metres, so the plant can grow in water of that depth. The shield-shaped leaf blade can be about 80 to 100 centimetres across. Flowers usually open on stout stalks held above the leaves, can reach about 35 centimetres across, and are mostly pink or white. The lotus can regulate flower temperature, and the flower can stay at about 30 to 35 degrees Celsius even when the air is cooler. A fruit holds 10 to 30 seeds, and the seeds can remain able to sprout after a long dormancy. The lotus is native from East Asia to India and later also occurs in Southeast Asia and northern Australia, probably because people moved it. The rhizome and seeds can be eaten, and the lotus has symbolic meaning in many Asian cultures."
       }
+    },
+    {
+      "id": "reticulated-python",
+      "kind": "animal",
+      "names": {
+        "zh": "网纹蟒",
+        "yue": "網紋蟒",
+        "en": "Reticulated python"
+      },
+      "image": "/media/reticulated-python.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Python_reticulatus_сетчатый_питон-2.jpg)",
+      "coords": [
+        [
+          101.98,
+          4.21
+        ],
+        [
+          114.5,
+          0.8
+        ]
+      ],
+      "regions": [],
+      "forest": {
+        "biomes": [
+          1,
+          2
+        ],
+        "bounds": [
+          [
+            95,
+            -9
+          ],
+          [
+            127,
+            20
+          ]
+        ]
+      },
+      "text": {
+        "zh": "网纹蟒学名 Malayopython reticulatus，是原产于南亚和东南亚的蟒蛇。大陆上的个体是世界上最长的蛇，体重则排在绿森蚺和缅甸蟒之后，位列第三。它没有毒，靠缠绕猎物使其窒息，也非常会游泳，曾有记录出现在远离海岸的海上。它生活在雨林、林地和附近的草地，也常靠近河流、溪涧和湖泊。分布从印度尼科巴群岛、孟加拉国、缅甸、泰国、马来西亚，向东经过苏门答腊、婆罗洲、苏拉威西、爪哇和菲律宾等地。种加词 reticulatus 意为网状，指它身上复杂的几何花纹。背部常有不规则的菱形斑，周围还有较小的浅色斑纹。一项对苏门答腊南部一千多条野生网纹蟒的研究估计，体长约一点五到六点五米。超过六米的个体较少见，但它是现存唯一经常超过这个长度的蛇。较小的个体主要吃鼠类等小型哺乳动物，较大的个体会捕食麝猫、灵长类、野猪和鹿。由于分布广，世界自然保护联盟将其列为无危，但在一些国家它仍被捕捉，用于取皮、传统医药和宠物贸易。",
+        "yue": "網紋蟒學名 Malayopython reticulatus，係原產於南亞同東南亞嘅蟒蛇。大陸上嘅個體係世界上最長嘅蛇，體重就排喺綠森蚺同緬甸蟒之後，位列第三。佢冇毒，靠纏繞獵物令佢窒息，亦非常識游水，曾經有記錄出現喺遠離海岸嘅海上。佢生活喺雨林、林地同附近嘅草地，亦常靠近河流、溪澗同湖泊。分布由印度尼科巴群島、孟加拉國、緬甸、泰國、馬來西亞，向東經過蘇門答臘、婆羅洲、蘇拉威西、爪哇同菲律賓等地。種加詞 reticulatus 意思係網狀，指佢身上複雜嘅幾何花紋。背部常有唔規則嘅菱形斑，周圍仲有較細嘅淺色斑紋。一項對蘇門答臘南部一千多條野生網紋蟒嘅研究估計，身長大約一點五到六點五米。超過六米嘅個體較少見，但佢係現存唯一經常超過呢個長度嘅蛇。較細嘅個體主要食鼠類等小型哺乳動物，較大嘅個體就會捕食麝貓、靈長類、野豬同鹿。由於分布廣，世界自然保護聯盟將佢列為無危，但喺一啲國家佢仍然被捕捉，用於取皮、傳統醫藥同寵物貿易。",
+        "en": "The reticulated python (Malayopython reticulatus) is a python native to South and Southeast Asia. Mainland animals are the world's longest snakes, and the species is the third heaviest after the green anaconda and the Burmese python. It is a non-venomous constrictor and an excellent swimmer, and it has been reported far out at sea. It lives in rainforest, woodland and nearby grassland, and is often found near rivers, streams and lakes. Its range runs from the Nicobar Islands, Bangladesh, Myanmar, Thailand and Malaysia east through Sumatra, Borneo, Sulawesi, Java and the Philippines. The species name reticulatus means net-like and refers to the complex geometric pattern. The back usually has irregular diamond shapes with smaller light-centred markings around them. A study of more than a thousand wild reticulated pythons in southern Sumatra estimated lengths of about 1.5 to 6.5 metres. Animals longer than 6 metres are uncommon, but it is the only living snake that regularly exceeds that length. Smaller snakes eat mainly small mammals such as rats, while larger ones take civets, primates, wild boar and deer. Because of its wide range the IUCN lists it as Least Concern, but in several countries it is still hunted for skins, traditional medicine and the pet trade."
+      }
+    },
+    {
+      "id": "burmese-python",
+      "kind": "animal",
+      "names": {
+        "zh": "缅甸蟒",
+        "yue": "緬甸蟒",
+        "en": "Burmese python"
+      },
+      "image": "/media/burmese-python.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Brooding_female_Python_molurus_bivittatus.jpg)",
+      "coords": [
+        [
+          96.15,
+          19.7
+        ],
+        [
+          105.8,
+          21.0
+        ]
+      ],
+      "regions": [],
+      "forest": {
+        "biomes": [
+          1,
+          2
+        ],
+        "bounds": [
+          [
+            88,
+            8
+          ],
+          [
+            120,
+            28
+          ]
+        ]
+      },
+      "text": {
+        "zh": "缅甸蟒学名 Python bivittatus，是世界上最大的蛇类之一，原产于南亚和东南亚的广大地区。世界自然保护联盟将其列为易危。二〇〇九年以前，它曾被看作印度蟒的一个亚种，现在则被承认为独立物种。它身体颜色较深，没有毒，背上有许多镶黑边的褐色斑块。野生缅甸蟒通常可长到约五米，超过七米的说法尚未得到确认。雌蛇只比雄蛇略长，但明显更重、更粗壮。它分布在印度东部、尼泊尔东南部、不丹西部、孟加拉国东南部、缅甸、泰国、老挝、柬埔寨、越南、马来西亚大陆北部，以及中国的福建、江西、广东、海南、广西和云南，也见于香港，并分布到印度尼西亚的爪哇、巴厘等地。它会游泳，也能靠能缠握的尾巴爬树，并且需要稳定的水源。栖息地包括草地、沼泽、多石的山麓、林地、河谷和有空地的丛林。它可以在水中停留约三十分钟，但大部分时间仍待在陆地上。由于宠物贸易，缅甸蟒在美国佛罗里达成为入侵物种。雌蟒会盘在卵上，有记录显示护卵的雌蛇身体会盘绕成团。",
+        "yue": "緬甸蟒學名 Python bivittatus，係世界上最大嘅蛇類之一，原產於南亞同東南亞嘅廣大地區。世界自然保護聯盟將佢列為易危。二〇〇九年以前，佢曾經被睇作印度蟒嘅一個亞種，而家就被承認為獨立物種。佢身體顏色較深，冇毒，背上有好多鑲黑邊嘅褐色斑塊。野生緬甸蟒通常可以長到大約五米，超過七米嘅講法尚未得到確認。雌蛇只比雄蛇略長，但明顯更重、更粗壯。佢分布喺印度東部、尼泊爾東南部、不丹西部、孟加拉國東南部、緬甸、泰國、老撾、柬埔寨、越南、馬來西亞大陸北部，以及中國嘅福建、江西、廣東、海南、廣西同雲南，亦見於香港，並分布到印度尼西亞嘅爪哇、巴厘等地。佢會游水，亦可以靠能夠纏握嘅尾巴爬樹，並且需要穩定嘅水源。棲息地包括草地、沼澤、多石嘅山麓、林地、河谷同有空地嘅叢林。佢可以喺水中停留大約三十分鐘，但大部分時間仍然待喺陸地上。由於寵物貿易，緬甸蟒喺美國佛羅里達成為入侵物種。雌蟒會盤喺蛋上，有記錄顯示護卵嘅雌蛇身體會盤繞成團。",
+        "en": "The Burmese python (Python bivittatus) is one of the largest snakes and is native to a large area of South and Southeast Asia. The IUCN lists it as Vulnerable. Until 2009 it was treated as a subspecies of the Indian python, but it is now recognised as a separate species. It is a dark, non-venomous snake with many brown blotches bordered in black along the back. Wild Burmese pythons typically grow to about 5 metres, while claims of more than 7 metres are unconfirmed. Females are only slightly longer than males, but considerably heavier and bulkier. The range includes eastern India, southeastern Nepal, western Bhutan, southeastern Bangladesh, Myanmar, Thailand, Laos, Cambodia, Vietnam, northern mainland Malaysia, and southern China in Fujian, Jiangxi, Guangdong, Hainan, Guangxi and Yunnan. It also occurs in Hong Kong and on Java and Bali in Indonesia. It can swim and climb with its prehensile tail, and it needs a permanent source of water. Habitats include grassland, marsh, swamp, rocky foothills, woodland, river valleys and jungle with open clearings. It can stay in water for about 30 minutes but spends most of its time on land. Because of the pet trade, the Burmese python has become an invasive species in Florida. Females coil around their eggs, and brooding females have been recorded curled into a tight mass."
+      }
+    },
+    {
+      "id": "thomsons-gazelle",
+      "kind": "animal",
+      "names": {
+        "zh": "汤氏瞪羚",
+        "yue": "湯氏瞪羚",
+        "en": "Thomson's gazelle"
+      },
+      "image": "/media/thomsons-gazelle.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Gacela de Thomson, Amboseli, 2024)",
+      "coords": [
+        [
+          37.25,
+          -2.65
+        ],
+        [
+          36.0,
+          -3.85
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "汤氏瞪羚学名 Eudorcas thomsonii，是最著名的瞪羚之一，以探险家约瑟夫·汤姆森命名，有时也叫 tommy。它是一种小型羚羊，也是东非最常见的瞪羚。现在的学名属于牛科真瞪羚属。汤氏瞪羚生活在东非，主要是肯尼亚和坦桑尼亚的稀树草原与草地，塞伦盖蒂一带尤其常见。它偏好短草地，但也会进入高草和较密的林地。雨季主要吃新鲜的草，旱季则更多取食木本植物、灌丛和草本植物的叶子与种子。在塞伦盖蒂，它们会跟随平原斑马和角马等较大的食草动物，因为这些动物会把较高的草吃短。野生汤氏瞪羚可以活十到十五年。它跑得很快，速度估计可达每小时八十千米，并能急转弯，这常常帮助它逃脱捕食者。主要天敌是猎豹。豹、狮子、非洲野犬、鬣狗、尼罗鳄和非洲岩蟒也会捕食它们，幼崽有时还会成为猛禽、胡狼和狒狒的猎物。汤氏瞪羚有一种明显的行为：受到惊吓时会连续弹跳，这种动作叫 pronking。种群估计约五十五万只。从二十世纪七十年代末以来，塞伦盖蒂、马赛马拉和恩戈罗恩戈罗等主要分布地都记录到明显下降。威胁包括栖息地改变、火管理和道路建设。",
+        "yue": "湯氏瞪羚學名 Eudorcas thomsonii，係最出名嘅瞪羚之一，以探險家約瑟夫·湯姆森命名，有時亦叫 tommy。佢係一種小型羚羊，亦係東非最常見嘅瞪羚。而家嘅學名屬於牛科真瞪羚屬。湯氏瞪羚生活喺東非，主要係肯尼亞同坦桑尼亞嘅稀樹草原同草地，塞倫蓋蒂一帶尤其常見。佢偏好短草地，但亦會進入高草同較密嘅林地。雨季主要食新鮮嘅草，旱季就更多取食木本植物、灌叢同草本植物嘅葉同種子。喺塞倫蓋蒂，佢哋會跟隨平原斑馬同角馬等較大嘅食草動物，因為呢啲動物會將較高嘅草食短。野生湯氏瞪羚可以活十到十五年。佢跑得好快，速度估計可以達到每小時八十公里，並能夠急轉彎，呢點常常幫助佢逃脫捕食者。主要天敵係獵豹。豹、獅子、非洲野犬、鬣狗、尼羅鱷同非洲岩蟒亦會捕食佢哋，幼崽有時仲會成為猛禽、胡狼同狒狒嘅獵物。湯氏瞪羚有一種明顯嘅行為：受到驚嚇時會連續彈跳，呢種動作叫 pronking。種群估計大約五十五萬隻。由二十世紀七十年代末以來，塞倫蓋蒂、馬賽馬拉同恩戈羅恩戈羅等主要分布地都記錄到明顯下降。威脅包括棲息地改變、火管理同道路建設。",
+        "en": "Thomson's gazelle (Eudorcas thomsonii) is one of the best-known gazelles. It is named after the explorer Joseph Thomson and is sometimes called a tommy. It is a small antelope and the most common gazelle in East Africa. Its current scientific name places it in the genus Eudorcas in the family Bovidae. Thomson's gazelles live in East Africa, mainly in the savannas and grasslands of Kenya and Tanzania, and they are especially common in the Serengeti region. They prefer short grassland, but they also move into tall grass and denser woodland. In the wet season they eat mainly fresh grass, and in the dry season they eat more leaves and seeds of woody plants, bushes and herbs. In the Serengeti they follow larger grazers such as plains zebras and blue wildebeest, which crop the taller grass. Wild Thomson's gazelles can live 10 to 15 years. They can run very fast, with estimated speeds up to 80 kilometres per hour, and they can turn sharply, which often helps them escape predators. Their main predator is the cheetah. Leopards, lions, African wild dogs, hyenas, Nile crocodiles and African rock pythons also take them, and fawns are sometimes taken by eagles, jackals and baboons. A noticeable behaviour is a series of stiff-legged leaps when alarmed, called pronking. The population is estimated at about 550,000. Since the late 1970s, steep declines have been recorded in major strongholds including the Serengeti, the Masai Mara and Ngorongoro. Threats include habitat change, fire management and road building."
+      }
+    },
+    {
+      "id": "nile-crocodile",
+      "kind": "animal",
+      "names": {
+        "zh": "尼罗鳄",
+        "yue": "尼羅鱷",
+        "en": "Nile crocodile"
+      },
+      "image": "/media/nile-crocodile.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (NileCrocodile.jpg)",
+      "coords": [
+        [
+          36.08,
+          3.55
+        ],
+        [
+          22.9,
+          -19.5
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "尼罗鳄学名 Crocodylus niloticus，是非洲淡水环境中的大型鳄类，分布在二十六个国家。它广泛出现在撒哈拉以南非洲，尤其是东部、南部和中部，生活在湖泊、河流、沼泽和湿地。偶尔也会进入三角洲、咸水湖，很少进入海水。它的分布曾经从尼罗河三角洲沿尼罗河延伸，肯尼亚的图尔卡纳湖拥有数量很大、较少受到干扰的种群。成年雄性一般长三点五到五米，体重二百二十五到七百五十千克，也有超过六点一米、重达一吨的记录。它是非洲最大的捕食者，通常也被认为是世界上现存第二大的爬行动物，仅次于湾鳄。雌性通常比雄性小约百分之三十。皮肤厚而多鳞，形成坚硬的甲胄。尼罗鳄是机会主义的顶级捕食者，几乎能捕食其分布区内的各种动物，食物以鱼类为主，也包括爬行动物、鸟类和哺乳动物。作为伏击捕食者，它可以等待数小时、数天甚至数周，等猎物进入攻击范围。它的咬合力很强，尖锐的锥形牙齿能咬住猎物，再把大型猎物拖入水中淹死。尼罗鳄彼此之间相对群居，会共用晒太阳的地点和大型食物来源，等级主要由体型决定。雌鳄守护卵，雄鳄也会参与，因此它是少数由雄性参与亲代抚育的爬行动物之一。幼鳄孵出后会受到一段时间的保护，但随后自己捕食，父母并不喂养它们。尼罗鳄也是最危险的鳄类之一，每年造成数百人死亡。它数量仍然较多，目前并未被列为濒危，尽管有些地区数量下降或局部消失。",
+        "yue": "尼羅鱷學名 Crocodylus niloticus，係非洲淡水環境入面嘅大型鱷類，分布喺二十六個國家。佢廣泛出現喺撒哈拉以南非洲，尤其係東部、南部同中部，生活喺湖泊、河流、沼澤同濕地。偶爾亦會進入三角洲、鹹水湖，好少進入海水。佢嘅分布曾經由尼羅河三角洲沿尼羅河延伸，肯尼亞嘅圖爾卡納湖擁有數量好大、較少受到干擾嘅種群。成年雄性一般長三點五到五米，體重二百二十五到七百五十公斤，亦有超過六點一米、重達一噸嘅記錄。佢係非洲最大嘅捕食者，通常亦被認為係世界上現存第二大嘅爬行動物，僅次於灣鱷。雌性通常比雄性細大約百分之三十。皮膚厚而多鱗，形成堅硬嘅甲冑。尼羅鱷係機會主義嘅頂級捕食者，幾乎能夠捕食其分布區內嘅各種動物，食物以魚類為主，亦包括爬行動物、雀鳥同哺乳動物。作為伏擊捕食者，佢可以等待幾個鐘、幾日甚至幾星期，等獵物進入攻擊範圍。佢嘅咬合力好強，尖銳嘅錐形牙齒能夠咬住獵物，再將大型獵物拖入水中淹死。尼羅鱷彼此之間相對群居，會共用曬太陽嘅地點同大型食物來源，等級主要由體型決定。雌鱷守護蛋，雄鱷亦會參與，因此佢係少數由雄性參與親代撫育嘅爬行動物之一。幼鱷孵出之後會受到一段時間嘅保護，但隨後自己捕食，父母並唔餵養佢哋。尼羅鱷亦係最危險嘅鱷類之一，每年造成數百人死亡。佢數量仍然較多，目前並未被列為瀕危，儘管有啲地區數量下降或者局部消失。",
+        "en": "The Nile crocodile (Crocodylus niloticus) is a large crocodilian of African freshwater habitats and is present in 26 countries. It is widespread in sub-Saharan Africa, mostly in the eastern, southern and central regions, and lives in lakes, rivers, swamps and marshlands. It occasionally enters deltas and brackish lakes, and rarely salt water. Its range once stretched from the Nile Delta along the Nile, and Lake Turkana in Kenya holds one of the largest little-disturbed populations. Adult males are generally 3.5 to 5 metres long and weigh 225 to 750 kilograms, and animals longer than 6.1 metres and heavier than 1,000 kilograms have been recorded. It is the largest predator in Africa and is often regarded as the second-largest living reptile, after the saltwater crocodile. Females are usually about 30 percent smaller than males. The skin is thick, scaly and heavily armoured. Nile crocodiles are opportunistic apex predators and can take almost any animal in their range. The diet is mostly fish, and also reptiles, birds and mammals. As ambush predators they may wait hours, days or even weeks for prey to come within range. The bite is powerful, and sharp conical teeth hold prey so it can be dragged underwater and drowned. Nile crocodiles are relatively social: they share basking sites and large food sources, and rank is set mainly by size. Females guard the eggs and males also take part, making this one of the few reptiles in which males help with parental care. Hatchlings are protected for a time, then hunt for themselves and are not fed by the parents. The Nile crocodile is one of the most dangerous crocodiles and is responsible for hundreds of human deaths each year. It remains common and is not listed as endangered, although some regions have seen declines or local disappearance."
+      }
+    },
+    {
+      "id": "blue-wildebeest",
+      "kind": "animal",
+      "names": {
+        "zh": "角马",
+        "yue": "角馬",
+        "en": "Blue wildebeest"
+      },
+      "image": "/media/blue-wildebeest.jpg",
+      "imageSource": "Wikimedia Commons / Wikipedia (Blue_Wildebeest,_Ngorongoro.jpg)",
+      "coords": [
+        [
+          35.58,
+          -3.17
+        ],
+        [
+          23.4,
+          -19.2
+        ]
+      ],
+      "regions": [],
+      "text": {
+        "zh": "角马这里指蓝角马，学名 Connochaetes taurinus，也叫普通角马、白须角马或斑纹角马。它是一种大型羚羊，也是两种角马之一，与黑角马同属角马属，属于牛科。蓝角马已知有五个亚种。这种羚羊肩部宽阔，身体前部显得厚重，口鼻粗壮。幼崽出生时是黄褐色，大约两个月后开始换成成年的毛色。成年个体的毛色从深石板灰或蓝灰色，到浅灰甚至灰褐色都有。雌雄都有一对弯曲的大角。蓝角马是植食动物，主要吃短草。它们结成群体，以松散的大群移动，跑得快，也非常警觉。交配季节在雨季结束时开始，妊娠期约八点五个月，通常只生一头幼崽。幼崽跟随母亲约八个月，然后加入幼兽群。蓝角马生活在南部和东部非洲短草平原与金合欢稀树草原交界的地方，喜欢既不太湿也不太干的环境。东非和南部非洲有三个种群会进行长距离迁徙，时间与降雨和短草生长的季节一致，因为哺乳和幼崽生长需要营养丰富的牧草。它原产于安哥拉、博茨瓦纳、斯威士兰、肯尼亚、莫桑比克、南非、坦桑尼亚、赞比亚和津巴布韦。今天它在马拉维已经消失，但在纳米比亚被成功重新引入。世界自然保护联盟将其评为无危，种群估计约一百五十万头，趋势稳定。",
+        "yue": "角馬呢度指藍角馬，學名 Connochaetes taurinus，亦叫普通角馬、白鬚角馬或者斑紋角馬。佢係一種大型羚羊，亦係兩種角馬之一，與黑角馬同屬角馬屬，屬於牛科。藍角馬已知有五個亞種。呢種羚羊肩部闊，身體前部顯得厚重，口鼻粗壯。幼崽出世時係黃褐色，大約兩個月後開始換成成年嘅毛色。成年個體嘅毛色由深石板灰或者藍灰色，到淺灰甚至灰褐色都有。雌雄都有一對彎曲嘅大角。藍角馬係植食動物，主要食短草。佢哋結成群體，以鬆散嘅大群移動，跑得快，亦非常警覺。交配季節喺雨季結束時開始，妊娠期大約八點五個月，通常只生一頭幼崽。幼崽跟隨母親大約八個月，然後加入幼獸群。藍角馬生活喺南部同東部非洲短草平原與金合歡稀樹草原交界嘅地方，鍾意既唔太濕亦唔太乾嘅環境。東非同南部非洲有三個種群會進行長距離遷徙，時間與降雨同短草生長嘅季節一致，因為哺乳同幼崽生長需要營養豐富嘅牧草。佢原產於安哥拉、博茨瓦納、斯威士蘭、肯尼亞、莫桑比克、南非、坦桑尼亞、贊比亞同津巴布韋。今日佢喺馬拉維已經消失，但喺納米比亞被成功重新引入。世界自然保護聯盟將佢評為無危，種群估計大約一百五十萬頭，趨勢穩定。",
+        "en": "The blue wildebeest (Connochaetes taurinus), also known as the common wildebeest, white-bearded gnu or brindled gnu. It is a large antelope and one of the two wildebeest species. It shares the genus Connochaetes with the black wildebeest and belongs to the family Bovidae. Five subspecies are recognised. The animal is broad-shouldered and front-heavy, with a robust muzzle. Calves are born tawny and begin to take on adult colour at about two months. Adults range from deep slate or bluish grey to light grey or greyish brown. Both sexes have a pair of large curved horns. The blue wildebeest is a herbivore and feeds mainly on short grass. Herds move in loose aggregations, and the animals are fast runners and very wary. Mating begins at the end of the rainy season. After a pregnancy of about 8.5 months, a single calf is usually born. The calf stays with its mother for about eight months and then joins a juvenile herd. Blue wildebeest live where short-grass plains meet acacia savanna in southern and eastern Africa, in places that are neither too wet nor too dry. Three populations take part in long-distance migrations timed to rainfall and the growth of short grass, because lactation and calf growth need nutrient-rich forage. The species is native to Angola, Botswana, Eswatini, Kenya, Mozambique, South Africa, Tanzania, Zambia and Zimbabwe. It is now extinct in Malawi, but it has been successfully reintroduced in Namibia. The IUCN rates it as Least Concern. The population is estimated at about 1.5 million, and the trend is stable."
+      }
     }
   ]
 }
