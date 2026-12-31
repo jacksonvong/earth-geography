@@ -1253,9 +1253,8 @@ function layoutPopups() {
     }
     popup.el.style.visibility = "visible";
     popup.el.style.pointerEvents = "auto";
-    if (popup.species && popup.species.kind !== "plant") {
-      popup.el.style.setProperty("--popup-tilt", animalCardTilt(popup.lon, popup.lat));
-    }
+    // 动物、植物和人文景观卡片都按所在位置的球面倾斜：正面保持正对，靠近边缘侧过去。
+    popup.el.style.setProperty("--popup-tilt", animalCardTilt(popup.lon, popup.lat));
     popup.el.style.left = pos.x + "px";
     popup.el.style.top = pos.y + "px";
     const width = popup.el.offsetWidth;
