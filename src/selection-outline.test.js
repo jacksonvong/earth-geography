@@ -13,6 +13,30 @@ test("选中黄框按屏幕像素保持 1 像素，覆盖层不再画粗线", ()
   assert.match(main, /linewidth:\s*SELECTION_OUTLINE_PX\s*\*\s*renderer\.getPixelRatio\(\)/);
 });
 
+test("所有带几何的选中要素都走同一条 1 像素黄框", () => {
+  const multiPolygon = selectionOutlinePaths({
+    type: "MultiPolygon",
+    coordinates: [
+      [[[100, 20], [110, 20], [110, 30], [100, 30], [100, 20]]],
+      [[[112, 20], [114, 20], [114, 22], [112, 22], [112, 20]]],
+    ],
+  });
+  assert.equal(multiPolygon.length, 2);
+
+  const multiLine = selectionOutlinePaths({
+    type: "MultiLineString",
+    coordinates: [
+      [[104, 30], [106, 31]],
+      [[108, 30], [110, 29]],
+    ],
+  });
+  assert.equal(multiLine.length, 2);
+
+  const main = fs.readFileSync(new URL("./main.js", import.meta.url), "utf8");
+  assert.match(main, /view\.selection = result\.feature\s*\?\s*\{ geometry: result\.feature\.geometry \}/);
+  assert.match(main, /selectionOutlinePaths\(geometry\)/);
+});
+
 test("国家和山脉的多边形会拆出边界，河流会拆出线路", () => {
   const country = selectionOutlinePaths({
     type: "Polygon",

@@ -1552,7 +1552,7 @@ function clearSelectionOutline() {
   }
 }
 
-/** 按当前选中的国家、山脉、平原或河流重画 1 像素黄框。 */
+/** 按当前选中的要素重画 1 像素黄框。国家、省州、山脉、平原、高原、盆地、沙漠、森林、河流和道路都用这一条线。 */
 function rebuildSelectionOutline() {
   clearSelectionOutline();
   const geometry = view.selection?.geometry;
