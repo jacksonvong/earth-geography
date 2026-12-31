@@ -138,6 +138,11 @@ test("自然地理和行政区域的弹出卡片默认关闭", () => {
   assert.match(css, /\.globe-label \{[\s\S]*?-webkit-text-stroke:\s*0 transparent/);
   assert.match(css, /\.globe-label \{[\s\S]*?text-shadow:\s*none/);
   assert.match(css, /\.globe-label\.is-desert/);
+  // 沙漠、平原、盆地、高原名称用黑色，并且不透明。
+  assert.match(overlay, /NAME_ONLY_COLOR = "#000000"/);
+  assert.equal(overlay.includes("#fff6c8"), false);
+  assert.match(css, /\.globe-label\.is-desert \{[\s\S]*?opacity:\s*1/);
+  assert.match(css, /\.globe-label\.is-desert \{[\s\S]*?color:\s*#000000/);
   assert.equal(css.includes("text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8)"), false);
   assert.equal(overlay.includes("strokeText"), false);
   assert.equal(overlay.includes("NAME_ONLY_HALO"), false);

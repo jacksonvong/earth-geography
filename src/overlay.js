@@ -397,8 +397,8 @@ function drawLabel(ctx, text, lon, lat, width, height, size, color = "#1d2a1f", 
   return true;
 }
 
-// 没有底色时，名称用亮色字，不再描边。
-const NAME_ONLY_COLOR = "#fff6c8";
+// 平原、盆地、高原、沙漠只显示名称。字体用黑色，并且不透明，避免黑色看起来发灰。
+const NAME_ONLY_COLOR = "#000000";
 
 // 青藏高原的外接框中心紧挨喜马拉雅山脉，名称会和喜马拉雅山脉重叠而被隐藏。
 // 改放到高原内部偏北的位置，两层同时打开时两个名称都能显示。
