@@ -110,6 +110,15 @@ test("自然图层默认只打开山脉和平原，并新增默认关闭的盆�
   const basin = describeNature(data, { basin: true }, 105.5, 30.5, helpers, day);
   assert.equal(basin.kind, "盆地");
   assert.equal(basin.title, "四川盆地");
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  // 四川、准噶尔、柴达木盆地的外接框面积都小于平原用的 20，盆地图层要用更小的门槛。
+  assert.match(overlay, /BASIN_LABEL_MIN_SIZE = 8/);
+  assert.match(overlay, /drawRegionLabels\(ctx, basins, width, height, BASIN_LABEL_MIN_SIZE,/);
+  for (const name of ["四川盆地", "塔里木盆地", "准噶尔盆地", "柴达木盆地"]) {
+    assert.match(overlay, new RegExp('"' + name + '"'));
+  }
+  const main = fs.readFileSync(new URL("./main.js", import.meta.url), "utf8");
+  assert.match(main, /dataset\.kind !== "basin"/);
 });
 
 test("自然地理和行政区域的弹出卡片默认关闭", () => {

@@ -186,6 +186,11 @@ const TIER_MEDIUM = new Set([
   "黄土高原",
   "华北平原",
   "东北平原",
+  // 这几个中国盆地面积不到分级门槛，但打开盆地图层后，默认视角也要能看到名称。
+  "四川盆地",
+  "塔里木盆地",
+  "准噶尔盆地",
+  "柴达木盆地",
   "黑龙江",
   "雅鲁藏布江－布拉马普特拉河",
   "雅鲁藏布江",
@@ -401,6 +406,10 @@ const REGION_LABEL_POS = {
   青藏高原: [90, 35.8],
 };
 
+// 平原、沙漠沿用较大的外接框门槛。四川、准噶尔、柴达木盆地的外接框面积小于 20，
+// 若仍用 20，打开盆地图层后这些名称不会进入文字层。
+const BASIN_LABEL_MIN_SIZE = 8;
+
 function drawRegionLabels(ctx, features, width, height, minSize, fontSize, color, halo, labelKind) {
   const candidates = [];
   for (const feature of features) {
@@ -605,7 +614,6 @@ function drawTextbook(ctx, data, state, width, height) {
     drawNature(ctx, data, { ...state, layers }, width, height);
     // 丘陵在数据里没有单独图层，用江南丘陵作为例子标出来。
     drawLabel(ctx, "江南丘陵", 115.5, 27.6, width, height, 20, "#3e220c", "", { kind: "mountain" });
-    drawLabel(ctx, "四川盆地", 105.5, 30.5, width, height, 20, "#3a4a18", "", { kind: "basin" });
     return;
   }
   drawNature(ctx, data, state, width, height);
@@ -648,7 +656,7 @@ function drawNature(ctx, data, state, width, height) {
   }
   if (layers.basin) {
     const basins = ofKind("Basin").filter(isImportantRegion);
-    drawRegionLabels(ctx, basins, width, height, 20, 22, NAME_ONLY_COLOR, "", "basin");
+    drawRegionLabels(ctx, basins, width, height, BASIN_LABEL_MIN_SIZE, 22, NAME_ONLY_COLOR, "", "basin");
   }
   if (layers.plateau) {
     const plateaus = ofKind("Plateau").filter(isImportantRegion);

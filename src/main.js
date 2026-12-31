@@ -993,7 +993,11 @@ function layoutGlobeLabels() {
     const hidden = overlapHidden(natureOverlapCache, current.toFixed(2) + "|" + maxTier + "|" + globeLabelGeneration, () =>
       hideStableOverlaps(natureShown, current, naturePadX, naturePadY, natureCompetitors(pxPerTexturePx, maxTier)),
     );
-    for (const item of natureShown) if (hidden.has(item.el)) setStyle(item.el, "display", "none");
+    for (const item of natureShown) {
+      // 塔里木、准噶尔、柴达木和周围山脉的名称框在默认视角会重叠。
+      // 山脉名称先保留，盆地名称仍显示，否则打开盆地图层后这几个名称会消失。
+      if (hidden.has(item.el) && item.el.dataset.kind !== "basin") setStyle(item.el, "display", "none");
+    }
   }
 }
 
