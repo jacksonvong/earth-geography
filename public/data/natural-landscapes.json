@@ -434,10 +434,12 @@
         86.925,
         27.988
       ],
+      "elevationM": 8848.86,
+      "independentRank": 1,
       "text": {
-        "zh": "珠穆朗玛峰位于中国和尼泊尔边境，是地球上海拔最高的山峰。",
-        "yue": "珠穆朗瑪峰位於中國同尼泊爾邊境，係地球上海拔最高嘅山峰。",
-        "en": "Mount Everest on the China-Nepal border is the highest mountain on Earth above sea level."
+        "zh": "珠穆朗玛峰位于中国和尼泊尔边境，是地球上独立山峰中最高的一座。海拔 8848.86 米，独立山峰世界高度排名第 1。",
+        "yue": "珠穆朗瑪峰位於中國同尼泊爾邊境，係地球上獨立山峰中最高嘅一座。海拔 8848.86 米，獨立山峰世界高度排名第 1。",
+        "en": "Mount Everest, on the China-Nepal border, is the highest independent mountain on Earth. Its elevation is 8,848.86 metres, and it ranks No. 1 among the world's independent mountains."
       }
     },
     {
@@ -878,6 +880,512 @@
         "zh": "棉花堡在土耳其西南部，温泉水流过山坡，留下白色的钙华台阶和浅池。",
         "yue": "棉花堡喺土耳其西南部，溫泉流過山坡，留下白色嘅鈣華台階同淺池。",
         "en": "Pamukkale in southwestern Turkey has white travertine terraces and shallow pools left by thermal spring water."
+      }
+    },
+    {
+      "id": "everest-south-summit",
+      "country": "NPL",
+      "names": {
+        "zh": "珠穆朗玛南峰",
+        "yue": "珠穆朗瑪南峰",
+        "en": "South Summit"
+      },
+      "kind": "natural",
+      "image": "/media/everest-south-summit.jpg",
+      "coords": [
+        86.92583,
+        27.985
+      ],
+      "elevationM": 8749,
+      "independentRank": null,
+      "text": {
+        "zh": "珠穆朗玛南峰是珠穆朗玛峰的卫峰，海拔 8749 米。它的高度超过乔戈里峰，但相对高度只有约 11 米，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "珠穆朗瑪南峰係珠穆朗瑪峰嘅衛峰，海拔 8749 米。佢嘅高度超過喬戈里峰，但相對高度只有約 11 米，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "The South Summit is a subsidiary peak of Mount Everest, with an elevation of 8,749 metres. It is higher than K2, but its prominence is only about 11 metres, so it is not an independent mountain and is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "k2",
+      "country": "PAK",
+      "names": {
+        "zh": "乔戈里峰",
+        "yue": "喬戈里峰",
+        "en": "K2"
+      },
+      "kind": "natural",
+      "image": "/media/k2.jpg",
+      "coords": [
+        76.51333,
+        35.88139
+      ],
+      "elevationM": 8611,
+      "independentRank": 2,
+      "text": {
+        "zh": "乔戈里峰位于中国和巴基斯坦边境，是喀喇昆仑山脉的最高峰。海拔 8611 米，独立山峰世界高度排名第 2。",
+        "yue": "喬戈里峰位於中國同巴基斯坦邊境，係喀喇崑崙山脈嘅最高峰。海拔 8611 米，獨立山峰世界高度排名第 2。",
+        "en": "K2, on the China-Pakistan border, is the highest peak in the Karakoram. Its elevation is 8,611 metres, and it ranks No. 2 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "kangchenjunga",
+      "country": "NPL",
+      "names": {
+        "zh": "干城章嘉峰",
+        "yue": "干城章嘉峰",
+        "en": "Kangchenjunga"
+      },
+      "kind": "natural",
+      "image": "/media/kangchenjunga.jpg",
+      "coords": [
+        88.1475,
+        27.70333
+      ],
+      "elevationM": 8586,
+      "independentRank": 3,
+      "text": {
+        "zh": "干城章嘉峰位于尼泊尔和印度边境，是一座巨大的雪山。海拔 8586 米，独立山峰世界高度排名第 3。",
+        "yue": "干城章嘉峰位於尼泊爾同印度邊境，係一座巨大嘅雪山。海拔 8586 米，獨立山峰世界高度排名第 3。",
+        "en": "Kangchenjunga, on the Nepal-India border, is a huge snow mountain. Its elevation is 8,586 metres, and it ranks No. 3 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "lhotse",
+      "country": "NPL",
+      "names": {
+        "zh": "洛子峰",
+        "yue": "洛子峰",
+        "en": "Lhotse"
+      },
+      "kind": "natural",
+      "image": "/media/lhotse.jpg",
+      "coords": [
+        86.93306,
+        27.96167
+      ],
+      "elevationM": 8516,
+      "independentRank": 4,
+      "text": {
+        "zh": "洛子峰位于中国和尼泊尔边境，紧挨着珠穆朗玛峰南面。海拔 8516 米，独立山峰世界高度排名第 4。",
+        "yue": "洛子峰位於中國同尼泊爾邊境，緊挨住珠穆朗瑪峰南面。海拔 8516 米，獨立山峰世界高度排名第 4。",
+        "en": "Lhotse, on the China-Nepal border, stands just south of Mount Everest. Its elevation is 8,516 metres, and it ranks No. 4 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "makalu",
+      "country": "NPL",
+      "names": {
+        "zh": "马卡鲁峰",
+        "yue": "馬卡魯峰",
+        "en": "Makalu"
+      },
+      "kind": "natural",
+      "image": "/media/makalu.jpg",
+      "coords": [
+        87.08889,
+        27.88972
+      ],
+      "elevationM": 8485,
+      "independentRank": 5,
+      "text": {
+        "zh": "马卡鲁峰位于中国和尼泊尔边境，山峰陡峭，离珠穆朗玛峰不远。海拔 8485 米，独立山峰世界高度排名第 5。",
+        "yue": "馬卡魯峰位於中國同尼泊爾邊境，山峰陡峭，離珠穆朗瑪峰唔遠。海拔 8485 米，獨立山峰世界高度排名第 5。",
+        "en": "Makalu, on the China-Nepal border, is a steep peak not far from Mount Everest. Its elevation is 8,485 metres, and it ranks No. 5 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "cho-oyu",
+      "country": "NPL",
+      "names": {
+        "zh": "卓奥友峰",
+        "yue": "卓奧友峰",
+        "en": "Cho Oyu"
+      },
+      "kind": "natural",
+      "image": "/media/cho-oyu.jpg",
+      "coords": [
+        86.66083,
+        28.09417
+      ],
+      "elevationM": 8188,
+      "independentRank": 6,
+      "text": {
+        "zh": "卓奥友峰位于中国和尼泊尔边境，是喜马拉雅山脉中的高峰。海拔 8188 米，独立山峰世界高度排名第 6。",
+        "yue": "卓奧友峰位於中國同尼泊爾邊境，係喜馬拉雅山脈中嘅高峰。海拔 8188 米，獨立山峰世界高度排名第 6。",
+        "en": "Cho Oyu, on the China-Nepal border, is a high peak in the Himalayas. Its elevation is 8,188 metres, and it ranks No. 6 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "dhaulagiri",
+      "country": "NPL",
+      "names": {
+        "zh": "道拉吉里峰",
+        "yue": "道拉吉里峰",
+        "en": "Dhaulagiri"
+      },
+      "kind": "natural",
+      "image": "/media/dhaulagiri.jpg",
+      "coords": [
+        83.49306,
+        28.69667
+      ],
+      "elevationM": 8167,
+      "independentRank": 7,
+      "text": {
+        "zh": "道拉吉里峰在尼泊尔，山体高大，周围是深深的河谷。海拔 8167 米，独立山峰世界高度排名第 7。",
+        "yue": "道拉吉里峰喺尼泊爾，山體高大，周圍係深深嘅河谷。海拔 8167 米，獨立山峰世界高度排名第 7。",
+        "en": "Dhaulagiri is in Nepal. The mountain is massive, with deep valleys around it. Its elevation is 8,167 metres, and it ranks No. 7 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "manaslu",
+      "country": "NPL",
+      "names": {
+        "zh": "马纳斯卢峰",
+        "yue": "馬納斯盧峰",
+        "en": "Manaslu"
+      },
+      "kind": "natural",
+      "image": "/media/manaslu.jpg",
+      "coords": [
+        84.55972,
+        28.55
+      ],
+      "elevationM": 8163,
+      "independentRank": 8,
+      "text": {
+        "zh": "马纳斯卢峰在尼泊尔，山顶常年积雪。海拔 8163 米，独立山峰世界高度排名第 8。",
+        "yue": "馬納斯盧峰喺尼泊爾，山頂成年積雪。海拔 8163 米，獨立山峰世界高度排名第 8。",
+        "en": "Manaslu is in Nepal, and its summit stays covered with snow. Its elevation is 8,163 metres, and it ranks No. 8 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "nanga-parbat",
+      "country": "PAK",
+      "names": {
+        "zh": "南迦帕尔巴特峰",
+        "yue": "南迦帕爾巴特峰",
+        "en": "Nanga Parbat"
+      },
+      "kind": "natural",
+      "image": "/media/nanga-parbat.jpg",
+      "coords": [
+        74.58917,
+        35.23722
+      ],
+      "elevationM": 8126,
+      "independentRank": 9,
+      "text": {
+        "zh": "南迦帕尔巴特峰在巴基斯坦，山坡陡峭，从附近的河谷看起来非常高。海拔 8126 米，独立山峰世界高度排名第 9。",
+        "yue": "南迦帕爾巴特峰喺巴基斯坦，山坡陡峭，從附近嘅河谷睇落非常高。海拔 8126 米，獨立山峰世界高度排名第 9。",
+        "en": "Nanga Parbat is in Pakistan. Its slopes are steep, and it rises high above the nearby valleys. Its elevation is 8,126 metres, and it ranks No. 9 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "annapurna",
+      "country": "NPL",
+      "names": {
+        "zh": "安纳布尔纳峰",
+        "yue": "安納布爾納峰",
+        "en": "Annapurna I"
+      },
+      "kind": "natural",
+      "image": "/media/annapurna.jpg",
+      "coords": [
+        83.82028,
+        28.59556
+      ],
+      "elevationM": 8091,
+      "independentRank": 10,
+      "text": {
+        "zh": "安纳布尔纳峰在尼泊尔，是最早被人类登顶的八千米级独立山峰。海拔 8091 米，独立山峰世界高度排名第 10。",
+        "yue": "安納布爾納峰喺尼泊爾，係最早被人類登頂嘅八千米級獨立山峰。海拔 8091 米，獨立山峰世界高度排名第 10。",
+        "en": "Annapurna I is in Nepal. It was the first independent 8,000-metre mountain to be climbed. Its elevation is 8,091 metres, and it ranks No. 10 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "gasherbrum-i",
+      "country": "PAK",
+      "names": {
+        "zh": "加舒尔布鲁木I峰",
+        "yue": "加舒爾布魯木I峰",
+        "en": "Gasherbrum I"
+      },
+      "kind": "natural",
+      "image": "/media/gasherbrum-i.jpg",
+      "coords": [
+        76.69639,
+        35.72444
+      ],
+      "elevationM": 8080,
+      "independentRank": 11,
+      "text": {
+        "zh": "加舒尔布鲁木I峰位于中国和巴基斯坦边境，也叫隐峰。海拔 8080 米，独立山峰世界高度排名第 11。",
+        "yue": "加舒爾布魯木I峰位於中國同巴基斯坦邊境，也叫隱峰。海拔 8080 米，獨立山峰世界高度排名第 11。",
+        "en": "Gasherbrum I, also called Hidden Peak, is on the China-Pakistan border. Its elevation is 8,080 metres, and it ranks No. 11 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "broad-peak",
+      "country": "PAK",
+      "names": {
+        "zh": "布洛阿特峰",
+        "yue": "布洛阿特峰",
+        "en": "Broad Peak"
+      },
+      "kind": "natural",
+      "image": "/media/broad-peak.jpg",
+      "coords": [
+        76.56833,
+        35.81056
+      ],
+      "elevationM": 8051,
+      "independentRank": 12,
+      "text": {
+        "zh": "布洛阿特峰位于中国和巴基斯坦边境，山顶宽阔，因此得名。海拔 8051 米，独立山峰世界高度排名第 12。",
+        "yue": "布洛阿特峰位於中國同巴基斯坦邊境，山頂寬闊，因此得名。海拔 8051 米，獨立山峰世界高度排名第 12。",
+        "en": "Broad Peak is on the China-Pakistan border. Its wide summit gives the mountain its name. Its elevation is 8,051 metres, and it ranks No. 12 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "gasherbrum-ii",
+      "country": "PAK",
+      "names": {
+        "zh": "加舒尔布鲁木II峰",
+        "yue": "加舒爾布魯木II峰",
+        "en": "Gasherbrum II"
+      },
+      "kind": "natural",
+      "image": "/media/gasherbrum-ii.jpg",
+      "coords": [
+        76.65333,
+        35.75778
+      ],
+      "elevationM": 8035,
+      "independentRank": 13,
+      "text": {
+        "zh": "加舒尔布鲁木II峰位于中国和巴基斯坦边境，和加舒尔布鲁木I峰在同一山群。海拔 8035 米，独立山峰世界高度排名第 13。",
+        "yue": "加舒爾布魯木II峰位於中國同巴基斯坦邊境，同加舒爾布魯木I峰喺同一山群。海拔 8035 米，獨立山峰世界高度排名第 13。",
+        "en": "Gasherbrum II is on the China-Pakistan border, in the same mountain group as Gasherbrum I. Its elevation is 8,035 metres, and it ranks No. 13 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "shishapangma",
+      "country": "CHN",
+      "names": {
+        "zh": "希夏邦马峰",
+        "yue": "希夏邦馬峰",
+        "en": "Shishapangma"
+      },
+      "kind": "natural",
+      "image": "/media/shishapangma.jpg",
+      "coords": [
+        85.77861,
+        28.35333
+      ],
+      "elevationM": 8027,
+      "independentRank": 14,
+      "text": {
+        "zh": "希夏邦马峰在中国西藏，是十四座独立八千米级山峰中唯一全部位于中国境内的一座。海拔 8027 米，独立山峰世界高度排名第 14。",
+        "yue": "希夏邦馬峰喺中國西藏，係十四座獨立八千米級山峰中唯一全部位於中國境內嘅一座。海拔 8027 米，獨立山峰世界高度排名第 14。",
+        "en": "Shishapangma is in Tibet, China. It is the only one of the fourteen independent 8,000-metre peaks that lies entirely in China. Its elevation is 8,027 metres, and it ranks No. 14 among the world's independent mountains."
+      }
+    },
+    {
+      "id": "yalung-kang",
+      "country": "NPL",
+      "names": {
+        "zh": "Yalung Kang",
+        "yue": "Yalung Kang",
+        "en": "Yalung Kang"
+      },
+      "kind": "natural",
+      "image": "/media/yalung-kang.jpg",
+      "coords": [
+        88.135968,
+        27.705298
+      ],
+      "elevationM": 8505,
+      "independentRank": null,
+      "text": {
+        "zh": "Yalung Kang 是干城章嘉峰的西峰，海拔 8505 米。它是卫峰，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "Yalung Kang 係干城章嘉峰嘅西峰，海拔 8505 米。佢係衛峰，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Yalung Kang is the west peak of Kangchenjunga, with an elevation of 8,505 metres. It is a subsidiary summit, not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "kangchenjunga-south",
+      "country": "NPL",
+      "names": {
+        "zh": "Kangchenjunga South",
+        "yue": "Kangchenjunga South",
+        "en": "Kangchenjunga South"
+      },
+      "kind": "natural",
+      "image": "/media/kangchenjunga-south.jpg",
+      "coords": [
+        88.15417,
+        27.69167
+      ],
+      "elevationM": 8476,
+      "independentRank": null,
+      "text": {
+        "zh": "Kangchenjunga South 是干城章嘉峰的南峰，海拔 8476 米。它是卫峰，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "Kangchenjunga South 係干城章嘉峰嘅南峰，海拔 8476 米。佢係衛峰，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Kangchenjunga South is the south peak of Kangchenjunga, with an elevation of 8,476 metres. It is a subsidiary summit, not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "kangchenjunga-central",
+      "country": "NPL",
+      "names": {
+        "zh": "Kangchenjunga Central",
+        "yue": "Kangchenjunga Central",
+        "en": "Kangchenjunga Central"
+      },
+      "kind": "natural",
+      "image": "/media/kangchenjunga-central.jpg",
+      "coords": [
+        88.1509,
+        27.6965
+      ],
+      "elevationM": 8473,
+      "independentRank": null,
+      "text": {
+        "zh": "Kangchenjunga Central 是干城章嘉峰的中峰，海拔 8473 米。它是卫峰，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "Kangchenjunga Central 係干城章嘉峰嘅中峰，海拔 8473 米。佢係衛峰，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Kangchenjunga Central is the central peak of Kangchenjunga, with an elevation of 8,473 metres. It is a subsidiary summit, not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "lhotse-middle",
+      "country": "NPL",
+      "names": {
+        "zh": "洛子中峰",
+        "yue": "洛子中峰",
+        "en": "Lhotse Middle"
+      },
+      "kind": "natural",
+      "image": "/media/lhotse-middle.jpg",
+      "coords": [
+        86.9389111,
+        27.9608917
+      ],
+      "elevationM": 8410,
+      "independentRank": null,
+      "text": {
+        "zh": "洛子中峰是洛子峰的卫峰，海拔 8410 米。它不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "洛子中峰係洛子峰嘅衛峰，海拔 8410 米。佢唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Lhotse Middle is a subsidiary peak of Lhotse, with an elevation of 8,410 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "lhotse-shar",
+      "country": "NPL",
+      "names": {
+        "zh": "洛子夏尔峰",
+        "yue": "洛子夏爾峰",
+        "en": "Lhotse Shar"
+      },
+      "kind": "natural",
+      "image": "/media/lhotse-shar.jpg",
+      "coords": [
+        86.94333,
+        27.95833
+      ],
+      "elevationM": 8383,
+      "independentRank": null,
+      "text": {
+        "zh": "洛子夏尔峰是洛子峰东侧的卫峰，海拔 8383 米。它不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "洛子夏爾峰係洛子峰東側嘅衛峰，海拔 8383 米。佢唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Lhotse Shar is a subsidiary peak on the east side of Lhotse, with an elevation of 8,383 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "nanga-parbat-south",
+      "country": "PAK",
+      "names": {
+        "zh": "Nanga Parbat South Peak",
+        "yue": "Nanga Parbat South Peak",
+        "en": "Nanga Parbat South Peak"
+      },
+      "kind": "natural",
+      "image": "/media/nanga-parbat-south.jpg",
+      "coords": [
+        74.5858172,
+        35.2343426
+      ],
+      "elevationM": 8042,
+      "independentRank": null,
+      "text": {
+        "zh": "Nanga Parbat South Peak 是南迦帕尔巴特峰的南峰，海拔 8042 米。它是卫峰，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "Nanga Parbat South Peak 係南迦帕爾巴特峰嘅南峰，海拔 8042 米。佢係衛峰，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Nanga Parbat South Peak is a subsidiary summit of Nanga Parbat, with an elevation of 8,042 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "broad-peak-central",
+      "country": "PAK",
+      "names": {
+        "zh": "布洛阿特中央峰",
+        "yue": "布洛阿特中央峰",
+        "en": "Broad Peak Central"
+      },
+      "kind": "natural",
+      "image": "/media/broad-peak-central.jpg",
+      "coords": [
+        76.56667,
+        35.81972
+      ],
+      "elevationM": 8016,
+      "independentRank": null,
+      "text": {
+        "zh": "布洛阿特中央峰是布洛阿特峰的卫峰，海拔 8016 米。它不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "布洛阿特中央峰係布洛阿特峰嘅衛峰，海拔 8016 米。佢唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Broad Peak Central is a subsidiary peak of Broad Peak, with an elevation of 8,016 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "annapurna-middle",
+      "country": "NPL",
+      "names": {
+        "zh": "Annapurna I Middle Peak",
+        "yue": "Annapurna I Middle Peak",
+        "en": "Annapurna I Middle Peak"
+      },
+      "kind": "natural",
+      "image": "/media/annapurna-middle.jpg",
+      "coords": [
+        83.833,
+        28.6
+      ],
+      "elevationM": 8013,
+      "independentRank": null,
+      "text": {
+        "zh": "Annapurna I Middle Peak 是安纳布尔纳峰的中峰，海拔 8013 米。它是卫峰，不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "Annapurna I Middle Peak 係安納布爾納峰嘅中峰，海拔 8013 米。佢係衛峰，唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Annapurna I Middle Peak is a subsidiary summit of Annapurna I, with an elevation of 8,013 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
+      }
+    },
+    {
+      "id": "shishapangma-central",
+      "country": "CHN",
+      "names": {
+        "zh": "希夏邦马中央峰",
+        "yue": "希夏邦馬中央峰",
+        "en": "Shishapangma Central"
+      },
+      "kind": "natural",
+      "image": "/media/shishapangma-central.jpg",
+      "coords": [
+        85.7778761,
+        28.3555094
+      ],
+      "elevationM": 8008,
+      "independentRank": null,
+      "text": {
+        "zh": "希夏邦马中央峰是希夏邦马峰的卫峰，海拔 8008 米。它不算独立山峰，因此不列入独立山峰的世界高度排名。",
+        "yue": "希夏邦馬中央峰係希夏邦馬峰嘅衛峰，海拔 8008 米。佢唔算獨立山峰，因此唔列入獨立山峰嘅世界高度排名。",
+        "en": "Shishapangma Central is a subsidiary peak of Shishapangma, with an elevation of 8,008 metres. It is not an independent mountain, so it is not given a separate rank among the world's independent peaks."
       }
     }
   ]

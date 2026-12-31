@@ -68,3 +68,36 @@
 - mount-cook.jpg：https://en.wikipedia.org/wiki/Aoraki_/_Mount_Cook
 - hallasan.jpg：https://en.wikipedia.org/wiki/Hallasan
 - pamukkale.jpg：https://en.wikipedia.org/wiki/Pamukkale
+
+## 八千米以上山峰
+
+独立山峰的高度、坐标和世界高度排名采用 Wikipedia《List of highest mountains on Earth》。珠穆朗玛峰卡片写 2020 年中国和尼泊尔共同公布的 8848.86 米，排名仍为第 1。卫峰是否计入“八千米以上山峰”各列表并不一致：中文维基百科《八千米以上山峰列表》把八千米高山定义为 14 座独立山峰；英文维基百科《Eight-thousander》另列了 8000 米以上的卫峰。这里把 14 座独立山峰都做成卡片，并加上能从 Wikipedia、Wikidata 或 OpenStreetMap 查到坐标的卫峰。下列卫峰在英文维基百科卫峰表中高于 8000 米，但这次没有查到可引用的坐标，因此没有做成卡片：K2 SW-Peak、Lhotse Central II、Everest West Peak、Yalung Kang Shoulder、Kangchenjunga SE-Peak、K2 P. 8134、珠穆朗玛峰东北山肩和东北尖峰、洛子峰北侧尖峰。
+
+图片来自对应 Wikipedia 条目的 Wikimedia Commons 图片。没有单独照片的卫峰，使用同一山体、且来源页写明该卫峰的照片，或使用主峰照片并在下面注明。
+
+- everest.jpg：原有珠穆朗玛峰图片，见上文自然景观图片
+- everest-south-summit.jpg：https://en.wikipedia.org/wiki/South_Summit_(Everest) ，图中右侧副峰为南峰
+- k2.jpg：https://en.wikipedia.org/wiki/K2 ，文件 Chogori.jpg
+- kangchenjunga.jpg：https://en.wikipedia.org/wiki/Kangchenjunga
+- lhotse.jpg：https://en.wikipedia.org/wiki/Lhotse
+- makalu.jpg：https://en.wikipedia.org/wiki/Makalu
+- cho-oyu.jpg：https://en.wikipedia.org/wiki/Cho_Oyu
+- dhaulagiri.jpg：https://en.wikipedia.org/wiki/Dhaulagiri
+- manaslu.jpg：https://en.wikipedia.org/wiki/Manaslu
+- nanga-parbat.jpg：https://en.wikipedia.org/wiki/Nanga_Parbat
+- annapurna.jpg：https://en.wikipedia.org/wiki/Annapurna_I
+- gasherbrum-i.jpg：https://en.wikipedia.org/wiki/Gasherbrum_I ，文件 HiddenPeak.jpg
+- broad-peak.jpg：https://en.wikipedia.org/wiki/Broad_Peak
+- gasherbrum-ii.jpg：Wikidata Q186853 所列文件 Gasherbrum2.jpg
+- shishapangma.jpg：https://en.wikipedia.org/wiki/Shishapangma
+- yalung-kang.jpg：https://en.wikipedia.org/wiki/Yalung_Kang ，图注写明左侧山峰为 Yalung Kang
+- kangchenjunga-south.jpg：https://en.wikipedia.org/wiki/Kangchenjunga_South
+- kangchenjunga-central.jpg：Wikidata Q1723729 所列文件 Kangchenjunga South Face.jpg，与 Yalung Kang 条目使用同一张山体照片
+- lhotse-middle.jpg：https://en.wikipedia.org/wiki/Lhotse_Middle
+- lhotse-shar.jpg：https://en.wikipedia.org/wiki/Lhotse_Shar
+- nanga-parbat-south.jpg：没有单独照片，暂用南迦帕尔巴特峰主峰照片 nanga-parbat.jpg
+- annapurna-middle.jpg：https://en.wikipedia.org/wiki/Annapurna_I_Middle_Peak ，图注写明主峰右侧稍低的峰为中峰
+- broad-peak-central.jpg：https://en.wikipedia.org/wiki/Broad_Peak_Central
+- shishapangma-central.jpg：没有单独照片，暂用希夏邦马峰照片 shishapangma.jpg
+
+卫峰高度：珠穆朗玛南峰 8749 米见其 Wikipedia 条目；Yalung Kang 8505 米、洛子中峰 8410 米、洛子夏尔峰 8383 米、Kangchenjunga South 8476 米、Broad Peak Central 8016 米、Annapurna I Middle Peak 8013 米见各自英文维基百科条目；Kangchenjunga Central 8473 米见 Wikidata Q1723729；Nanga Parbat South Peak 8042 米、希夏邦马中央峰 8008 米见英文维基百科《Eight-thousander》卫峰表。

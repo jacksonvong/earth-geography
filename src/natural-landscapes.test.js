@@ -72,3 +72,66 @@ test("自然景观详情卡片分类为自然景观，并带三语标题", () =>
   assert.equal(card.langs.en.kind, "Natural landscape");
   assert.ok(card.langs.yue.intro);
 });
+
+test("八千米以上山峰做成自然景观卡片，描述含高度和世界高度排名", () => {
+  const independent = [
+    ["everest", 8848.86, 1],
+    ["k2", 8611, 2],
+    ["kangchenjunga", 8586, 3],
+    ["lhotse", 8516, 4],
+    ["makalu", 8485, 5],
+    ["cho-oyu", 8188, 6],
+    ["dhaulagiri", 8167, 7],
+    ["manaslu", 8163, 8],
+    ["nanga-parbat", 8126, 9],
+    ["annapurna", 8091, 10],
+    ["gasherbrum-i", 8080, 11],
+    ["broad-peak", 8051, 12],
+    ["gasherbrum-ii", 8035, 13],
+    ["shishapangma", 8027, 14],
+  ];
+  const subsidiary = [
+    "everest-south-summit",
+    "yalung-kang",
+    "kangchenjunga-south",
+    "kangchenjunga-central",
+    "lhotse-middle",
+    "lhotse-shar",
+    "nanga-parbat-south",
+    "broad-peak-central",
+    "annapurna-middle",
+    "shishapangma-central",
+  ];
+  for (const [id, elevation, rank] of independent) {
+    const place = places.find((p) => p.id === id);
+    assert.ok(place, id);
+    assert.equal(place.elevationM, elevation, id);
+    assert.equal(place.independentRank, rank, id);
+    assert.ok(place.elevationM > 8000, id);
+    assert.match(place.text.zh, new RegExp(`海拔 ${elevation} 米`));
+    assert.match(place.text.zh, new RegExp(`世界高度排名第 ${rank}`));
+    assert.match(place.text.yue, new RegExp(`海拔 ${elevation} 米`));
+    assert.match(place.text.yue, new RegExp(`世界高度排名第 ${rank}`));
+    assert.match(place.text.en, /ranks No\. \d+/);
+    const card = describeLandmark(place, Date.UTC(2026, 5, 21, 4, 0, 0));
+    assert.match(card.langs.zh.intro, /海拔/);
+    assert.match(card.langs.zh.intro, /世界高度排名/);
+    assert.match(card.langs.en.intro, /elevation/);
+    assert.match(card.langs.en.intro, /ranks No\./);
+  }
+  for (const id of subsidiary) {
+    const place = places.find((p) => p.id === id);
+    assert.ok(place, id);
+    assert.ok(place.elevationM > 8000, id);
+    assert.equal(place.independentRank, null, id);
+    assert.match(place.text.zh, /海拔 \d+ 米/);
+    assert.match(place.text.zh, /世界高度排名/);
+    assert.match(place.text.en, /elevation of [\d,]+ metres/);
+    assert.match(place.text.en, /independent peaks/);
+    const imagePath = new URL("../public" + place.image, import.meta.url);
+    assert.equal(fs.existsSync(imagePath), true, place.image);
+  }
+  const ranked = places.filter((p) => p.independentRank);
+  assert.equal(ranked.length, 14);
+  assert.deepEqual(ranked.map((p) => p.independentRank).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+});
