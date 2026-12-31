@@ -16,24 +16,24 @@
 
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22">
-            <circle cx="16" cy="16" r="14" fill="#1f8f7a" />
-            <ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="#c8fff0" stroke-width="1.4" />
-            <path d="M2 16h28M16 2c4 4 4 24 0 28M16 2c-4 4-4 24 0 28" fill="none" stroke="#c8fff0" stroke-width="1.2" />
-          </svg>
-        </span>
+        <img class="brand-globe" src="/earth.jpg" alt="" width="32" height="32" />
         <h1>地球地理科普</h1>
       </div>
-      <div class="mode-switch" role="tablist" aria-label="查看方式">
-        <button type="button" role="tab" data-mode="nature" class="is-active" aria-selected="true">自然地理</button>
-        <button type="button" role="tab" data-mode="admin" aria-selected="false">行政区域</button>
-        <button type="button" role="tab" data-mode="textbook" aria-selected="false">课本知识点</button>
-      </div>
-      <div class="search-box">
-        <label class="search-label" for="place-search">搜索</label>
-        <input id="place-search" type="search" placeholder="国家、山脉、河流、城市" autocomplete="off" />
-        <ul id="search-results" class="search-results" hidden></ul>
+      <div class="top-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 16.2 L20.2 20.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <label class="search-label" for="place-search">搜索地点</label>
+          <input id="place-search" type="search" placeholder="搜索地点" autocomplete="off" />
+          <ul id="search-results" class="search-results" hidden></ul>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="查看方式">
+          <button type="button" role="tab" data-mode="nature" class="is-active" aria-selected="true">自然地理</button>
+          <button type="button" role="tab" data-mode="admin" aria-selected="false">行政区域</button>
+          <button type="button" role="tab" data-mode="textbook" aria-selected="false">课本知识点</button>
+        </div>
       </div>
     </header>
 
@@ -173,7 +173,7 @@
         </div>
       </div>
       <div id="textbook-layers" class="layer-group" hidden>
-        <p class="panel-title nature-title">课本知识点</p>
+        <p class="panel-title nature-title">小学地理知识点</p>
         <div id="topic-list" class="topic-list"></div>
         <button type="button" id="quiz-start" class="quiz-start">小测验</button>
       </div>
@@ -250,9 +250,45 @@
         </div>
       </div>
       <div class="speech-row" role="group" aria-label="朗读语言">
-        <button type="button" class="speech-btn is-active" data-speech="zh" aria-pressed="true">普通话</button>
-        <button type="button" class="speech-btn" data-speech="yue" aria-pressed="false">粤语</button>
-        <button type="button" class="speech-btn" data-speech="en" aria-pressed="false">English</button>
+        <button type="button" class="speech-btn is-active" data-speech="zh" aria-pressed="true">
+          <span class="speech-btn-label">普通话</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="speech-btn" data-speech="yue" aria-pressed="false">
+          <span class="speech-btn-label">粤语</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="speech-btn" data-speech="en" aria-pressed="false">
+          <span class="speech-btn-label">English</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
       </div>
       <p id="speech-note" class="speech-note" hidden></p>
       <dl id="info-lines"></dl>

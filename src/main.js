@@ -1662,6 +1662,23 @@ function updateSubsolarMarker() {
   subsolarMarker.position.set(local.x * 1.03, local.y * 1.03, local.z * 1.03);
 }
 
+const TOPIC_ICONS = {
+  "earth-sphere": "🌐",
+  directions: "🧭",
+  shadows: "🌑",
+  "rotation-daynight": "🔄",
+  axis: "📍",
+  "revolution-seasons": "☀️",
+  "noon-shadow": "📏",
+  "equinox-solstice": "🌗",
+  "day-length": "🕒",
+  "moon-phases": "🌙",
+  "seasons-life": "🍂",
+  "continents-oceans": "🗺️",
+  "land-ocean": "🌊",
+  "terrain-types": "⛰️",
+};
+
 function renderTopicList() {
   topicList.replaceChildren();
   for (const topic of TEXTBOOK_TOPICS) {
@@ -1669,7 +1686,13 @@ function renderTopicList() {
     btn.type = "button";
     btn.className = "topic-btn";
     btn.dataset.topic = topic.id;
-    btn.textContent = topic.titles.zh;
+    const icon = document.createElement("span");
+    icon.className = "topic-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = TOPIC_ICONS[topic.id] || "•";
+    const label = document.createElement("span");
+    label.textContent = topic.titles.zh;
+    btn.append(icon, label);
     btn.addEventListener("click", () => selectTopic(topic.id));
     topicList.append(btn);
   }
