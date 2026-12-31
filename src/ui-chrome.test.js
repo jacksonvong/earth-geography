@@ -28,3 +28,14 @@ test("三种查看方式仍是独立按钮", () => {
   assert.match(html, /data-mode="admin"/);
   assert.match(html, /data-mode="textbook"/);
 });
+
+test("三个查看方式与搜索框在同一行，并位于顶栏右侧", () => {
+  const header = html.slice(html.indexOf('<header class="top-bar">'), html.indexOf("</header>"));
+  const searchAt = header.indexOf('class="search-box"');
+  const modeAt = header.indexOf('class="mode-switch"');
+  assert.ok(searchAt >= 0 && modeAt > searchAt);
+  assert.equal(header.includes("top-center"), false);
+  const css = fs.readFileSync(new URL("./style.css", import.meta.url), "utf8");
+  assert.match(css, /\.mode-switch \{[^}]*justify-self:\s*end/s);
+  assert.match(css, /\.search-box \{[^}]*justify-self:\s*center/s);
+});

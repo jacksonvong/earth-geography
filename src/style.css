@@ -12,7 +12,7 @@
   --teal: #1aa38a;
   --panel-w: 196px;
   --card-w: 268px;
-  --top-h: 108px;
+  --top-h: 64px;
   --bottom-h: 58px;
   --gap: 16px;
   --font: 12px;
@@ -67,24 +67,25 @@ html, body {
   border: none;
   background: transparent;
   backdrop-filter: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 14px 20px 0;
+  display: grid;
+  /* 搜索框和三个查看方式放在同一行：标题在左，搜索居中，标签在最右边。 */
+  grid-template-columns: minmax(148px, 1fr) minmax(180px, 460px) minmax(148px, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 12px 20px;
   z-index: 5;
   pointer-events: none;
 }
 .top-bar .brand,
-.top-bar .top-center,
+.top-bar .search-box,
+.top-bar .mode-switch,
 .top-bar button,
 .top-bar input {
   pointer-events: auto;
 }
 
 .brand {
-  position: absolute;
-  left: 20px;
-  top: 16px;
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -106,15 +107,8 @@ html, body {
   letter-spacing: 0.03em;
 }
 
-.top-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: min(460px, 52vw);
-}
-
 .mode-switch {
+  justify-self: end;
   display: inline-flex;
   gap: 8px;
   padding: 0;
@@ -137,6 +131,7 @@ html, body {
 
 .search-box {
   position: relative;
+  justify-self: center;
   width: 100%;
   display: flex;
   align-items: center;
@@ -166,7 +161,8 @@ html, body {
 .search-box input::placeholder { color: #8ea0b0; }
 .search-results {
   position: absolute;
-  top: calc(100% + 48px);
+  /* 查看方式已和搜索框同一行，结果列表紧贴搜索框下方。 */
+  top: calc(100% + 8px);
   left: 0;
   right: 0;
   width: auto;
@@ -776,7 +772,7 @@ button.is-active,
   }
   .brand h1 { font-size: 13px; }
   .mode-switch button { min-width: 72px; padding: 6px 10px; }
-  .top-center { width: min(420px, 70vw); }
+  .top-bar { grid-template-columns: auto minmax(140px, 1fr) auto; column-gap: 10px; }
   .brand h1 { display: none; }
   .controls { flex-wrap: wrap; border-radius: 16px; }
 }
