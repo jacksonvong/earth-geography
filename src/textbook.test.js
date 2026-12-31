@@ -76,8 +76,8 @@ test("每个课本知识点都有测验题，且正确答案下标有效", () =>
 });
 
 test("测验做完后给出成绩，并且最后一题之后不再重复", () => {
-  assert.equal(quizResultMessage(QUIZ_QUESTIONS.length, QUIZ_QUESTIONS.length), "全部打对了");
-  assert.equal(quizResultMessage(20, 28), "打对了 20 题，共 28 题");
+  assert.equal(quizResultMessage(QUIZ_QUESTIONS.length, QUIZ_QUESTIONS.length), "全部打对了。答对 28 题，答错 0 题");
+  assert.equal(quizResultMessage(20, 28), "答对 20 题，答错 8 题");
   assert.equal(isLastQuizQuestion(QUIZ_QUESTIONS.length - 1), true);
   assert.equal(isLastQuizQuestion(0), false);
 });

@@ -1891,13 +1891,19 @@ function answerQuiz(index) {
   const ok = isCorrectAnswer(q, index);
   quizLocked = true;
   if (ok) quizCorrect += 1;
+  // 保留已选答案：答对用绿框，答错用红框。答错时可以标出并写出正确答案。
+  [...quizOptions.querySelectorAll("button")].forEach((button, optionIndex) => {
+    button.disabled = true;
+    if (optionIndex === Number(index)) button.classList.add(ok ? "is-correct" : "is-wrong");
+    if (!ok && optionIndex === q.answer) button.classList.add("is-correct");
+  });
   quizFeedback.hidden = false;
   if (ok) {
     quizFeedback.textContent = "答对了！地球正在转到对应的地方。";
     flyToLonLat(q.flyTo.lon, q.flyTo.lat);
     quizNext.hidden = false;
   } else {
-    quizFeedback.textContent = "再想一想。正确答案是：" + q.options.zh[q.answer];
+    quizFeedback.textContent = "答错了。正确答案是：" + q.options.zh[q.answer];
     quizNext.hidden = false;
   }
   return ok;

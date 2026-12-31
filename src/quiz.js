@@ -434,12 +434,13 @@ export function isCorrectAnswer(question, optionIndex) {
   return Boolean(question) && Number(optionIndex) === question.answer;
 }
 
-/** 测验结束后的成绩说明。全部答对时明确说全部打对，否则说出打对了多少题。 */
+/** 测验结束后的成绩说明。同时给出答对题数和答错题数。 */
 export function quizResultMessage(correctCount, total) {
-  const correct = Math.max(0, Number(correctCount) || 0);
   const count = Math.max(0, Number(total) || 0);
-  if (count > 0 && correct === count) return "全部打对了";
-  return `打对了 ${correct} 题，共 ${count} 题`;
+  const correct = Math.min(count, Math.max(0, Number(correctCount) || 0));
+  const wrong = count - correct;
+  if (count > 0 && correct === count) return `全部打对了。答对 ${correct} 题，答错 ${wrong} 题`;
+  return `答对 ${correct} 题，答错 ${wrong} 题`;
 }
 
 /** 是否已经做完最后一题。做完后不应再回到第一题。 */
