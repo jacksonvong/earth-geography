@@ -993,6 +993,18 @@ button.is-active,
   pointer-events: none;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
+/* 经纬网度数用最小字号和很淡的颜色，固定在经纬线上。 */
+.graticule-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(214, 222, 228, 0.62);
+  pointer-events: none;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
 
 /* 地球仪风格的自然地名：山脉、河流名称沿线排列，高原、平原名称更安静。 */
 .globe-label.is-mountain {

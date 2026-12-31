@@ -15,7 +15,7 @@ import { describeNature, describeAdmin, describeSpecies, describeLandmark, KIND_
 import { markerPoints, landmarkPoints, landmarkPopupsWithoutNaturalDupes, speechTextFromCard, pickLangPack, haversineKm } from "./life.js";
 import { createSpeechController, browserSpeechAdapter, hasCantoneseVoice } from "./speech.js";
 import { AXIS_TILT_DEG, seasonName, SEASON_LABEL, formatSimDate, moonPhase, solarTermDate, dayLengthHours } from "./seasons.js";
-import { SPECIAL_PARALLELS, parallelPoints, meridianPoints, regularParallelLats, meridianLons } from "./graticule.js";
+import { SPECIAL_PARALLELS, parallelPoints, meridianPoints, regularParallelLats, meridianLons, graticuleDegreeLabels } from "./graticule.js";
 import { buildSearchIndex, searchPlaces, KIND_LABEL } from "./search.js";
 import { TEXTBOOK_TOPICS, describeTextbook, topicById } from "./textbook.js";
 import { QUIZ_QUESTIONS, isCorrectAnswer, quizResultMessage, isLastQuizQuestion, shuffleQuestionOptions, formatOptionLabel } from "./quiz.js";
@@ -1443,6 +1443,7 @@ function frame(now) {
   controls.update();
   layoutMarkers();
   layoutGlobeLabels();
+  layoutGraticuleLabels();
   updateRotationPopups();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -1522,22 +1523,63 @@ function lineFromPoints(points, color, opacity = 0.7) {
 
 function buildGraticule() {
   graticuleGroup.clear();
+  // 经纬网用很淡的灰白色，尽量不抢地图内容。
   for (const lat of regularParallelLats()) {
-    graticuleGroup.add(lineFromPoints(parallelPoints(lat), 0xb9cde0, 0.35));
+    graticuleGroup.add(lineFromPoints(parallelPoints(lat), 0xc5ced6, 0.16));
   }
   for (const lon of meridianLons()) {
-    graticuleGroup.add(lineFromPoints(meridianPoints(lon), 0xb9cde0, 0.35));
+    graticuleGroup.add(lineFromPoints(meridianPoints(lon), 0xc5ced6, 0.16));
   }
   for (const special of SPECIAL_PARALLELS) {
-    graticuleGroup.add(lineFromPoints(parallelPoints(special.lat, 1.01), special.color, 0.95));
+    graticuleGroup.add(lineFromPoints(parallelPoints(special.lat, 1.01), special.color, 0.42));
   }
 }
 buildGraticule();
+
+const graticuleLabelLayer = document.createElement("div");
+graticuleLabelLayer.className = "globe-labels";
+graticuleLabelLayer.id = "graticule-labels";
+graticuleLabelLayer.hidden = true;
+document.body.append(graticuleLabelLayer);
+
+/** 经纬网度数标签固定在地球上的经纬度，跟着地球转动。 */
+const graticuleLabelEls = graticuleDegreeLabels().map((label) => {
+  const el = document.createElement("span");
+  el.className = "graticule-label";
+  el.textContent = label.text;
+  el.dataset.lon = String(label.lon);
+  el.dataset.lat = String(label.lat);
+  el.dataset.kind = label.kind;
+  graticuleLabelLayer.append(el);
+  return el;
+});
+
+function layoutGraticuleLabels() {
+  graticuleLabelLayer.hidden = !view.graticule;
+  if (!view.graticule) return;
+  const radius = globeScreenRadius();
+  if (radius > 0) {
+    const center = globeScreenCenter();
+    const rect = graticuleLabelLayer.getBoundingClientRect();
+    graticuleLabelLayer.style.clipPath = "circle(" + radius.toFixed(1) + "px at " + (center.x - rect.left).toFixed(1) + "px " + (center.y - rect.top).toFixed(1) + "px)";
+  }
+  for (const el of graticuleLabelEls) {
+    const pos = projectLabelLonLat(Number(el.dataset.lon), Number(el.dataset.lat));
+    if (!pos) {
+      el.style.display = "none";
+      continue;
+    }
+    el.style.display = "block";
+    el.style.left = pos.x + "px";
+    el.style.top = pos.y + "px";
+  }
+}
 
 function setGraticule(on) {
   view.graticule = Boolean(on);
   graticuleToggle.checked = view.graticule;
   graticuleGroup.visible = view.graticule;
+  layoutGraticuleLabels();
 }
 
 function setSeasons(on) {
