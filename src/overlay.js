@@ -24,7 +24,8 @@ export const LAYER_STYLE = {
   plain: { fill: "rgba(214, 232, 120, 0.5)", stroke: "rgba(120, 140, 40, 0.9)" },
   plateau: { fill: "rgba(214, 150, 72, 0.5)", stroke: "rgba(140, 84, 30, 0.9)" },
   mountain: { fill: "rgba(150, 92, 52, 0.55)", stroke: "rgba(92, 50, 22, 0.95)" },
-  river: { stroke: "rgba(20, 110, 220, 0.95)" },
+  // 亮青色，和深蓝的海洋区分开。
+  river: { stroke: "rgba(46, 245, 255, 0.98)" },
   road: { stroke: "rgba(230, 70, 40, 0.9)" },
   desert: { fill: "rgba(236, 200, 120, 0.55)", stroke: "rgba(170, 125, 50, 0.9)" },
   ocean: { fill: "rgba(0, 190, 170, 0.48)", stroke: "rgba(210, 255, 250, 1)" },
@@ -185,6 +186,11 @@ const TIER_MEDIUM = new Set([
   "黄土高原",
   "华北平原",
   "东北平原",
+  // 这几个中国盆地面积不到分级门槛，但打开盆地图层后，默认视角也要能看到名称。
+  "四川盆地",
+  "塔里木盆地",
+  "准噶尔盆地",
+  "柴达木盆地",
   "黑龙江",
   "雅鲁藏布江－布拉马普特拉河",
   "雅鲁藏布江",
@@ -386,31 +392,23 @@ function drawLabel(ctx, text, lon, lat, width, height, size, color = "#1d2a1f", 
   // 否则放大后本该出现的细节名称会因为在贴图上重叠而永远缺失。
 
   // 名称不画进贴图，交给屏幕上的文字层，字号随地球缩放一起变化。
-  overlayLabels.push({ text, lon, lat, size, color, halo, ...(extra || {}) });
-  return true;
-
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.lineJoin = "round";
-  ctx.lineWidth = halo === "rgba(255, 255, 255, 0.85)" ? Math.max(3, size / 5) : Math.max(4, size / 4.5);
-  ctx.strokeStyle = halo;
-  ctx.fillStyle = color;
-  for (const shift of [-width, 0, width]) {
-    ctx.strokeText(text, x + shift, y);
-    ctx.fillText(text, x + shift, y);
-  }
+  // 地图上的文字一律不描边，halo 参数保留但不使用。
+  overlayLabels.push({ text, lon, lat, size, color, halo: "", ...(extra || {}) });
   return true;
 }
 
-// 没有底色时，名称用亮色字加深色描边，在卫星图的深浅地面上都看得清。
-const NAME_ONLY_COLOR = "#fff6c8";
-const NAME_ONLY_HALO = "rgba(20, 14, 4, 0.95)";
+// 平原、盆地、高原、沙漠只显示名称。字体用黑色，并且不透明，避免黑色看起来发灰。
+const NAME_ONLY_COLOR = "#000000";
 
 // 青藏高原的外接框中心紧挨喜马拉雅山脉，名称会和喜马拉雅山脉重叠而被隐藏。
 // 改放到高原内部偏北的位置，两层同时打开时两个名称都能显示。
 const REGION_LABEL_POS = {
   青藏高原: [90, 35.8],
 };
+
+// 平原、沙漠沿用较大的外接框门槛。四川、准噶尔、柴达木盆地的外接框面积小于 20，
+// 若仍用 20，打开盆地图层后这些名称不会进入文字层。
+const BASIN_LABEL_MIN_SIZE = 8;
 
 function drawRegionLabels(ctx, features, width, height, minSize, fontSize, color, halo, labelKind) {
   const candidates = [];
@@ -419,7 +417,7 @@ function drawRegionLabels(ctx, features, width, height, minSize, fontSize, color
     if (!point || point.size < minSize) continue;
     const name = simplifiedName(feature.properties.name);
     // 高原、平原、沙漠按区域大小调整字号；山脉名称沿线排列，保持原字号。
-    const regionFont = labelKind === "plateau" || labelKind === "plain" || labelKind === "desert"
+    const regionFont = labelKind === "plateau" || labelKind === "plain" || labelKind === "basin" || labelKind === "desert"
       ? areaLabelSize(fontSize, point.w, point.h, name)
       : fontSize;
     const kind = feature.properties.kind;
@@ -484,9 +482,9 @@ function drawOceans(ctx, data, width, height) {
   const seas = data.oceans.features.filter((f) => f.properties.kind === "sea" && isImportantSea(f));
 
   // 海洋只显示名称，不画面和边界。
-  drawOceanLabels(target, oceans, width, height, 44, "#ffffff", "rgba(2, 24, 48, 0.96)");
+  drawOceanLabels(target, oceans, width, height, 44, "#ffffff", "");
   if (oceans.some((f) => f.properties.name === "太平洋")) {
-    drawLabel(target, "太平洋", -135, -10, width, height, 44, "#ffffff", "rgba(2, 24, 48, 0.96)");
+    drawLabel(target, "太平洋", -135, -10, width, height, 44, "#ffffff", "");
   }
   for (const sea of seas) {
     drawOceanSeaLabel(target, sea, width, height);
@@ -524,7 +522,7 @@ function drawOceanSeaLabel(ctx, sea, width, height) {
     }
     if (best) [lon, lat] = best;
   }
-  drawLabel(ctx, simplifiedName(sea.properties.name), lon, lat, width, height, 26, "#fff4c2", "rgba(2, 24, 48, 0.96)");
+  drawLabel(ctx, simplifiedName(sea.properties.name), lon, lat, width, height, 26, "#fff4c2", "");
 }
 
 /** 一条线的中点，用来放河流名称。 */
@@ -540,9 +538,90 @@ function lineMidpoint(geometry) {
   return best;
 }
 
+const CONTINENT_FILL = {
+  Asia: "rgba(255, 176, 72, 0.5)",
+  Africa: "rgba(88, 176, 92, 0.5)",
+  Europe: "rgba(120, 168, 232, 0.5)",
+  "North America": "rgba(232, 120, 120, 0.5)",
+  "South America": "rgba(196, 132, 220, 0.5)",
+  Oceania: "rgba(80, 196, 188, 0.5)",
+  Antarctica: "rgba(220, 230, 240, 0.55)",
+};
+
+const CONTINENT_LABELS = [
+  { lon: 90, lat: 40, names: { zh: "亚洲", yue: "亞洲", en: "Asia" } },
+  { lon: 20, lat: 5, names: { zh: "非洲", yue: "非洲", en: "Africa" } },
+  { lon: 15, lat: 52, names: { zh: "欧洲", yue: "歐洲", en: "Europe" } },
+  { lon: -100, lat: 45, names: { zh: "北美洲", yue: "北美洲", en: "North America" } },
+  { lon: -60, lat: -15, names: { zh: "南美洲", yue: "南美洲", en: "South America" } },
+  { lon: 135, lat: -25, names: { zh: "大洋洲", yue: "大洋洲", en: "Oceania" } },
+  { lon: 20, lat: -80, names: { zh: "南极洲", yue: "南極洲", en: "Antarctica" } },
+];
+
+const OCEAN_LABELS = [
+  { lon: -150, lat: 0, names: { zh: "太平洋", yue: "太平洋", en: "Pacific Ocean" } },
+  { lon: -30, lat: 10, names: { zh: "大西洋", yue: "大西洋", en: "Atlantic Ocean" } },
+  { lon: 75, lat: -20, names: { zh: "印度洋", yue: "印度洋", en: "Indian Ocean" } },
+  { lon: 0, lat: 80, names: { zh: "北冰洋", yue: "北極海", en: "Arctic Ocean" } },
+];
+
+/** 课本模式：按知识点给大洲、海陆或地形上色。 */
+function drawTextbook(ctx, data, state, width, height) {
+  const overlay = state.textbookOverlay;
+  if (overlay === "continents") {
+    if (data.oceans) {
+      const oceans = data.oceans.features.filter((f) => f.properties.kind === "ocean");
+      drawPolygons(ctx, oceans, { fill: "rgba(20, 90, 170, 0.28)", stroke: "rgba(180, 220, 255, 0.7)" }, width, height, 1.4);
+    }
+    for (const feature of data.countries.features) {
+      const fill = CONTINENT_FILL[feature.properties.continent] || "rgba(200, 200, 200, 0.4)";
+      ctx.beginPath();
+      for (const polygon of polygonsOf(feature.geometry)) addPolygonPath(ctx, polygon, width, height);
+      ctx.fillStyle = fill;
+      ctx.fill("evenodd");
+    }
+    for (const item of CONTINENT_LABELS) {
+      drawLabel(ctx, item.names.zh, item.lon, item.lat, width, height, 28, "#1b1f2a", "rgba(255,255,255,0.85)");
+    }
+    for (const item of OCEAN_LABELS) {
+      drawLabel(ctx, item.names.zh, item.lon, item.lat, width, height, 24, "#08345c", "rgba(220,240,255,0.85)");
+    }
+    return;
+  }
+  if (overlay === "landOcean") {
+    if (data.oceans) {
+      drawPolygons(
+        ctx,
+        data.oceans.features.filter((f) => f.properties.kind === "ocean"),
+        { fill: "rgba(20, 110, 200, 0.42)", stroke: "rgba(180, 220, 255, 0.8)" },
+        width,
+        height,
+        1.6,
+      );
+    }
+    for (const feature of data.countries.features) {
+      ctx.beginPath();
+      for (const polygon of polygonsOf(feature.geometry)) addPolygonPath(ctx, polygon, width, height);
+      ctx.fillStyle = "rgba(214, 176, 96, 0.55)";
+      ctx.fill("evenodd");
+    }
+    drawLabel(ctx, "陆地约三成", 20, 20, width, height, 26, "#3a2a10", "");
+    drawLabel(ctx, "海洋约七成", -150, 0, width, height, 26, "#08345c", "");
+    return;
+  }
+  if (overlay === "terrain") {
+    const layers = { mountain: true, plateau: true, plain: true, basin: true, forest: false, road: false, ocean: false, desert: false, river: false };
+    drawNature(ctx, data, { ...state, layers }, width, height);
+    // 丘陵在数据里没有单独图层，用江南丘陵作为例子标出来。
+    drawLabel(ctx, "江南丘陵", 115.5, 27.6, width, height, 20, "#3e220c", "", { kind: "mountain" });
+    return;
+  }
+  drawNature(ctx, data, state, width, height);
+}
+
 /**
  * 按当前模式和开关重画覆盖层。
- * state: { mode, layers: { mountain, plateau, river, plain, forest, road, ocean, desert }, provinces, selection }
+ * state: { mode, layers: { mountain, plateau, river, plain, basin, forest, road, ocean, desert }, provinces, selection }
  */
 export function drawOverlay(ctx, data, state) {
   const { width, height } = ctx.canvas;
@@ -552,6 +631,8 @@ export function drawOverlay(ctx, data, state) {
 
   if (state.mode === "admin") {
     drawAdmin(ctx, data, state, width, height);
+  } else if (state.mode === "textbook") {
+    drawTextbook(ctx, data, state, width, height);
   } else {
     drawNature(ctx, data, state, width, height);
   }
@@ -568,14 +649,18 @@ function drawNature(ctx, data, state, width, height) {
   if (layers.forest && data.forests) {
     drawPolygons(ctx, data.forests.features.filter(isImportantForest), LAYER_STYLE.forest, width, height, 1.5);
   }
-  // 平原、高原、沙漠只显示名称，不画面和边界。
+  // 平原、盆地、高原、沙漠只显示名称，不画面和边界。盆地单独一层，不跟平原一起显示。
   if (layers.plain) {
-    const plains = ofKind("Plain", "Lowland", "Basin").filter(isImportantRegion);
-    drawRegionLabels(ctx, plains, width, height, 20, 22, NAME_ONLY_COLOR, NAME_ONLY_HALO, "plain");
+    const plains = ofKind("Plain", "Lowland").filter(isImportantRegion);
+    drawRegionLabels(ctx, plains, width, height, 20, 22, NAME_ONLY_COLOR, "", "plain");
+  }
+  if (layers.basin) {
+    const basins = ofKind("Basin").filter(isImportantRegion);
+    drawRegionLabels(ctx, basins, width, height, BASIN_LABEL_MIN_SIZE, 22, NAME_ONLY_COLOR, "", "basin");
   }
   if (layers.plateau) {
     const plateaus = ofKind("Plateau").filter(isImportantRegion);
-    drawRegionLabels(ctx, plateaus, width, height, 12, 22, NAME_ONLY_COLOR, NAME_ONLY_HALO, "plateau");
+    drawRegionLabels(ctx, plateaus, width, height, 12, 22, NAME_ONLY_COLOR, "", "plateau");
   }
   if (layers.mountain) {
     // 山脉平时只显示名称，点击山脉后由选中效果框出该山脉。
@@ -584,13 +669,14 @@ function drawNature(ctx, data, state, width, height) {
   }
   if (layers.desert) {
     const deserts = ofKind("Desert").filter(isImportantRegion);
-    drawRegionLabels(ctx, deserts, width, height, 20, 22, NAME_ONLY_COLOR, NAME_ONLY_HALO, "desert");
+    drawRegionLabels(ctx, deserts, width, height, 20, 22, NAME_ONLY_COLOR, "", "desert");
   }
   if (layers.road && data.roads) {
     drawLines(ctx, data.roads.features.filter(isImportantRoad), LAYER_STYLE.road.stroke, width, height, 2.2);
   }
   if (layers.river && data.rivers) {
-    drawLines(ctx, data.rivers.features.filter(isImportantRiver), LAYER_STYLE.river.stroke, width, height, 3.2);
+    // 贴图线宽约 1.7，默认视角下大约是屏幕上的 1 像素。
+    drawLines(ctx, data.rivers.features.filter(isImportantRiver), LAYER_STYLE.river.stroke, width, height, 1.7);
     // 运河算作河流：打开河流图层时一起画出线路，并且不论等级都标出名称。
     const rivers = data.rivers.features
       .filter((f) => isImportantRiver(f) && riverNameZh(f.properties.name) !== "无名河流");
@@ -690,13 +776,9 @@ function drawSelection(ctx, selection, width, height) {
     for (const polygon of polygonsOf(selection.geometry)) {
       addPolygonPath(ctx, polygon, width, height);
     }
+    // 选中时只保留浅色填充。黄框改由屏幕上的 1 像素线绘制，放大后也不会变粗。
     ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
     ctx.fill("evenodd");
-    ctx.strokeStyle = "rgba(255, 240, 120, 0.98)";
-    ctx.lineWidth = 5;
-    ctx.stroke();
-  } else if (selection.geometry) {
-    drawLines(ctx, [selection], "rgba(255, 240, 120, 0.98)", width, height, 7);
   }
   // 点击位置不再画黄色圆点。
   ctx.restore();

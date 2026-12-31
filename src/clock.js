@@ -7,7 +7,7 @@
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * 四档速度。
+ * 速度档。前四档保持第三版；第五档用于观看一年中的四季。
  * simulatedMsPerRealMs：每过 1 毫秒真实时间，模拟时间前进多少毫秒。
  */
 export const SPEED_PRESETS = {
@@ -30,6 +30,11 @@ export const SPEED_PRESETS = {
     id: "hour",
     label: "1秒=1小时",
     simulatedMsPerRealMs: 60 * 60,
+  },
+  day: {
+    id: "day",
+    label: "1秒=1天",
+    simulatedMsPerRealMs: 24 * 60 * 60,
   },
 };
 
@@ -78,7 +83,8 @@ export function setPaused(clock, paused) {
 }
 
 /**
- * 切换速度档。只接受四档预设之一。
+ * 切换速度档。只接受预设速度之一。
+ * 这一步只改速度，不改模拟时间。更快的档位会把时间往前推。
  * @param {{ speed: string }} clock
  * @param {string} speed
  * @returns {boolean} 是否切换成功
@@ -88,6 +94,22 @@ export function setSpeed(clock, speed) {
     return false;
   }
   clock.speed = speed;
+  return true;
+}
+
+/**
+ * 点「实时」时调用：速度回到实时，模拟时间拨回当前真实时间。
+ * 加速、四季或课本演示把时间推走之后，再点实时就会从现在接着走。
+ * @param {{ speed: string, simulatedTimeMs: number }} clock
+ * @param {number} nowMs 当前真实时间
+ * @returns {boolean}
+ */
+export function resetToRealtime(clock, nowMs) {
+  if (!Number.isFinite(nowMs)) {
+    return false;
+  }
+  clock.speed = "realtime";
+  clock.simulatedTimeMs = nowMs;
   return true;
 }
 

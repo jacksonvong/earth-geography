@@ -95,6 +95,7 @@ const KIND_YUE = {
   标志建筑: "標誌建築",
   景区: "景區",
   人文景观: "人文景觀",
+  自然景观: "自然景觀",
 };
 
 export const KIND_EN = {
@@ -114,6 +115,7 @@ export const KIND_EN = {
   标志建筑: "Landmark",
   景区: "Scenic spot",
   人文景观: "Cultural site",
+  自然景观: "Natural landscape",
   海洋: "Ocean",
   海: "Sea",
   行政区域: "Administrative region",
@@ -250,7 +252,7 @@ function galleryFromSpecies(list) {
 function galleryFromLandmarks(list) {
   return (list || []).map((lm) => ({
     id: lm.id,
-    type: lm.kind === "scenic" ? "景区" : lm.kind === "cultural" ? "人文景观" : "标志建筑",
+    type: lm.kind === "natural" ? "自然景观" : lm.kind === "scenic" ? "景区" : lm.kind === "cultural" ? "人文景观" : "标志建筑",
     names: lm.names,
     text: lm.text,
     image: lm.image,
@@ -291,6 +293,7 @@ const ALL_NATURE_LAYERS = {
   plateau: true,
   river: true,
   plain: true,
+  basin: true,
   forest: true,
   road: true,
   ocean: false,
@@ -347,9 +350,16 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
   if (layers.plain) {
     addPolygon(
       findContainingFeature(regions, lon, lat, (f) =>
-        ["Plain", "Lowland", "Basin"].includes(f.properties.kind) && isImportantRegion(f),
+        ["Plain", "Lowland"].includes(f.properties.kind) && isImportantRegion(f),
       ),
       "平原",
+      3,
+    );
+  }
+  if (layers.basin) {
+    addPolygon(
+      findContainingFeature(regions, lon, lat, (f) => f.properties.kind === "Basin" && isImportantRegion(f)),
+      "盆地",
       3,
     );
   }
@@ -412,12 +422,12 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
           feature: hit.feature,
           marker: { lon, lat },
           lines: [["点击位置", formatLonLat(lon, lat)]],
-          text: riverText?.zh || `${name}是一条重要河流。地图上的蓝色线条表示河流走向。`,
+          text: riverText?.zh || `${name}是一条重要河流。地图上的青色线条表示河流走向。`,
           titleEn: hit.feature.properties.name || "Unnamed river",
           textEn: riverText?.en || (hit.feature.properties.name
-            ? hit.feature.properties.name + " is an important river. The blue lines on the map show the course of the river."
-            : "This is an unnamed river. The blue lines on the map show the course of the river."),
-          textYue: riverText?.yue || name + "係一條重要河流。地圖上嘅藍色線條表示河流走向。",
+            ? hit.feature.properties.name + " is an important river. The cyan lines on the map show the course of the river."
+            : "This is an unnamed river. The cyan lines on the map show the course of the river."),
+          textYue: riverText?.yue || name + "係一條重要河流。地圖上嘅青色線條表示河流走向。",
         },
         timeMs,
         lon,
@@ -455,7 +465,7 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
     const hit = candidates[0];
     const props = hit.feature.properties;
     const name = hit.kind === "森林" && props.biome && BIOME_ZH[props.biome] ? BIOME_ZH[props.biome] : (props.name || props.nameEn || hit.kind);
-    const kindZh = hit.kind === "平原" && props.kind === "Basin" ? "盆地" : hit.kind;
+    const kindZh = hit.kind;
     const note = KIND_NOTE[kindZh] || KIND_NOTE[hit.kind] || "";
     const biome = props.biome ? BIOME_ZH[props.biome] || props.biome : null;
     const lines = [["点击位置", formatLonLat(lon, lat)]];
@@ -717,7 +727,13 @@ export function describeSpecies(species, lon, lat, timeMs = Date.now()) {
 export function describeLandmark(landmark, timeMs = Date.now()) {
   const [lon, lat] = landmark.coords;
   const kind =
-    landmark.kind === "scenic" ? "景区" : landmark.kind === "cultural" ? "人文景观" : "标志建筑";
+    landmark.kind === "natural"
+      ? "自然景观"
+      : landmark.kind === "scenic"
+        ? "景区"
+        : landmark.kind === "cultural"
+          ? "人文景观"
+          : "标志建筑";
   return finishCard(
     {
       title: landmark.names.zh,

@@ -3,18 +3,19 @@
 :root {
   color-scheme: dark;
   --bg: #050b12;
-  --panel: rgba(10, 18, 28, 0.78);
-  --line: rgba(180, 210, 230, 0.18);
+  --panel: rgba(8, 14, 22, 0.82);
+  --line: rgba(255, 255, 255, 0.1);
   --text: #eef5fb;
   --muted: #93a7b8;
-  --accent: #3ecfad;
+  --accent: #2ec4b0;
   --accent-strong: #d7fff4;
-  --panel-w: 168px;
-  --card-w: 220px;
-  --top-h: 52px;
-  --bottom-h: 54px;
-  --gap: 12px;
-  --font: 11px;
+  --teal: #1aa38a;
+  --panel-w: 196px;
+  --card-w: 268px;
+  --top-h: 64px;
+  --bottom-h: 58px;
+  --gap: 16px;
+  --font: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -63,60 +64,298 @@ html, body {
   left: 0;
   right: 0;
   height: var(--top-h);
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  display: flex;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  display: grid;
+  /* 搜索框和三个查看方式放在同一行：标题在左，搜索居中，标签在最右边。 */
+  grid-template-columns: minmax(148px, 1fr) minmax(180px, 460px) minmax(148px, 1fr);
   align-items: center;
-  justify-content: center;
-  padding: 0 16px;
+  column-gap: 16px;
+  padding: 12px 20px;
   z-index: 5;
+  pointer-events: none;
+}
+.top-bar .brand,
+.top-bar .search-box,
+.top-bar .mode-switch,
+.top-bar button,
+.top-bar input {
+  pointer-events: auto;
 }
 
 .brand {
-  position: absolute;
-  left: 16px;
+  justify-self: start;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.brand-icon {
-  display: inline-flex;
-  filter: drop-shadow(0 0 6px rgba(62, 207, 173, 0.35));
+.brand-globe {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 62% 42%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 12px rgba(70, 150, 230, 0.4);
 }
 
 .top-bar h1 {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 650;
   letter-spacing: 0.03em;
 }
 
 .mode-switch {
+  justify-self: end;
   display: inline-flex;
-  gap: 0;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  gap: 8px;
+  padding: 0;
+  background: transparent;
 }
 
 .mode-switch button {
-  min-width: 92px;
-  padding: 6px 14px;
+  min-width: 96px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(8, 14, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d5e3ee;
 }
+.mode-switch button.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.search-box {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: #9eb0c0;
+  pointer-events: none;
+}
+.search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 16px 10px 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 14, 22, 0.82);
+  color: var(--text);
+  font-size: 13px;
+}
+.search-box input::placeholder { color: #8ea0b0; }
+.search-results {
+  position: absolute;
+  /* 查看方式已和搜索框同一行，结果列表紧贴搜索框下方。 */
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  width: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  z-index: 8;
+  max-height: 280px;
+  overflow: auto;
+}
+.search-results[hidden] { display: none !important; }
+.search-results button {
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  margin: 2px 0;
+}
+.search-kind {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  /* 知识点列表跟左侧面板一起排，不再单独出现滚动条。 */
+}
+.topic-btn {
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.topic-icon {
+  width: 18px;
+  text-align: center;
+  flex: none;
+}
+.topic-btn.is-active {
+  background: rgba(26, 163, 138, 0.38);
+  border-color: var(--accent);
+  color: #fff;
+}
+.quiz-start {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.extra-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.extra-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.extra-toggle .switch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  flex: none;
+}
+.extra-toggle .switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+.extra-toggle input:checked + .switch { background: #2ec4b0; }
+.extra-toggle input:checked + .switch::after { transform: translateX(12px); }
+.extra-toggle .layer-name { flex: 1; font-size: 11px; }
+
+.quiz-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.quiz-layer[hidden] { display: none !important; }
+.quiz-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 12, 0.58);
+}
+.quiz-card {
+  position: relative;
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  padding: 18px 16px 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+.quiz-progress {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.quiz-prompt { font-size: 13px; line-height: 1.5; }
+.quiz-options { display: flex; flex-direction: column; gap: 6px; }
+.quiz-options[hidden] { display: none !important; }
+.quiz-options button { width: 100%; text-align: left; border-radius: 8px; }
+.quiz-options button.is-correct {
+  border-color: #3dcc7a;
+  box-shadow: 0 0 0 1px #3dcc7a;
+  background: rgba(61, 204, 122, 0.18);
+  color: #eafff2;
+}
+.quiz-options button.is-wrong {
+  border-color: #ef5b5b;
+  box-shadow: 0 0 0 1px #ef5b5b;
+  background: rgba(239, 91, 91, 0.18);
+  color: #ffe8e8;
+}
+.quiz-options button:disabled { cursor: default; }
+.quiz-feedback { color: var(--accent-strong); font-size: 12px; }
+.quiz-result {
+  margin: 8px 0 0;
+  color: var(--accent-strong);
+  font-size: 16px;
+  font-weight: 650;
+}
+.quiz-result[hidden] { display: none !important; }
+.quiz-next { margin-top: 8px; }
+
+.season-hud,
+.moon-hud {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top-h) + 12px);
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 12px;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+}
+.season-hud[hidden],
+.moon-hud[hidden] { display: none !important; }
+.season-hud p, .moon-hud p { margin: 0; font-size: 11px; }
+.moon-hud { left: auto; right: calc(var(--card-w) + 28px); transform: none; }
+.moon-hud canvas { display: block; margin: 0 auto 4px; }
 
 .side-panel {
   left: var(--gap);
-  top: calc(var(--top-h) + 18px);
+  top: calc(var(--top-h) + 8px);
   width: var(--panel-w);
-  padding: 10px 12px;
-  border-radius: 14px;
+  padding: 12px 12px 10px;
+  border-radius: 8px;
   z-index: 4;
-  max-height: calc(100% - var(--top-h) - var(--bottom-h) - 40px);
-  overflow: auto;
+  /* 面板最高用到页面可用高度。内容放得下时不出现滚动条，放不下才滚动。 */
+  height: auto;
+  max-height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(210, 226, 238, 0.55) transparent;
 }
+.side-panel::-webkit-scrollbar { width: 8px; }
+.side-panel::-webkit-scrollbar-thumb {
+  background: rgba(210, 226, 238, 0.5);
+  border-radius: 999px;
+}
+.side-panel::-webkit-scrollbar-track { background: transparent; }
 
 .panel-title {
   margin: 0 0 6px;
@@ -152,7 +391,7 @@ html, body {
 }
 .swatch.mountain { background: rgba(150, 92, 52, 0.95); }
 .swatch.plateau { background: rgba(214, 150, 72, 0.95); }
-.swatch.river { background: rgba(40, 130, 235, 0.95); }
+.swatch.river { background: rgba(46, 245, 255, 0.98); }
 .swatch.plain { background: rgba(214, 232, 120, 0.95); }
 .swatch.forest { background: rgba(34, 140, 64, 0.95); }
 .swatch.road { background: rgba(230, 70, 40, 0.95); }
@@ -189,12 +428,12 @@ html, body {
 
 .info-card {
   right: var(--gap);
-  top: calc(var(--top-h) + 18px);
+  top: calc(var(--top-h) + 8px);
   width: var(--card-w);
-  max-height: calc(100% - var(--top-h) - var(--bottom-h) - 40px);
+  max-height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
   overflow: auto;
-  padding: 12px 12px 10px;
-  border-radius: 14px;
+  padding: 16px 14px 12px;
+  border-radius: 8px;
   z-index: 4;
 }
 
@@ -226,6 +465,39 @@ html, body {
   font-size: 15px;
   line-height: 1;
 }
+/* 左右面板的折叠按钮。折叠后只留下这个按钮，用来再展开。 */
+.panel-collapse {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1;
+}
+.info-card .panel-collapse { right: 34px; }
+.side-panel .panel-title { padding-right: 22px; }
+.side-panel.is-collapsed,
+.info-card.is-collapsed {
+  width: 34px;
+  height: 34px;
+  max-height: 34px;
+  padding: 5px;
+  overflow: hidden;
+}
+.side-panel.is-collapsed > :not(.panel-collapse),
+.info-card.is-collapsed > :not(.panel-collapse) {
+  display: none !important;
+}
+.side-panel.is-collapsed .panel-collapse,
+.info-card.is-collapsed .panel-collapse {
+  position: static;
+  width: 22px;
+  height: 22px;
+}
 
 .info-head {
   display: flex;
@@ -252,28 +524,44 @@ html, body {
 
 .info-card h2 {
   margin: 2px 0 0;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
 .speech-row {
   display: flex;
-  gap: 4px;
-  margin: 0 0 8px;
+  gap: 8px;
+  margin: 0 0 10px;
 }
 
 .speech-btn {
   flex: 1;
-  padding: 5px 6px;
-  font-size: 10px;
-  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 62px;
+  padding: 8px 6px 10px;
+  font-size: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
 }
+.speech-btn-label { line-height: 1; }
+.speech-btn-icon {
+  display: inline-flex;
+  color: #d5e3ee;
+}
+.speech-btn .icon-wave { display: none; }
+.speech-btn.is-active .icon-wave { display: block; }
+.speech-btn.is-active .icon-speaker { display: none; }
 
 .speech-btn.is-active {
-  background: rgba(62, 207, 173, 0.22);
-  border-color: var(--accent);
-  color: var(--accent-strong);
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
 }
+.speech-btn.is-active .speech-btn-icon { color: #fff; }
 
 .speech-note {
   margin: -4px 0 8px;
@@ -352,12 +640,12 @@ html, body {
 
 .controls {
   left: 50%;
-  bottom: 10px;
+  bottom: 12px;
   transform: translateX(-50%);
   width: auto;
   max-width: calc(100% - 24px);
   height: auto;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-radius: 999px;
   display: flex;
   flex-wrap: nowrap;
@@ -502,7 +790,9 @@ button.is-active,
   text-align: center;
   font-size: 10px;
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  /* 卡片上的地名也是地图文字，不加描边和阴影。 */
+  text-shadow: none;
+  -webkit-text-stroke: 0 transparent;
 }
 
 @keyframes popup-in {
@@ -514,8 +804,10 @@ button.is-active,
     --panel-w: 148px;
     --card-w: 200px;
   }
-  .brand h1 { font-size: 12px; }
-  .mode-switch button { min-width: 78px; padding: 5px 10px; }
+  .brand h1 { font-size: 13px; }
+  .mode-switch button { min-width: 72px; padding: 6px 10px; }
+  .top-bar { grid-template-columns: auto minmax(140px, 1fr) auto; column-gap: 10px; }
+  .brand h1 { display: none; }
   .controls { flex-wrap: wrap; border-radius: 16px; }
 }
 
@@ -603,7 +895,7 @@ button.is-active,
   flex: none;
 }
 #admin-layers .life-buttons {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr 1fr;
 }
 
 .info-title-row {
@@ -734,6 +1026,24 @@ button.is-active,
   line-height: 1;
   pointer-events: none;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  /* 地图上的地名都不描边、不加文字阴影。 */
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
+  paint-order: fill;
+}
+/* 经纬网度数用最小字号和很淡的颜色，固定在经纬线上。 */
+.graticule-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(214, 222, 228, 0.62);
+  pointer-events: none;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
 }
 
 /* 地球仪风格的自然地名：山脉、河流名称沿线排列，高原、平原名称更安静。 */
@@ -747,8 +1057,14 @@ button.is-active,
   letter-spacing: 0.06em;
 }
 .globe-label.is-plateau,
-.globe-label.is-plain {
+.globe-label.is-plain,
+.globe-label.is-basin,
+.globe-label.is-desert {
   font-weight: 500;
   letter-spacing: 0.28em;
-  opacity: 0.8;
+  /* 黑色名称保持不透明，看起来才是黑色，而不是灰色。 */
+  opacity: 1;
+  color: #000000;
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
 }

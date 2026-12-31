@@ -122,6 +122,17 @@ export function landmarkPoints(landmarks, countryCode = null) {
     .map((l) => ({ lon: l.coords[0], lat: l.coords[1], landmark: l, kind: "landmark" }));
 }
 
+/**
+ * 自然景观打开时，人文景观弹窗不再重复显示同一地点。
+ * 自然景观关闭时，仍返回原来的全部人文景观。
+ */
+export function landmarkPopupsWithoutNaturalDupes(landmarks, naturalPlaces, showNaturalCards) {
+  const list = landmarks || [];
+  if (!showNaturalCards) return list;
+  const naturalIds = new Set((naturalPlaces || []).map((place) => place.id));
+  return list.filter((landmark) => !naturalIds.has(landmark.id));
+}
+
 /** 把卡片内容按语言取出可朗读的纯文本。 */
 export function speechTextFromCard(card, langId) {
   if (!card) return "";

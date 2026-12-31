@@ -86,6 +86,83 @@ test("动植物和地标卡片不显示点击位置、当地时间和昼夜", ()
   for (const lm of data.landmarks.landmarks || data.landmarks) assertNoPlaceTime(describeLandmark(lm, day), lm.id);
 });
 
+test("河流线改成更细的亮青色，便于和海洋区分", () => {
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  assert.match(overlay, /river:\s*\{\s*stroke:\s*"rgba\(46, 245, 255, 0\.98\)"/);
+  assert.match(overlay, /LAYER_STYLE\.river\.stroke,\s*width,\s*height,\s*1\.7/);
+  assert.equal(overlay.includes("rgba(20, 110, 220, 0.95)"), false);
+});
+
+test("自然图层默认只打开山脉和平原，并新增默认关闭的盆地", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const checked = (layer) => {
+    const re = new RegExp('data-layer="' + layer + '"([^>]*)/>');
+    const m = html.match(re);
+    assert.ok(m, layer);
+    return /checked/.test(m[1]);
+  };
+  assert.equal(checked("mountain"), true);
+  assert.equal(checked("plain"), true);
+  for (const layer of ["plateau", "river", "basin", "ocean", "desert", "forest", "road"]) {
+    assert.equal(checked(layer), false, layer);
+  }
+  assert.match(html, /layer-name">盆地</);
+  const basin = describeNature(data, { basin: true }, 105.5, 30.5, helpers, day);
+  assert.equal(basin.kind, "盆地");
+  assert.equal(basin.title, "四川盆地");
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  // 四川、准噶尔、柴达木盆地的外接框面积都小于平原用的 20，盆地图层要用更小的门槛。
+  assert.match(overlay, /BASIN_LABEL_MIN_SIZE = 8/);
+  assert.match(overlay, /drawRegionLabels\(ctx, basins, width, height, BASIN_LABEL_MIN_SIZE,/);
+  for (const name of ["四川盆地", "塔里木盆地", "准噶尔盆地", "柴达木盆地"]) {
+    assert.match(overlay, new RegExp('"' + name + '"'));
+  }
+  const main = fs.readFileSync(new URL("./main.js", import.meta.url), "utf8");
+  assert.match(main, /dataset\.kind !== "basin"/);
+});
+
+test("自然地理和行政区域的弹出卡片默认关闭", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const id of ["animals-card-toggle", "plants-card-toggle", "landmark-card-toggle", "natural-card-toggle"]) {
+    assert.equal(new RegExp('id="' + id + '"[^>]*is-active').test(html), false, id);
+    assert.match(html, new RegExp('id="' + id + '"[^>]*aria-pressed="false"'));
+  }
+  const main = fs.readFileSync(new URL("./main.js", import.meta.url), "utf8");
+  assert.match(main, /showAnimalCards:\s*false/);
+  assert.match(main, /showPlantCards:\s*false/);
+  assert.match(main, /showLandmarkCards:\s*false/);
+  assert.match(main, /showNaturalCards:\s*false/);
+  assert.match(main, /webkitTextStroke", "0px transparent"/);
+  const css = fs.readFileSync(new URL("./style.css", import.meta.url), "utf8");
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  assert.match(css, /\.globe-label \{[\s\S]*?-webkit-text-stroke:\s*0 transparent/);
+  assert.match(css, /\.globe-label \{[\s\S]*?text-shadow:\s*none/);
+  assert.match(css, /\.globe-label\.is-desert/);
+  // 沙漠、平原、盆地、高原名称用黑色，并且不透明。
+  assert.match(overlay, /NAME_ONLY_COLOR = "#000000"/);
+  assert.equal(overlay.includes("#fff6c8"), false);
+  assert.match(css, /\.globe-label\.is-desert \{[\s\S]*?opacity:\s*1/);
+  assert.match(css, /\.globe-label\.is-desert \{[\s\S]*?color:\s*#000000/);
+  assert.equal(css.includes("text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8)"), false);
+  assert.equal(overlay.includes("strokeText"), false);
+  assert.equal(overlay.includes("NAME_ONLY_HALO"), false);
+});
+
+test("左右面板圆角是 8 像素，并带有折叠按钮", () => {
+  const css = fs.readFileSync(new URL("./style.css", import.meta.url), "utf8");
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const sideBlock = css.match(/\.side-panel \{\n  left:[\s\S]*?\n\}/)[0];
+  const cardBlock = css.match(/\.info-card \{\n  right:[\s\S]*?\n\}/)[0];
+  assert.match(sideBlock, /border-radius:\s*8px/);
+  assert.match(cardBlock, /border-radius:\s*8px/);
+  assert.equal(sideBlock.includes("18px"), false);
+  assert.equal(cardBlock.includes("18px"), false);
+  assert.match(html, /id="side-panel-toggle"/);
+  assert.match(html, /id="info-collapse"/);
+  assert.match(css, /\.topic-list \{[\s\S]*?gap:\s*3px/);
+  assert.equal(css.includes(".topic-list {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  max-height: 46vh;\n  overflow: auto;"), false);
+});
+
 test("左侧自然图层有海洋和沙漠两行，样式与其他行一致且默认关闭", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   for (const layer of ["ocean", "desert"]) {

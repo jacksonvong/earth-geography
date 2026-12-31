@@ -16,22 +16,27 @@
 
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22">
-            <circle cx="16" cy="16" r="14" fill="#1f8f7a" />
-            <ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="#c8fff0" stroke-width="1.4" />
-            <path d="M2 16h28M16 2c4 4 4 24 0 28M16 2c-4 4-4 24 0 28" fill="none" stroke="#c8fff0" stroke-width="1.2" />
-          </svg>
-        </span>
+        <img class="brand-globe" src="/earth.jpg" alt="" width="32" height="32" />
         <h1>地球地理科普</h1>
+      </div>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 16.2 L20.2 20.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <label class="search-label" for="place-search">搜索地点</label>
+        <input id="place-search" type="search" placeholder="搜索地点" autocomplete="off" />
+        <ul id="search-results" class="search-results" hidden></ul>
       </div>
       <div class="mode-switch" role="tablist" aria-label="查看方式">
         <button type="button" role="tab" data-mode="nature" class="is-active" aria-selected="true">自然地理</button>
         <button type="button" role="tab" data-mode="admin" aria-selected="false">行政区域</button>
+        <button type="button" role="tab" data-mode="textbook" aria-selected="false">课本知识点</button>
       </div>
     </header>
 
     <aside class="side-panel" aria-label="图层">
+      <button type="button" id="side-panel-toggle" class="panel-collapse" aria-expanded="true" aria-controls="nature-layers" aria-label="折叠左侧面板" title="折叠">‹</button>
       <div id="nature-layers" class="layer-group">
         <p class="panel-title nature-title">
           <svg class="title-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -74,7 +79,16 @@
             <path d="M3 14.2 C6.5 12.4 8.5 15 12 13.2 C15 11.6 17.5 14 21 12.6" fill="none" stroke="#c6e27a" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
           <span class="layer-name">平原</span>
-          <input type="checkbox" data-layer="plain" />
+          <input type="checkbox" data-layer="plain" checked />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <label class="layer-row">
+          <svg class="layer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 8 C6 15 8.5 18.5 12 18.5 C15.5 18.5 18 15 20 8" fill="none" stroke="#d7c27a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7.2 12.2 C8.6 15.2 10.2 16.4 12 16.4 C13.8 16.4 15.4 15.2 16.8 12.2" fill="none" stroke="#f0e2a8" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span class="layer-name">盆地</span>
+          <input type="checkbox" data-layer="basin" />
           <span class="switch" aria-hidden="true"></span>
         </label>
         <label class="layer-row">
@@ -146,7 +160,7 @@
             生命
           </p>
           <div class="life-buttons">
-            <button type="button" id="animals-card-toggle" class="life-btn is-active" aria-pressed="true">
+            <button type="button" id="animals-card-toggle" class="life-btn" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <ellipse cx="12" cy="15.2" rx="4.2" ry="3.4" fill="#f4f7fb"/>
                 <circle cx="6.6" cy="10.2" r="1.8" fill="#f4f7fb"/>
@@ -166,6 +180,11 @@
           </div>
         </div>
       </div>
+      <div id="textbook-layers" class="layer-group" hidden>
+        <p class="panel-title nature-title">小学地理知识点</p>
+        <div id="topic-list" class="topic-list"></div>
+        <button type="button" id="quiz-start" class="quiz-start">小测验</button>
+      </div>
       <div id="admin-layers" class="layer-group" hidden>
         <label class="layer-row">
           <svg class="layer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -178,19 +197,61 @@
         </label>
         <div class="life-block">
           <div class="life-buttons">
-            <button type="button" id="landmark-card-toggle" class="life-btn is-active" aria-pressed="true">
+            <button type="button" id="landmark-card-toggle" class="life-btn" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M4 20 H20 M6 20 V10 M10 20 V10 M14 20 V10 M18 20 V10 M3.5 10 L12 4 L20.5 10 Z" fill="none" stroke="#f4f7fb" stroke-width="1.5" stroke-linejoin="round"/>
               </svg>
               人文景观
             </button>
+            <button type="button" id="natural-card-toggle" class="life-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M3 18 L9 8 L12.5 13 L15 9.5 L21 18 Z" fill="none" stroke="#7dce6a" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M4 18 H20" stroke="#7dce6a" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              自然景观
+            </button>
           </div>
         </div>
       </div>
+      <label class="layer-row extra-toggle">
+        <span class="layer-name">经纬网</span>
+        <input type="checkbox" id="graticule-toggle" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="layer-row extra-toggle">
+        <span class="layer-name">四季</span>
+        <input type="checkbox" id="seasons-toggle" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
       <p class="panel-note" id="layer-status">正在加载地理数据…</p>
     </aside>
 
+    <div id="quiz-layer" class="quiz-layer" hidden>
+      <div class="quiz-backdrop" aria-hidden="true"></div>
+      <aside id="quiz-card" class="quiz-card" role="dialog" aria-modal="true" aria-live="polite" aria-label="小测验">
+        <button type="button" id="quiz-close" class="info-close" aria-label="关闭测验">×</button>
+        <p class="info-kind" id="quiz-kind">小测验</p>
+        <p id="quiz-progress" class="quiz-progress"></p>
+        <h2 id="quiz-title"></h2>
+        <p id="quiz-prompt" class="quiz-prompt"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+        <p id="quiz-result" class="quiz-result" hidden></p>
+        <button type="button" id="quiz-next" class="quiz-next" hidden>下一题</button>
+      </aside>
+    </div>
+
+    <div id="season-hud" class="season-hud" hidden>
+      <p id="season-date"></p>
+      <p id="season-text"></p>
+    </div>
+    <div id="moon-hud" class="moon-hud" hidden>
+      <canvas id="moon-canvas" width="96" height="96"></canvas>
+      <p id="moon-label"></p>
+    </div>
+
     <aside id="info-card" class="info-card" hidden aria-live="polite">
+      <button type="button" id="info-collapse" class="panel-collapse" aria-expanded="true" aria-label="折叠右侧面板" title="折叠">›</button>
       <button type="button" id="info-close" class="info-close" aria-label="关闭介绍">×</button>
       <button type="button" id="info-back" class="info-back" hidden>← 返回</button>
       <div class="info-head">
@@ -210,9 +271,45 @@
         </div>
       </div>
       <div class="speech-row" role="group" aria-label="朗读语言">
-        <button type="button" class="speech-btn is-active" data-speech="zh" aria-pressed="true">普通话</button>
-        <button type="button" class="speech-btn" data-speech="yue" aria-pressed="false">粤语</button>
-        <button type="button" class="speech-btn" data-speech="en" aria-pressed="false">English</button>
+        <button type="button" class="speech-btn is-active" data-speech="zh" aria-pressed="true">
+          <span class="speech-btn-label">普通话</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="speech-btn" data-speech="yue" aria-pressed="false">
+          <span class="speech-btn-label">粤语</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="speech-btn" data-speech="en" aria-pressed="false">
+          <span class="speech-btn-label">English</span>
+          <span class="speech-btn-icon" aria-hidden="true">
+            <svg class="icon-wave" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 10 V14 M8 7 V17 M12 4 V20 M16 7 V17 M20 10 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="currentColor"/>
+              <path d="M16 9.2 C17.4 10.4 17.4 13.6 16 14.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18.2 7 C20.8 9.2 20.8 14.8 18.2 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
       </div>
       <p id="speech-note" class="speech-note" hidden></p>
       <dl id="info-lines"></dl>
@@ -239,6 +336,7 @@
         <button type="button" data-speed="minute">1秒=1分钟</button>
         <button type="button" data-speed="fiveMinutes">1秒=5分钟</button>
         <button type="button" data-speed="hour">1秒=1小时</button>
+        <button type="button" data-speed="day" id="year-speed" hidden>1秒=1天</button>
       </div>
       <span class="controls-divider" aria-hidden="true"></span>
       <p class="status" id="status-text">实时 · 运行中</p>
