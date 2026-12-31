@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TEXTBOOK_TOPICS, describeTextbook, topicById } from "./textbook.js";
-import { QUIZ_QUESTIONS, isCorrectAnswer, questionForTopic } from "./quiz.js";
+import { QUIZ_QUESTIONS, isCorrectAnswer, questionForTopic, quizResultMessage, isLastQuizQuestion } from "./quiz.js";
 
 const REQUIRED = [
   "地球是球体",
@@ -54,15 +54,30 @@ test("知识点卡片带三语内容", () => {
   assert.ok(card.langs.yue.intro);
 });
 
-test("每个课本知识点都有一道测验题，且正确答案下标有效", () => {
-  assert.equal(QUIZ_QUESTIONS.length, TEXTBOOK_TOPICS.length);
+test("每个课本知识点都有测验题，且正确答案下标有效", () => {
+  assert.ok(QUIZ_QUESTIONS.length > TEXTBOOK_TOPICS.length);
   for (const topic of TEXTBOOK_TOPICS) {
+    const topicQuestions = QUIZ_QUESTIONS.filter((q) => q.topicId === topic.id);
+    assert.ok(topicQuestions.length >= 2, topic.id);
     const q = questionForTopic(topic.id);
     assert.ok(q, topic.id);
+  }
+  for (const q of QUIZ_QUESTIONS) {
     assert.equal(q.options.zh.length, 4);
+    assert.equal(q.options.yue.length, 4);
+    assert.equal(q.options.en.length, 4);
+    assert.ok(q.prompt.zh && q.prompt.yue && q.prompt.en);
     assert.ok(q.answer >= 0 && q.answer < 4);
     assert.ok(Number.isFinite(q.flyTo.lon) && Number.isFinite(q.flyTo.lat));
     assert.equal(isCorrectAnswer(q, q.answer), true);
     assert.equal(isCorrectAnswer(q, (q.answer + 1) % 4), false);
+    assert.equal(/[\u4e00-\u9fff]/.test(q.prompt.en), false, q.prompt.en);
   }
+});
+
+test("测验做完后给出成绩，并且最后一题之后不再重复", () => {
+  assert.equal(quizResultMessage(QUIZ_QUESTIONS.length, QUIZ_QUESTIONS.length), "全部打对了");
+  assert.equal(quizResultMessage(20, 28), "打对了 20 题，共 28 题");
+  assert.equal(isLastQuizQuestion(QUIZ_QUESTIONS.length - 1), true);
+  assert.equal(isLastQuizQuestion(0), false);
 });

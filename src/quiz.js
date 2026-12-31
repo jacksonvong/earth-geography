@@ -1,5 +1,6 @@
 /**
- * 课本小测验：每个知识点一题。答对后地球飞到对应地点。
+ * 课本小测验。答对后地球飞到对应地点。
+ * 全部题目做完后给出成绩，不再从头重复。
  */
 
 export const QUIZ_QUESTIONS = [
@@ -213,6 +214,216 @@ export const QUIZ_QUESTIONS = [
     },
     answer: 0,
   },
+  {
+    topicId: "earth-sphere",
+    flyTo: { lon: 20, lat: 10 },
+    prompt: {
+      zh: "麦哲伦船队完成环球航行，主要说明了什么？",
+      yue: "麥哲倫船隊完成環球航行，主要說明咗咩？",
+      en: "What did Magellan’s fleet mainly show by sailing around the world?",
+    },
+    options: {
+      zh: ["地球是球体", "地球是平的", "地球不会转动", "地球只有陆地"],
+      yue: ["地球係球體", "地球係平嘅", "地球唔會轉", "地球只有陸地"],
+      en: ["Earth is a sphere", "Earth is flat", "Earth does not spin", "Earth is only land"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "directions",
+    flyTo: { lon: 0, lat: 90 },
+    prompt: {
+      zh: "地球上最北的地方是哪里？",
+      yue: "地球上最北嘅地方係邊度？",
+      en: "Where is the northernmost place on Earth?",
+    },
+    options: {
+      zh: ["北极", "南极", "赤道", "本初子午线"],
+      yue: ["北極", "南極", "赤道", "本初子午線"],
+      en: ["The North Pole", "The South Pole", "The equator", "The prime meridian"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "shadows",
+    flyTo: { lon: 116.4, lat: 39.9 },
+    prompt: {
+      zh: "物体的影子出现在哪一侧？",
+      yue: "物體嘅影子出現喺邊一側？",
+      en: "On which side does an object’s shadow fall?",
+    },
+    options: {
+      zh: ["背向太阳的一侧", "朝向太阳的一侧", "永远在东边", "永远在北边"],
+      yue: ["背向太陽嗰側", "朝向太陽嗰側", "永遠喺東邊", "永遠喺北邊"],
+      en: ["The side away from the Sun", "The side facing the Sun", "Always on the east", "Always on the north"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "rotation-daynight",
+    flyTo: { lon: 116.4, lat: 20 },
+    prompt: {
+      zh: "地球自转大约多少小时转一圈？",
+      yue: "地球自轉大約幾多個鐘轉一圈？",
+      en: "About how many hours does Earth take to spin once?",
+    },
+    options: {
+      zh: ["24 小时", "12 小时", "365 天", "1 小时"],
+      yue: ["24 個鐘", "12 個鐘", "365 日", "1 個鐘"],
+      en: ["24 hours", "12 hours", "365 days", "1 hour"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "axis",
+    flyTo: { lon: 0, lat: 80 },
+    prompt: {
+      zh: "地轴穿过地球的哪两个地方？",
+      yue: "地軸穿過地球邊兩個地方？",
+      en: "Which two places does Earth’s axis pass through?",
+    },
+    options: {
+      zh: ["北极和南极", "东边和西边", "赤道两端", "两个大洋"],
+      yue: ["北極同南極", "東邊同西邊", "赤道兩端", "兩個大洋"],
+      en: ["The North Pole and the South Pole", "East and west", "The two ends of the equator", "Two oceans"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "revolution-seasons",
+    flyTo: { lon: 110, lat: 20 },
+    prompt: {
+      zh: "地球绕太阳公转一周大约是多久？",
+      yue: "地球繞太陽公轉一圈大約係幾耐？",
+      en: "About how long does Earth take to orbit the Sun once?",
+    },
+    options: {
+      zh: ["一年", "一天", "一个月", "一小时"],
+      yue: ["一年", "一日", "一個月", "一個鐘"],
+      en: ["One year", "One day", "One month", "One hour"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "noon-shadow",
+    flyTo: { lon: 116.4, lat: 39.9 },
+    prompt: {
+      zh: "一天中，什么时候太阳最高、影子最短？",
+      yue: "一日之中，幾時太陽最高、影子最短？",
+      en: "During the day, when is the Sun highest and the shadow shortest?",
+    },
+    options: {
+      zh: ["正午", "日出时", "日落时", "半夜"],
+      yue: ["正午", "日出時", "日落時", "半夜"],
+      en: ["Noon", "Sunrise", "Sunset", "Midnight"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "equinox-solstice",
+    flyTo: { lon: 0, lat: 0 },
+    prompt: {
+      zh: "春分或秋分时，太阳直射哪里？",
+      yue: "春分或者秋分時，太陽直射邊度？",
+      en: "At the March or September equinox, where is the Sun overhead?",
+    },
+    options: {
+      zh: ["赤道", "北回归线", "南回归线", "北极圈"],
+      yue: ["赤道", "北回歸線", "南回歸線", "北極圈"],
+      en: ["The equator", "The Tropic of Cancer", "The Tropic of Capricorn", "The Arctic Circle"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "day-length",
+    flyTo: { lon: 0, lat: 0 },
+    prompt: {
+      zh: "赤道附近，全年昼夜长短通常怎样？",
+      yue: "赤道附近，全年晝夜長短通常點樣？",
+      en: "Near the equator, how do day and night usually compare through the year?",
+    },
+    options: {
+      zh: ["相差不大", "永远是极昼", "永远是极夜", "只有冬季有白天"],
+      yue: ["相差唔大", "永遠係極晝", "永遠係極夜", "只有冬季先有白天"],
+      en: ["They stay similar", "It is always midnight sun", "It is always polar night", "Day comes only in winter"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "moon-phases",
+    flyTo: { lon: 116.4, lat: 20 },
+    prompt: {
+      zh: "我们看见月亮，主要是因为什么？",
+      yue: "我哋見到月亮，主要係因為咩？",
+      en: "Why can we see the Moon?",
+    },
+    options: {
+      zh: ["它反射太阳的光", "它自己燃烧发光", "它是一颗恒星", "它比太阳更亮"],
+      yue: ["佢反射太陽嘅光", "佢自己燃燒發光", "佢係一粒恆星", "佢比太陽更光"],
+      en: ["It reflects sunlight", "It burns and makes its own light", "It is a star", "It is brighter than the Sun"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "seasons-life",
+    flyTo: { lon: 116.4, lat: 35 },
+    prompt: {
+      zh: "中国大部分地区，天气寒冷、人们注意保暖的季节通常是？",
+      yue: "中國大部分地區，天氣寒冷、人們注意保暖嘅季節通常係？",
+      en: "In most of China, which season is usually cold, so people keep warm?",
+    },
+    options: {
+      zh: ["冬季", "夏季", "只在秋季", "没有季节"],
+      yue: ["冬季", "夏季", "只喺秋季", "冇季節"],
+      en: ["Winter", "Summer", "Only autumn", "There are no seasons"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "continents-oceans",
+    flyTo: { lon: -150, lat: 0 },
+    prompt: {
+      zh: "四大洋中面积最大的是哪一个？",
+      yue: "四大洋中面積最大嘅係邊一個？",
+      en: "Which of the four oceans has the largest area?",
+    },
+    options: {
+      zh: ["太平洋", "大西洋", "印度洋", "北冰洋"],
+      yue: ["太平洋", "大西洋", "印度洋", "北冰洋"],
+      en: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "land-ocean",
+    flyTo: { lon: -150, lat: 0 },
+    prompt: {
+      zh: "地球表面，陆地和海洋哪一个面积更大？",
+      yue: "地球表面，陸地同海洋邊一個面積更大？",
+      en: "On Earth’s surface, which covers more area, land or ocean?",
+    },
+    options: {
+      zh: ["海洋", "陆地", "一样大", "只有沙漠"],
+      yue: ["海洋", "陸地", "一樣大", "只有沙漠"],
+      en: ["Ocean", "Land", "They are equal", "Only deserts"],
+    },
+    answer: 0,
+  },
+  {
+    topicId: "terrain-types",
+    flyTo: { lon: 104, lat: 35 },
+    prompt: {
+      zh: "地势低平、起伏很小的宽广平地叫什么？",
+      yue: "地勢低平、起伏好細嘅寬廣平地叫咩？",
+      en: "What do we call a wide, low area of land that is nearly flat?",
+    },
+    options: {
+      zh: ["平原", "山地", "高原", "盆地"],
+      yue: ["平原", "山地", "高原", "盆地"],
+      en: ["A plain", "A mountain", "A plateau", "A basin"],
+    },
+    answer: 0,
+  },
 ];
 
 export function questionForTopic(topicId) {
@@ -221,4 +432,17 @@ export function questionForTopic(topicId) {
 
 export function isCorrectAnswer(question, optionIndex) {
   return Boolean(question) && Number(optionIndex) === question.answer;
+}
+
+/** 测验结束后的成绩说明。全部答对时明确说全部打对，否则说出打对了多少题。 */
+export function quizResultMessage(correctCount, total) {
+  const correct = Math.max(0, Number(correctCount) || 0);
+  const count = Math.max(0, Number(total) || 0);
+  if (count > 0 && correct === count) return "全部打对了";
+  return `打对了 ${correct} 题，共 ${count} 题`;
+}
+
+/** 是否已经做完最后一题。做完后不应再回到第一题。 */
+export function isLastQuizQuestion(index, total = QUIZ_QUESTIONS.length) {
+  return Number(index) >= Number(total) - 1;
 }

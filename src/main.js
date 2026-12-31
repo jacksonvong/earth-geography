@@ -18,7 +18,7 @@ import { AXIS_TILT_DEG, seasonName, SEASON_LABEL, formatSimDate, moonPhase, sola
 import { SPECIAL_PARALLELS, parallelPoints, meridianPoints, regularParallelLats, meridianLons } from "./graticule.js";
 import { buildSearchIndex, searchPlaces, KIND_LABEL } from "./search.js";
 import { TEXTBOOK_TOPICS, describeTextbook, topicById } from "./textbook.js";
-import { QUIZ_QUESTIONS, isCorrectAnswer } from "./quiz.js";
+import { QUIZ_QUESTIONS, isCorrectAnswer, quizResultMessage, isLastQuizQuestion } from "./quiz.js";
 
 const canvas = document.querySelector("#earth-canvas");
 const pauseButton = document.querySelector("#pause-button");
@@ -265,12 +265,15 @@ const graticuleToggle = document.querySelector("#graticule-toggle");
 const seasonsToggle = document.querySelector("#seasons-toggle");
 const placeSearch = document.querySelector("#place-search");
 const searchResults = document.querySelector("#search-results");
+const quizLayer = document.querySelector("#quiz-layer");
 const quizCard = document.querySelector("#quiz-card");
 const quizTitle = document.querySelector("#quiz-title");
 const quizPrompt = document.querySelector("#quiz-prompt");
 const quizOptions = document.querySelector("#quiz-options");
 const quizFeedback = document.querySelector("#quiz-feedback");
 const quizNext = document.querySelector("#quiz-next");
+const quizProgress = document.querySelector("#quiz-progress");
+const quizResult = document.querySelector("#quiz-result");
 const quizStart = document.querySelector("#quiz-start");
 const quizClose = document.querySelector("#quiz-close");
 const seasonHud = document.querySelector("#season-hud");
@@ -1838,8 +1841,9 @@ seasonsToggle.addEventListener("change", () => setSeasons(seasonsToggle.checked)
 
 let quizIndex = 0;
 let quizLocked = false;
+let quizCorrect = 0;
 function hideQuiz() {
-  quizCard.hidden = true;
+  quizLayer.hidden = true;
   quizLocked = false;
 }
 function renderQuiz() {
@@ -1847,9 +1851,13 @@ function renderQuiz() {
   const topic = topicById(q.topicId);
   quizTitle.textContent = topic?.titles.zh || "小测验";
   quizPrompt.textContent = q.prompt.zh;
+  quizProgress.textContent = "第 " + (quizIndex + 1) + " / " + QUIZ_QUESTIONS.length + " 题";
   quizFeedback.hidden = true;
+  quizResult.hidden = true;
   quizNext.hidden = true;
+  quizNext.textContent = isLastQuizQuestion(quizIndex) ? "查看结果" : "下一题";
   quizLocked = false;
+  quizOptions.hidden = false;
   quizOptions.replaceChildren();
   q.options.zh.forEach((text, index) => {
     const btn = document.createElement("button");
@@ -1859,10 +1867,21 @@ function renderQuiz() {
     quizOptions.append(btn);
   });
 }
+function showQuizResult() {
+  quizOptions.hidden = true;
+  quizFeedback.hidden = true;
+  quizNext.hidden = true;
+  quizPrompt.textContent = "";
+  quizTitle.textContent = "测验结果";
+  quizProgress.textContent = "共 " + QUIZ_QUESTIONS.length + " 题";
+  quizResult.hidden = false;
+  quizResult.textContent = quizResultMessage(quizCorrect, QUIZ_QUESTIONS.length);
+}
 function startQuiz() {
   if (view.mode !== "textbook") setMode("textbook");
   quizIndex = 0;
-  quizCard.hidden = false;
+  quizCorrect = 0;
+  quizLayer.hidden = false;
   infoCard.hidden = true;
   renderQuiz();
 }
@@ -1871,6 +1890,7 @@ function answerQuiz(index) {
   const q = QUIZ_QUESTIONS[quizIndex];
   const ok = isCorrectAnswer(q, index);
   quizLocked = true;
+  if (ok) quizCorrect += 1;
   quizFeedback.hidden = false;
   if (ok) {
     quizFeedback.textContent = "答对了！地球正在转到对应的地方。";
@@ -1885,7 +1905,12 @@ function answerQuiz(index) {
 quizStart.addEventListener("click", startQuiz);
 quizClose.addEventListener("click", hideQuiz);
 quizNext.addEventListener("click", () => {
-  quizIndex = (quizIndex + 1) % QUIZ_QUESTIONS.length;
+  // 做完最后一题就显示成绩，不再回到第一题。
+  if (isLastQuizQuestion(quizIndex)) {
+    showQuizResult();
+    return;
+  }
+  quizIndex += 1;
   renderQuiz();
 });
 

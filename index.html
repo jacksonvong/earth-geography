@@ -218,15 +218,20 @@
       <p class="panel-note" id="layer-status">正在加载地理数据…</p>
     </aside>
 
-    <aside id="quiz-card" class="quiz-card" hidden aria-live="polite">
-      <button type="button" id="quiz-close" class="info-close" aria-label="关闭测验">×</button>
-      <p class="info-kind" id="quiz-kind">小测验</p>
-      <h2 id="quiz-title"></h2>
-      <p id="quiz-prompt" class="quiz-prompt"></p>
-      <div id="quiz-options" class="quiz-options"></div>
-      <p id="quiz-feedback" class="quiz-feedback" hidden></p>
-      <button type="button" id="quiz-next" class="quiz-next" hidden>下一题</button>
-    </aside>
+    <div id="quiz-layer" class="quiz-layer" hidden>
+      <div class="quiz-backdrop" aria-hidden="true"></div>
+      <aside id="quiz-card" class="quiz-card" role="dialog" aria-modal="true" aria-live="polite" aria-label="小测验">
+        <button type="button" id="quiz-close" class="info-close" aria-label="关闭测验">×</button>
+        <p class="info-kind" id="quiz-kind">小测验</p>
+        <p id="quiz-progress" class="quiz-progress"></p>
+        <h2 id="quiz-title"></h2>
+        <p id="quiz-prompt" class="quiz-prompt"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+        <p id="quiz-result" class="quiz-result" hidden></p>
+        <button type="button" id="quiz-next" class="quiz-next" hidden>下一题</button>
+      </aside>
+    </div>
 
     <div id="season-hud" class="season-hud" hidden>
       <p id="season-date"></p>
