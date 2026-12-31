@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TEXTBOOK_TOPICS, describeTextbook, topicById } from "./textbook.js";
-import { QUIZ_QUESTIONS, isCorrectAnswer, questionForTopic, quizResultMessage, isLastQuizQuestion } from "./quiz.js";
+import { QUIZ_QUESTIONS, isCorrectAnswer, questionForTopic, quizResultMessage, isLastQuizQuestion, shuffleQuestionOptions, formatOptionLabel, OPTION_LABELS } from "./quiz.js";
 
 const REQUIRED = [
   "地球是球体",
@@ -80,4 +80,46 @@ test("测验做完后给出成绩，并且最后一题之后不再重复", () =>
   assert.equal(quizResultMessage(20, 28), "答对 20 题，答错 8 题");
   assert.equal(isLastQuizQuestion(QUIZ_QUESTIONS.length - 1), true);
   assert.equal(isLastQuizQuestion(0), false);
+});
+
+/** 可重复的伪随机数，方便检查打乱结果。 */
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+test("四个选项标成 A B C D，打乱后正确答案不再总在第一个", () => {
+  assert.deepEqual(OPTION_LABELS, ["A", "B", "C", "D"]);
+  assert.equal(formatOptionLabel(0, "球体"), "A. 球体");
+  assert.equal(formatOptionLabel(1, "正方形"), "B. 正方形");
+  assert.equal(formatOptionLabel(2, "圆盘"), "C. 圆盘");
+  assert.equal(formatOptionLabel(3, "圆柱"), "D. 圆柱");
+
+  const random = seededRandom(20261231);
+  const answers = [];
+  for (const q of QUIZ_QUESTIONS) {
+    const originalAnswer = q.options.zh[q.answer];
+    const shuffled = shuffleQuestionOptions(q, random);
+    // 原题不被改动，三种语言仍按同一排列对应。
+    assert.equal(q.answer, 0);
+    assert.equal(q.options.zh[0], originalAnswer);
+    assert.equal(shuffled.options.zh.length, 4);
+    assert.deepEqual([...shuffled.options.zh].sort(), [...q.options.zh].sort());
+    for (let i = 0; i < 4; i += 1) {
+      const from = q.options.zh.indexOf(shuffled.options.zh[i]);
+      assert.equal(shuffled.options.yue[i], q.options.yue[from]);
+      assert.equal(shuffled.options.en[i], q.options.en[from]);
+    }
+    assert.equal(shuffled.options.zh[shuffled.answer], originalAnswer);
+    assert.equal(isCorrectAnswer(shuffled, shuffled.answer), true);
+    assert.equal(isCorrectAnswer(shuffled, (shuffled.answer + 1) % 4), false);
+    answers.push(shuffled.answer);
+  }
+  assert.equal(answers.length, 28);
+  assert.equal(answers.every((answer) => answer === 0), false);
+  assert.ok(new Set(answers).size >= 2);
+  for (const answer of answers) assert.ok(answer >= 0 && answer < 4);
 });

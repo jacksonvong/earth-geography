@@ -1,6 +1,7 @@
 /**
  * 课本小测验。答对后地球飞到对应地点。
  * 全部题目做完后给出成绩，不再从头重复。
+ * 出题时打乱四个选项，并标成 A、B、C、D。
  */
 
 export const QUIZ_QUESTIONS = [
@@ -432,6 +433,43 @@ export function questionForTopic(topicId) {
 
 export function isCorrectAnswer(question, optionIndex) {
   return Boolean(question) && Number(optionIndex) === question.answer;
+}
+
+/** 四个选项的字母编号。 */
+export const OPTION_LABELS = ["A", "B", "C", "D"];
+
+/** 把选项写成 A. / B. / C. / D. 开头。 */
+export function formatOptionLabel(index, text) {
+  const label = OPTION_LABELS[index];
+  return label ? `${label}. ${text}` : String(text ?? "");
+}
+
+/**
+ * 打乱一道题的四个选项。
+ * 普通话、粤语、English 使用同一次排列，正确答案下标跟着移动。
+ * 不改动原来的题目对象。
+ */
+export function shuffleQuestionOptions(question, random = Math.random) {
+  if (!question?.options?.zh) return question;
+  const count = question.options.zh.length;
+  const order = Array.from({ length: count }, (_, index) => index);
+  // Fisher–Yates：从后往前，和前面某个位置交换。
+  for (let i = count - 1; i > 0; i -= 1) {
+    const j = Math.min(i, Math.max(0, Math.floor(Number(random()) * (i + 1))));
+    const swap = order[i];
+    order[i] = order[j];
+    order[j] = swap;
+  }
+  const pick = (list) => order.map((from) => list[from]);
+  return {
+    ...question,
+    options: {
+      zh: pick(question.options.zh),
+      yue: pick(question.options.yue),
+      en: pick(question.options.en),
+    },
+    answer: order.indexOf(question.answer),
+  };
 }
 
 /** 测验结束后的成绩说明。同时给出答对题数和答错题数。 */

@@ -18,7 +18,7 @@ import { AXIS_TILT_DEG, seasonName, SEASON_LABEL, formatSimDate, moonPhase, sola
 import { SPECIAL_PARALLELS, parallelPoints, meridianPoints, regularParallelLats, meridianLons } from "./graticule.js";
 import { buildSearchIndex, searchPlaces, KIND_LABEL } from "./search.js";
 import { TEXTBOOK_TOPICS, describeTextbook, topicById } from "./textbook.js";
-import { QUIZ_QUESTIONS, isCorrectAnswer, quizResultMessage, isLastQuizQuestion } from "./quiz.js";
+import { QUIZ_QUESTIONS, isCorrectAnswer, quizResultMessage, isLastQuizQuestion, shuffleQuestionOptions, formatOptionLabel } from "./quiz.js";
 
 const canvas = document.querySelector("#earth-canvas");
 const pauseButton = document.querySelector("#pause-button");
@@ -1842,12 +1842,16 @@ seasonsToggle.addEventListener("change", () => setSeasons(seasonsToggle.checked)
 let quizIndex = 0;
 let quizLocked = false;
 let quizCorrect = 0;
+/** 当前这一题打乱后的选项。答题时按这次的顺序判断对错。 */
+let quizShown = null;
 function hideQuiz() {
   quizLayer.hidden = true;
   quizLocked = false;
 }
 function renderQuiz() {
-  const q = QUIZ_QUESTIONS[quizIndex];
+  // 每次出题都打乱四个选项，三种语言一起换位，正确答案不再固定在第一个。
+  quizShown = shuffleQuestionOptions(QUIZ_QUESTIONS[quizIndex]);
+  const q = quizShown;
   const topic = topicById(q.topicId);
   quizTitle.textContent = topic?.titles.zh || "小测验";
   quizPrompt.textContent = q.prompt.zh;
@@ -1862,7 +1866,7 @@ function renderQuiz() {
   q.options.zh.forEach((text, index) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = text;
+    btn.textContent = formatOptionLabel(index, text);
     btn.addEventListener("click", () => answerQuiz(index));
     quizOptions.append(btn);
   });
@@ -1887,7 +1891,8 @@ function startQuiz() {
 }
 function answerQuiz(index) {
   if (quizLocked) return false;
-  const q = QUIZ_QUESTIONS[quizIndex];
+  // 按打乱后的当前题目判断，而不是题库里原来的下标。
+  const q = quizShown || QUIZ_QUESTIONS[quizIndex];
   const ok = isCorrectAnswer(q, index);
   quizLocked = true;
   if (ok) quizCorrect += 1;
@@ -1963,6 +1968,7 @@ window.__earthDebug = {
   flyToLonLat,
   startQuiz,
   answerQuiz,
+  getQuizShown: () => (quizShown ? { answer: quizShown.answer, options: quizShown.options.zh.slice() } : null),
   getView: () => ({ ...view, paused: clock.paused, timeMs: clock.simulatedTimeMs, tilt: tiltGroup.rotation.z }),
 };
 
