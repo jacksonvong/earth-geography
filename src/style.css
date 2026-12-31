@@ -191,15 +191,14 @@ html, body {
 .topic-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-height: 46vh;
-  overflow: auto;
+  gap: 3px;
+  /* 知识点列表跟左侧面板一起排，不再单独出现滚动条。 */
 }
 .topic-btn {
   width: 100%;
   text-align: left;
-  border-radius: 12px;
-  padding: 8px 10px;
+  border-radius: 8px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -341,10 +340,10 @@ html, body {
   top: calc(var(--top-h) + 8px);
   width: var(--panel-w);
   padding: 12px 12px 10px;
-  border-radius: 18px;
+  border-radius: 8px;
   z-index: 4;
-  /* 自然图层等左侧面板拉高到可用页面高度。内容没超出时不出现滚动条。 */
-  height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
+  /* 面板最高用到页面可用高度。内容放得下时不出现滚动条，放不下才滚动。 */
+  height: auto;
   max-height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
   overflow-x: hidden;
   overflow-y: auto;
@@ -434,7 +433,7 @@ html, body {
   max-height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
   overflow: auto;
   padding: 16px 14px 12px;
-  border-radius: 18px;
+  border-radius: 8px;
   z-index: 4;
 }
 
@@ -465,6 +464,39 @@ html, body {
   padding: 0;
   font-size: 15px;
   line-height: 1;
+}
+/* 左右面板的折叠按钮。折叠后只留下这个按钮，用来再展开。 */
+.panel-collapse {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1;
+}
+.info-card .panel-collapse { right: 34px; }
+.side-panel .panel-title { padding-right: 22px; }
+.side-panel.is-collapsed,
+.info-card.is-collapsed {
+  width: 34px;
+  height: 34px;
+  max-height: 34px;
+  padding: 5px;
+  overflow: hidden;
+}
+.side-panel.is-collapsed > :not(.panel-collapse),
+.info-card.is-collapsed > :not(.panel-collapse) {
+  display: none !important;
+}
+.side-panel.is-collapsed .panel-collapse,
+.info-card.is-collapsed .panel-collapse {
+  position: static;
+  width: 22px;
+  height: 22px;
 }
 
 .info-head {

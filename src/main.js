@@ -242,6 +242,7 @@ const layerInputs = document.querySelectorAll("[data-layer]");
 const natureLayers = document.querySelector("#nature-layers");
 const layerStatus = document.querySelector("#layer-status");
 const infoCard = document.querySelector("#info-card");
+const infoCollapse = document.querySelector("#info-collapse");
 const infoKind = document.querySelector("#info-kind");
 const infoTitle = document.querySelector("#info-title");
 const infoLines = document.querySelector("#info-lines");
@@ -311,6 +312,11 @@ function hideCard() {
   speech.stop();
   updateSpeechButtons();
   infoCard.hidden = true;
+  infoCard.classList.remove("is-collapsed");
+  infoCollapse.setAttribute("aria-expanded", "true");
+  infoCollapse.setAttribute("aria-label", "折叠右侧面板");
+  infoCollapse.title = "折叠";
+  infoCollapse.textContent = "›";
   currentCard = null;
   view.selection = null;
   redrawOverlay();
@@ -537,6 +543,41 @@ layerInputs.forEach((input) => {
 
 infoClose.addEventListener("click", hideCard);
 infoBack.addEventListener("click", goBack);
+
+const sidePanel = document.querySelector(".side-panel");
+const sidePanelToggle = document.querySelector("#side-panel-toggle");
+
+/** 折叠或展开左右面板。折叠后只留下展开按钮。 */
+function setPanelCollapsed(panel, button, collapsed, collapseLabel, expandLabel, collapseMark, expandMark) {
+  panel.classList.toggle("is-collapsed", collapsed);
+  button.setAttribute("aria-expanded", String(!collapsed));
+  button.setAttribute("aria-label", collapsed ? expandLabel : collapseLabel);
+  button.title = collapsed ? "展开" : "折叠";
+  button.textContent = collapsed ? expandMark : collapseMark;
+}
+
+sidePanelToggle.addEventListener("click", () => {
+  setPanelCollapsed(
+    sidePanel,
+    sidePanelToggle,
+    !sidePanel.classList.contains("is-collapsed"),
+    "折叠左侧面板",
+    "展开左侧面板",
+    "‹",
+    "›",
+  );
+});
+infoCollapse.addEventListener("click", () => {
+  setPanelCollapsed(
+    infoCard,
+    infoCollapse,
+    !infoCard.classList.contains("is-collapsed"),
+    "折叠右侧面板",
+    "展开右侧面板",
+    "›",
+    "‹",
+  );
+});
 
 // 开关只控制地图上的标记点。
 animalDotsToggle.addEventListener("change", () => {

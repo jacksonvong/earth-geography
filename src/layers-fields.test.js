@@ -134,6 +134,21 @@ test("自然地理和行政区域的弹出卡片默认关闭", () => {
   assert.equal(overlay.includes("NAME_ONLY_HALO"), false);
 });
 
+test("左右面板圆角是 8 像素，并带有折叠按钮", () => {
+  const css = fs.readFileSync(new URL("./style.css", import.meta.url), "utf8");
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const sideBlock = css.match(/\.side-panel \{\n  left:[\s\S]*?\n\}/)[0];
+  const cardBlock = css.match(/\.info-card \{\n  right:[\s\S]*?\n\}/)[0];
+  assert.match(sideBlock, /border-radius:\s*8px/);
+  assert.match(cardBlock, /border-radius:\s*8px/);
+  assert.equal(sideBlock.includes("18px"), false);
+  assert.equal(cardBlock.includes("18px"), false);
+  assert.match(html, /id="side-panel-toggle"/);
+  assert.match(html, /id="info-collapse"/);
+  assert.match(css, /\.topic-list \{[\s\S]*?gap:\s*3px/);
+  assert.equal(css.includes(".topic-list {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  max-height: 46vh;\n  overflow: auto;"), false);
+});
+
 test("左侧自然图层有海洋和沙漠两行，样式与其他行一致且默认关闭", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   for (const layer of ["ocean", "desert"]) {
