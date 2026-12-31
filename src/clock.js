@@ -84,6 +84,7 @@ export function setPaused(clock, paused) {
 
 /**
  * 切换速度档。只接受预设速度之一。
+ * 这一步只改速度，不改模拟时间。更快的档位会把时间往前推。
  * @param {{ speed: string }} clock
  * @param {string} speed
  * @returns {boolean} 是否切换成功
@@ -93,6 +94,22 @@ export function setSpeed(clock, speed) {
     return false;
   }
   clock.speed = speed;
+  return true;
+}
+
+/**
+ * 点「实时」时调用：速度回到实时，模拟时间拨回当前真实时间。
+ * 加速、四季或课本演示把时间推走之后，再点实时就会从现在接着走。
+ * @param {{ speed: string, simulatedTimeMs: number }} clock
+ * @param {number} nowMs 当前真实时间
+ * @returns {boolean}
+ */
+export function resetToRealtime(clock, nowMs) {
+  if (!Number.isFinite(nowMs)) {
+    return false;
+  }
+  clock.speed = "realtime";
+  clock.simulatedTimeMs = nowMs;
   return true;
 }
 

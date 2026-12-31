@@ -6,6 +6,7 @@ import {
   tickClock,
   setPaused,
   setSpeed,
+  resetToRealtime,
   earthRotationY,
 } from "./clock.js";
 import { sunWorldDirection, subsolarLocalDirection, subsolarLatitudeDeg } from "./sun.js";
@@ -186,6 +187,8 @@ const geoData = {};
 let searchIndex = [];
 let currentCard = null;
 let currentLang = "zh";
+/** 最近一次打开地点卡片时的经纬度，用来在拨回实时后刷新当地时间。 */
+let lastPlace = null;
 let activePopups = [];
 let popupSequence = 0;
 const popupRemovedAt = new Map();
@@ -319,6 +322,7 @@ function hideCard() {
   infoCollapse.title = "折叠";
   infoCollapse.textContent = "›";
   currentCard = null;
+  lastPlace = null;
   view.selection = null;
   redrawOverlay();
   rebuildSelectionOutline();
@@ -645,7 +649,14 @@ function renderControls() {
 
 speedButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    setSpeed(clock, button.dataset.speed);
+    if (button.dataset.speed === "realtime") {
+      // 实时不只改速度：模拟时间也回到现在，并继续按真实时间走。
+      resetToRealtime(clock, Date.now());
+      setPaused(clock, false);
+      refreshOpenPlaceTime();
+    } else {
+      setSpeed(clock, button.dataset.speed);
+    }
     renderControls();
   });
 });
@@ -1455,8 +1466,23 @@ canvas.addEventListener("pointerup", (event) => {
       : describeNature(geoData, view.layers, lon, lat, helpers, clock.simulatedTimeMs);
   // 自然地理里点到海洋或没有标注的陆地时不选中，也不改变当前卡片。
   if (view.mode === "nature" && (!result.feature || result.kind === "海洋" || result.kind === "海")) return;
+  lastPlace = { lon, lat, mode: view.mode, provinces: view.provinces };
   showCard(result);
 });
+
+/** 已打开的国家卡片上，当地时间跟着当前模拟时间更新。朗读中的卡片只改文字，不重新开始朗读。 */
+function refreshOpenPlaceTime() {
+  if (!lastPlace || infoCard.hidden || !currentCard || currentCard.detail || !dataReady()) return;
+  const pack = pickLangPack(currentCard, "zh");
+  if (!(pack.lines || []).some(([label]) => label === "当地时间")) return;
+  const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
+  const result =
+    lastPlace.mode === "admin"
+      ? describeAdmin(geoData, lastPlace.provinces, lastPlace.lon, lastPlace.lat, helpers, clock.simulatedTimeMs)
+      : describeNature(geoData, view.layers, lastPlace.lon, lastPlace.lat, helpers, clock.simulatedTimeMs);
+  currentCard = result;
+  applyCardLanguage(currentLang);
+}
 
 let lastNow = performance.now();
 
@@ -1956,6 +1982,7 @@ function openSearchHit(hit) {
   previousCard = null;
   if (hit.kind === "country" || hit.kind === "city") {
     if (view.mode !== "admin") setMode("admin");
+    lastPlace = { lon: hit.lon, lat: hit.lat, mode: "admin", provinces: view.provinces };
     showCard(describeAdmin(geoData, view.provinces, hit.lon, hit.lat, helpers, clock.simulatedTimeMs));
   } else {
     if (view.mode !== "nature") setMode("nature");
@@ -1963,6 +1990,7 @@ function openSearchHit(hit) {
     if (hit.kind === "river") view.layers.river = true;
     syncLayerInputs();
     redrawOverlay();
+    lastPlace = { lon: hit.lon, lat: hit.lat, mode: "nature", provinces: view.provinces };
     showCard(describeNature(geoData, view.layers, hit.lon, hit.lat, helpers, clock.simulatedTimeMs));
   }
 }
@@ -2071,6 +2099,7 @@ window.__earthDebug = {
   showNature(lon, lat) {
     const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
     const result = describeNature(geoData, view.layers, lon, lat, helpers, clock.simulatedTimeMs);
+    lastPlace = { lon, lat, mode: "nature", provinces: view.provinces };
     showCard(result);
     return result.title;
   },
@@ -2078,6 +2107,7 @@ window.__earthDebug = {
     view.provinces = provinces;
     const helpers = { findContainingFeature, findNearestLineFeature, distanceToLineGeometry };
     const result = describeAdmin(geoData, provinces, lon, lat, helpers, clock.simulatedTimeMs);
+    lastPlace = { lon, lat, mode: "admin", provinces };
     showCard(result);
     return result.title;
   },
