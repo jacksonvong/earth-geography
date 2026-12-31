@@ -63,6 +63,16 @@ test("两边都打开时，重叠的 16 个地点只作为自然景观出现", (
   assert.equal(bothOn.length, landmarks.length - overlap.length);
 });
 
+test("人文景观和自然景观的中文介绍不少于约两百字", () => {
+  const han = (text) => (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  const landmarks = JSON.parse(fs.readFileSync(new URL("../public/data/landmarks.json", import.meta.url))).landmarks;
+  for (const place of [...landmarks, ...places]) {
+    assert.ok(han(place.text.zh) >= 200, place.id + " zh " + han(place.text.zh));
+    assert.ok(han(place.text.yue) >= 200, place.id + " yue " + han(place.text.yue));
+    assert.ok(place.text.en.split(/\s+/).length >= 120, place.id + " en");
+  }
+});
+
 test("自然景观详情卡片分类为自然景观，并带三语标题", () => {
   const place = places.find((p) => p.id === "zhangjiajie");
   const card = describeLandmark(place, Date.UTC(2026, 5, 21, 4, 0, 0));
