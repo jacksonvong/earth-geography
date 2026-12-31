@@ -12,7 +12,7 @@ import { sunWorldDirection, subsolarLocalDirection, subsolarLatitudeDeg } from "
 import { vectorToLonLat, lonLatToVector, findContainingFeature, findNearestLineFeature, distanceToLineGeometry } from "./geo.js";
 import { drawOverlay, getOverlayLabels, OVERLAY_WIDTH, OVERLAY_HEIGHT } from "./overlay.js";
 import { describeNature, describeAdmin, describeSpecies, describeLandmark, KIND_EN } from "./info.js";
-import { markerPoints, landmarkPoints, speechTextFromCard, pickLangPack, haversineKm } from "./life.js";
+import { markerPoints, landmarkPoints, landmarkPopupsWithoutNaturalDupes, speechTextFromCard, pickLangPack, haversineKm } from "./life.js";
 import { createSpeechController, browserSpeechAdapter, hasCantoneseVoice } from "./speech.js";
 import { AXIS_TILT_DEG, seasonName, SEASON_LABEL, formatSimDate, moonPhase, solarTermDate, dayLengthHours } from "./seasons.js";
 import { SPECIAL_PARALLELS, parallelPoints, meridianPoints, regularParallelLats, meridianLons } from "./graticule.js";
@@ -1110,7 +1110,11 @@ function rotationPopupCandidates() {
     }
   } else if (view.mode === "admin") {
     if (view.showLandmarkCards) {
-      const landmarks = geoData.landmarks?.landmarks || geoData.landmarks || [];
+      const landmarks = landmarkPopupsWithoutNaturalDupes(
+        geoData.landmarks?.landmarks || geoData.landmarks || [],
+        geoData.naturalLandscapes?.places || [],
+        view.showNaturalCards,
+      );
       for (const lm of landmarks) {
         if (!lm.coords) continue;
         items.push({

@@ -4,6 +4,7 @@ import {
   haversineKm,
   speciesForFeature,
   landmarksForCountry,
+  landmarkPopupsWithoutNaturalDupes,
   findSpeciesNear,
   speechTextFromCard,
   markerPoints,
@@ -44,6 +45,20 @@ test("按国家取地标", () => {
     { id: "b", country: "FRA", names: { zh: "铁塔" } },
   ];
   assert.equal(landmarksForCountry(landmarks, "CHN").length, 1);
+});
+
+test("自然景观关闭时人文景观仍包含同名自然地点", () => {
+  const landmarks = [{ id: "zhangjiajie" }, { id: "great-wall" }];
+  const natural = [{ id: "zhangjiajie" }];
+  const shown = landmarkPopupsWithoutNaturalDupes(landmarks, natural, false);
+  assert.deepEqual(shown.map((item) => item.id), ["zhangjiajie", "great-wall"]);
+});
+
+test("自然景观打开时人文景观不再重复显示同名地点", () => {
+  const landmarks = [{ id: "zhangjiajie" }, { id: "great-wall" }];
+  const natural = [{ id: "zhangjiajie" }];
+  const shown = landmarkPopupsWithoutNaturalDupes(landmarks, natural, true);
+  assert.deepEqual(shown.map((item) => item.id), ["great-wall"]);
 });
 
 test("附近物种查找", () => {
