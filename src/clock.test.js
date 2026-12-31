@@ -40,13 +40,23 @@ test("1秒=5分钟时，真实 1 秒对应模拟 5 分钟", () => {
 test("速度档从慢到快排列", () => {
   assert.deepEqual(
     Object.values(SPEED_PRESETS).map((preset) => preset.label),
-    ["实时", "1秒=1分钟", "1秒=5分钟", "1秒=1小时"],
+    ["实时", "1秒=1分钟", "1秒=5分钟", "1秒=1小时", "1秒=1天"],
   );
 });
 
-test("旧的一天档已经去掉", () => {
+test("1秒=1天时，真实 1 秒对应模拟 1 天", () => {
   const clock = createClock(0);
-  assert.equal(setSpeed(clock, "day"), false);
+  setSpeed(clock, "day");
+  tickClock(clock, 1000);
+  assert.equal(clock.simulatedTimeMs, 24 * 60 * 60 * 1000);
+});
+
+test("第三版的四档速度仍然可用", () => {
+  const clock = createClock(0);
+  assert.equal(setSpeed(clock, "realtime"), true);
+  assert.equal(setSpeed(clock, "minute"), true);
+  assert.equal(setSpeed(clock, "fiveMinutes"), true);
+  assert.equal(setSpeed(clock, "hour"), true);
 });
 
 test("暂停时模拟时间不前进，继续后接着走", () => {

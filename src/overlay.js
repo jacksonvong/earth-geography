@@ -540,6 +540,88 @@ function lineMidpoint(geometry) {
   return best;
 }
 
+const CONTINENT_FILL = {
+  Asia: "rgba(255, 176, 72, 0.5)",
+  Africa: "rgba(88, 176, 92, 0.5)",
+  Europe: "rgba(120, 168, 232, 0.5)",
+  "North America": "rgba(232, 120, 120, 0.5)",
+  "South America": "rgba(196, 132, 220, 0.5)",
+  Oceania: "rgba(80, 196, 188, 0.5)",
+  Antarctica: "rgba(220, 230, 240, 0.55)",
+};
+
+const CONTINENT_LABELS = [
+  { lon: 90, lat: 40, names: { zh: "亚洲", yue: "亞洲", en: "Asia" } },
+  { lon: 20, lat: 5, names: { zh: "非洲", yue: "非洲", en: "Africa" } },
+  { lon: 15, lat: 52, names: { zh: "欧洲", yue: "歐洲", en: "Europe" } },
+  { lon: -100, lat: 45, names: { zh: "北美洲", yue: "北美洲", en: "North America" } },
+  { lon: -60, lat: -15, names: { zh: "南美洲", yue: "南美洲", en: "South America" } },
+  { lon: 135, lat: -25, names: { zh: "大洋洲", yue: "大洋洲", en: "Oceania" } },
+  { lon: 20, lat: -80, names: { zh: "南极洲", yue: "南極洲", en: "Antarctica" } },
+];
+
+const OCEAN_LABELS = [
+  { lon: -150, lat: 0, names: { zh: "太平洋", yue: "太平洋", en: "Pacific Ocean" } },
+  { lon: -30, lat: 10, names: { zh: "大西洋", yue: "大西洋", en: "Atlantic Ocean" } },
+  { lon: 75, lat: -20, names: { zh: "印度洋", yue: "印度洋", en: "Indian Ocean" } },
+  { lon: 0, lat: 80, names: { zh: "北冰洋", yue: "北極海", en: "Arctic Ocean" } },
+];
+
+/** 课本模式：按知识点给大洲、海陆或地形上色。 */
+function drawTextbook(ctx, data, state, width, height) {
+  const overlay = state.textbookOverlay;
+  if (overlay === "continents") {
+    if (data.oceans) {
+      const oceans = data.oceans.features.filter((f) => f.properties.kind === "ocean");
+      drawPolygons(ctx, oceans, { fill: "rgba(20, 90, 170, 0.28)", stroke: "rgba(180, 220, 255, 0.7)" }, width, height, 1.4);
+    }
+    for (const feature of data.countries.features) {
+      const fill = CONTINENT_FILL[feature.properties.continent] || "rgba(200, 200, 200, 0.4)";
+      ctx.beginPath();
+      for (const polygon of polygonsOf(feature.geometry)) addPolygonPath(ctx, polygon, width, height);
+      ctx.fillStyle = fill;
+      ctx.fill("evenodd");
+    }
+    for (const item of CONTINENT_LABELS) {
+      drawLabel(ctx, item.names.zh, item.lon, item.lat, width, height, 28, "#1b1f2a", "rgba(255,255,255,0.85)");
+    }
+    for (const item of OCEAN_LABELS) {
+      drawLabel(ctx, item.names.zh, item.lon, item.lat, width, height, 24, "#08345c", "rgba(220,240,255,0.85)");
+    }
+    return;
+  }
+  if (overlay === "landOcean") {
+    if (data.oceans) {
+      drawPolygons(
+        ctx,
+        data.oceans.features.filter((f) => f.properties.kind === "ocean"),
+        { fill: "rgba(20, 110, 200, 0.42)", stroke: "rgba(180, 220, 255, 0.8)" },
+        width,
+        height,
+        1.6,
+      );
+    }
+    for (const feature of data.countries.features) {
+      ctx.beginPath();
+      for (const polygon of polygonsOf(feature.geometry)) addPolygonPath(ctx, polygon, width, height);
+      ctx.fillStyle = "rgba(214, 176, 96, 0.55)";
+      ctx.fill("evenodd");
+    }
+    drawLabel(ctx, "陆地约三成", 20, 20, width, height, 26, "#3a2a10", "rgba(255,244,214,0.9)");
+    drawLabel(ctx, "海洋约七成", -150, 0, width, height, 26, "#08345c", "rgba(220,240,255,0.9)");
+    return;
+  }
+  if (overlay === "terrain") {
+    const layers = { mountain: true, plateau: true, plain: true, forest: false, road: false, ocean: false, desert: false, river: false };
+    drawNature(ctx, data, { ...state, layers }, width, height);
+    // 丘陵在数据里没有单独图层，用江南丘陵作为例子标出来。
+    drawLabel(ctx, "江南丘陵", 115.5, 27.6, width, height, 20, "#3e220c", "rgba(255,255,255,0.8)", { kind: "mountain" });
+    drawLabel(ctx, "四川盆地", 105.5, 30.5, width, height, 20, "#3a4a18", "rgba(255,255,255,0.8)", { kind: "plain" });
+    return;
+  }
+  drawNature(ctx, data, state, width, height);
+}
+
 /**
  * 按当前模式和开关重画覆盖层。
  * state: { mode, layers: { mountain, plateau, river, plain, forest, road, ocean, desert }, provinces, selection }
@@ -552,6 +634,8 @@ export function drawOverlay(ctx, data, state) {
 
   if (state.mode === "admin") {
     drawAdmin(ctx, data, state, width, height);
+  } else if (state.mode === "textbook") {
+    drawTextbook(ctx, data, state, width, height);
   } else {
     drawNature(ctx, data, state, width, height);
   }

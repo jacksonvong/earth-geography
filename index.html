@@ -28,6 +28,12 @@
       <div class="mode-switch" role="tablist" aria-label="查看方式">
         <button type="button" role="tab" data-mode="nature" class="is-active" aria-selected="true">自然地理</button>
         <button type="button" role="tab" data-mode="admin" aria-selected="false">行政区域</button>
+        <button type="button" role="tab" data-mode="textbook" aria-selected="false">课本知识点</button>
+      </div>
+      <div class="search-box">
+        <label class="search-label" for="place-search">搜索</label>
+        <input id="place-search" type="search" placeholder="国家、山脉、河流、城市" autocomplete="off" />
+        <ul id="search-results" class="search-results" hidden></ul>
       </div>
     </header>
 
@@ -166,6 +172,11 @@
           </div>
         </div>
       </div>
+      <div id="textbook-layers" class="layer-group" hidden>
+        <p class="panel-title nature-title">课本知识点</p>
+        <div id="topic-list" class="topic-list"></div>
+        <button type="button" id="quiz-start" class="quiz-start">小测验</button>
+      </div>
       <div id="admin-layers" class="layer-group" hidden>
         <label class="layer-row">
           <svg class="layer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -187,8 +198,37 @@
           </div>
         </div>
       </div>
+      <label class="layer-row extra-toggle">
+        <span class="layer-name">经纬网</span>
+        <input type="checkbox" id="graticule-toggle" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="layer-row extra-toggle">
+        <span class="layer-name">四季</span>
+        <input type="checkbox" id="seasons-toggle" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
       <p class="panel-note" id="layer-status">正在加载地理数据…</p>
     </aside>
+
+    <aside id="quiz-card" class="quiz-card" hidden aria-live="polite">
+      <button type="button" id="quiz-close" class="info-close" aria-label="关闭测验">×</button>
+      <p class="info-kind" id="quiz-kind">小测验</p>
+      <h2 id="quiz-title"></h2>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+      <button type="button" id="quiz-next" class="quiz-next" hidden>下一题</button>
+    </aside>
+
+    <div id="season-hud" class="season-hud" hidden>
+      <p id="season-date"></p>
+      <p id="season-text"></p>
+    </div>
+    <div id="moon-hud" class="moon-hud" hidden>
+      <canvas id="moon-canvas" width="96" height="96"></canvas>
+      <p id="moon-label"></p>
+    </div>
 
     <aside id="info-card" class="info-card" hidden aria-live="polite">
       <button type="button" id="info-close" class="info-close" aria-label="关闭介绍">×</button>
@@ -239,6 +279,7 @@
         <button type="button" data-speed="minute">1秒=1分钟</button>
         <button type="button" data-speed="fiveMinutes">1秒=5分钟</button>
         <button type="button" data-speed="hour">1秒=1小时</button>
+        <button type="button" data-speed="day" id="year-speed" hidden>1秒=1天</button>
       </div>
       <span class="controls-divider" aria-hidden="true"></span>
       <p class="status" id="status-text">实时 · 运行中</p>
