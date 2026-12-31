@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-30T06:52:00Z	start	version 3 from Mac tree after GitHub upload 4c8a76a / local HEAD 8c69e0f	source of truth is Mac; no commit or push unless asked	/Users/jacksonvong/Study/Code/earth-geography	open
+2026-12-30T06:53:00Z	frame	done when layout matches prototype slim panels, cards have animals plants landmarks speech local-time day-night, markers and popups work, tests and build pass, Mac copy matches	falsifiable against screenshots hashes and node test	/workspace/earth-readme/README.md 第三版	framed
+2026-12-30T06:54:00Z	design	sequence layout then pure modules then curated data then card UI then markers then popups then verify copy	riskiest unknown is layout covering the globe; data shape first for species landmarks and trilingual text	principle foundational thinking	open
+2026-12-30T07:05:00Z	layout	slim top bar narrow side panels slim bottom bar full globe visible	prototype panels were too wide and covered the globe	/workspace/earth-v3-shots/02-full-globe.png	VERIFIED
+2026-12-30T07:06:00Z	nature-card	Tibetan Plateau card lists animals plants local time speech controls	version 3 nature requirements	/workspace/earth-v3-shots/03-nature-card.png	VERIFIED
+2026-12-30T07:07:00Z	admin-card	China card lists Great Wall Forbidden City West Lake and English text switch	version 3 admin and speech requirements	/workspace/earth-v3-shots/05-admin-card.png /workspace/earth-v3-shots/06-speech-english.png	VERIFIED
+2026-12-30T07:08:00Z	verify	51 tests pass vite build ok Mac hashes match box for key files	prove it works against real screenshots and sha1	node --test; npm run build; Mac earth-geography	VERIFIED
