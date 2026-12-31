@@ -1891,11 +1891,10 @@ function answerQuiz(index) {
   const ok = isCorrectAnswer(q, index);
   quizLocked = true;
   if (ok) quizCorrect += 1;
-  // 保留已选答案：答对用绿框，答错用红框。答错时可以标出并写出正确答案。
+  // 保留已选答案：答对用绿框，答错用红框。答错时不标出、也不写出正确答案。
   [...quizOptions.querySelectorAll("button")].forEach((button, optionIndex) => {
     button.disabled = true;
     if (optionIndex === Number(index)) button.classList.add(ok ? "is-correct" : "is-wrong");
-    if (!ok && optionIndex === q.answer) button.classList.add("is-correct");
   });
   quizFeedback.hidden = false;
   if (ok) {
@@ -1903,7 +1902,7 @@ function answerQuiz(index) {
     flyToLonLat(q.flyTo.lon, q.flyTo.lat);
     quizNext.hidden = false;
   } else {
-    quizFeedback.textContent = "答错了。正确答案是：" + q.options.zh[q.answer];
+    quizFeedback.textContent = "答错了。";
     quizNext.hidden = false;
   }
   return ok;
