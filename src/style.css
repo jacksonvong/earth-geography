@@ -347,9 +347,20 @@ html, body {
   padding: 12px 12px 10px;
   border-radius: 18px;
   z-index: 4;
+  /* 自然图层等左侧面板拉高到可用页面高度。内容没超出时不出现滚动条。 */
+  height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
   max-height: calc(100% - var(--top-h) - var(--bottom-h) - 28px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(210, 226, 238, 0.55) transparent;
 }
+.side-panel::-webkit-scrollbar { width: 8px; }
+.side-panel::-webkit-scrollbar-thumb {
+  background: rgba(210, 226, 238, 0.5);
+  border-radius: 999px;
+}
+.side-panel::-webkit-scrollbar-track { background: transparent; }
 
 .panel-title {
   margin: 0 0 6px;
