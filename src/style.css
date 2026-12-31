@@ -1005,7 +1005,8 @@ button.is-active,
   letter-spacing: 0.06em;
 }
 .globe-label.is-plateau,
-.globe-label.is-plain {
+.globe-label.is-plain,
+.globe-label.is-basin {
   font-weight: 500;
   letter-spacing: 0.28em;
   opacity: 0.8;

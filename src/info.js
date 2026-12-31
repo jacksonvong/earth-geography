@@ -293,6 +293,7 @@ const ALL_NATURE_LAYERS = {
   plateau: true,
   river: true,
   plain: true,
+  basin: true,
   forest: true,
   road: true,
   ocean: false,
@@ -349,9 +350,16 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
   if (layers.plain) {
     addPolygon(
       findContainingFeature(regions, lon, lat, (f) =>
-        ["Plain", "Lowland", "Basin"].includes(f.properties.kind) && isImportantRegion(f),
+        ["Plain", "Lowland"].includes(f.properties.kind) && isImportantRegion(f),
       ),
       "平原",
+      3,
+    );
+  }
+  if (layers.basin) {
+    addPolygon(
+      findContainingFeature(regions, lon, lat, (f) => f.properties.kind === "Basin" && isImportantRegion(f)),
+      "盆地",
       3,
     );
   }
@@ -457,7 +465,7 @@ function describeNatureWithLayers(data, layers, lon, lat, helpers, timeMs = Date
     const hit = candidates[0];
     const props = hit.feature.properties;
     const name = hit.kind === "森林" && props.biome && BIOME_ZH[props.biome] ? BIOME_ZH[props.biome] : (props.name || props.nameEn || hit.kind);
-    const kindZh = hit.kind === "平原" && props.kind === "Basin" ? "盆地" : hit.kind;
+    const kindZh = hit.kind;
     const note = KIND_NOTE[kindZh] || KIND_NOTE[hit.kind] || "";
     const biome = props.biome ? BIOME_ZH[props.biome] || props.biome : null;
     const lines = [["点击位置", formatLonLat(lon, lat)]];

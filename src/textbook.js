@@ -141,7 +141,7 @@ export const TEXTBOOK_TOPICS = [
       yue: "陸地表面高低起伏，主要有五種地形。山地高聳，坡度較陡。高原海拔較高，頂面比較寬廣。平原地勢低平。盆地四周高、中間低。丘陵起伏和緩，比山地矮。中國嘅地形呢五種都有。",
       en: "Land has five main terrain types. Mountains are high with steep slopes. Plateaus are high with broad tops. Plains are low and flat. Basins are high around the edges and low in the middle. Hills are lower and gentler than mountains. China has all five types.",
     },
-    demo: { flyTo: { lon: 104, lat: 35 }, overlay: "terrain", layers: { mountain: true, plateau: true, plain: true } },
+    demo: { flyTo: { lon: 104, lat: 35 }, overlay: "terrain", layers: { mountain: true, plateau: true, plain: true, basin: true } },
   },
 ];
 

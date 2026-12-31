@@ -86,6 +86,39 @@ test("动植物和地标卡片不显示点击位置、当地时间和昼夜", ()
   for (const lm of data.landmarks.landmarks || data.landmarks) assertNoPlaceTime(describeLandmark(lm, day), lm.id);
 });
 
+test("自然图层默认只打开山脉和平原，并新增默认关闭的盆地", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const checked = (layer) => {
+    const re = new RegExp('data-layer="' + layer + '"([^>]*)/>');
+    const m = html.match(re);
+    assert.ok(m, layer);
+    return /checked/.test(m[1]);
+  };
+  assert.equal(checked("mountain"), true);
+  assert.equal(checked("plain"), true);
+  for (const layer of ["plateau", "river", "basin", "ocean", "desert", "forest", "road"]) {
+    assert.equal(checked(layer), false, layer);
+  }
+  assert.match(html, /layer-name">盆地</);
+  const basin = describeNature(data, { basin: true }, 105.5, 30.5, helpers, day);
+  assert.equal(basin.kind, "盆地");
+  assert.equal(basin.title, "四川盆地");
+});
+
+test("自然地理和行政区域的弹出卡片默认关闭", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const id of ["animals-card-toggle", "plants-card-toggle", "landmark-card-toggle", "natural-card-toggle"]) {
+    assert.equal(new RegExp('id="' + id + '"[^>]*is-active').test(html), false, id);
+    assert.match(html, new RegExp('id="' + id + '"[^>]*aria-pressed="false"'));
+  }
+  const main = fs.readFileSync(new URL("./main.js", import.meta.url), "utf8");
+  assert.match(main, /showAnimalCards:\s*false/);
+  assert.match(main, /showPlantCards:\s*false/);
+  assert.match(main, /showLandmarkCards:\s*false/);
+  assert.match(main, /showNaturalCards:\s*false/);
+  assert.match(main, /webkitTextStroke", "0px transparent"/);
+});
+
 test("左侧自然图层有海洋和沙漠两行，样式与其他行一致且默认关闭", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   for (const layer of ["ocean", "desert"]) {

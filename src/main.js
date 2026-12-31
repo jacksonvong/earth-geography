@@ -153,7 +153,7 @@ earth.add(overlay);
 
 const view = {
   mode: "nature",
-  layers: { mountain: true, plateau: false, river: false, plain: false, forest: false, road: false, ocean: false, desert: false },
+  layers: { mountain: true, plateau: false, river: false, plain: true, basin: false, forest: false, road: false, ocean: false, desert: false },
   provinces: false,
   selection: null,
   // 道路后面的开关：地图上的红色动物点、绿色植物点、蓝色人文景观点
@@ -161,10 +161,10 @@ const view = {
   showPlantDots: false,
   showLandmarkDots: false,
   // 生命区块的按钮：地球上弹出的动物 / 植物图片卡片
-  showAnimalCards: true,
+  showAnimalCards: false,
   showPlantCards: false,
   // 行政区域里的人文景观按钮：弹出的人文景观图片卡片
-  showLandmarkCards: true,
+  showLandmarkCards: false,
   // 行政区域里的自然景观按钮：弹出的自然景观图片卡片，默认关闭
   showNaturalCards: false,
   textbookOverlay: null,
@@ -776,9 +776,9 @@ function rebuildGlobeLabels() {
     el.dataset.size = String(label.size);
     if (label.baseSize) el.dataset.baseSize = String(label.baseSize);
     el.style.color = label.color;
-    const haloWidth = label.halo ? Math.max(4, label.size / 4.5) : 0;
-    el.dataset.halo = label.halo || "";
-    el.dataset.haloWidth = String(haloWidth);
+    // 地图文字不描边。
+    el.dataset.halo = "";
+    el.dataset.haloWidth = "0";
     el.dataset.kind = label.kind || "";
     if (label.tier) el.dataset.tier = String(label.tier);
     if (label.kind) el.classList.add("is-" + label.kind);
@@ -860,13 +860,13 @@ function layoutGlobeLabels() {
     }
     const size = Number(el.dataset.size);
     const fontPx = size * pxPerTexturePx;
-    const haloPx = Math.max(1, (Number(el.dataset.haloWidth) * pxPerTexturePx) / 2);
     setStyle(el, "display", "block");
     setStyle(el, "left", pos.x + "px");
     setStyle(el, "top", pos.y + "px");
     setStyle(el, "fontSize", fontPx.toFixed(2) + "px");
-    setStyle(el, "webkitTextStroke", el.dataset.halo ? haloPx.toFixed(2) + "px " + el.dataset.halo : "0px transparent");
-    setStyle(el, "paintOrder", "stroke fill");
+    // 所有地图文字都不描边。
+    setStyle(el, "webkitTextStroke", "0px transparent");
+    setStyle(el, "paintOrder", "fill");
     const angle = labelScreenAngle(el);
     setStyle(el, "transform", "translate(-50%, -50%) " + labelSurfaceTransform(el, lon, lat));
     if (!el.dataset.country) {
@@ -880,7 +880,7 @@ function layoutGlobeLabels() {
         textW = Math.abs(w0 * Math.cos(rad)) + Math.abs(h0 * Math.sin(rad));
         textH = Math.abs(w0 * Math.sin(rad)) + Math.abs(h0 * Math.cos(rad));
       }
-      const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" ? 1 : 0;
+      const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" || el.dataset.kind === "basin" ? 1 : 0;
       natureShown.push({ el, pos, w: textW, h: textH, size, tier: tier || 3, rank: kindRank });
     }
     if (el.dataset.country) {
@@ -961,7 +961,7 @@ function natureCompetitors(pxPerTexturePx, maxTier) {
     if (tier && tier > maxTier) continue;
     const size = Number(el.dataset.size);
     const box = estimatedLabelBox(el, pxPerTexturePx);
-    const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" ? 1 : 0;
+    const kindRank = el.dataset.kind === "plateau" || el.dataset.kind === "plain" || el.dataset.kind === "basin" ? 1 : 0;
     items.push({ el, size, tier: tier || 3, rank: kindRank, ...box });
   }
   items.sort((a, b) => a.tier - b.tier || a.rank - b.rank || b.size - a.size || b.w - a.w);
