@@ -871,8 +871,9 @@ function layoutGlobeLabels() {
     setStyle(el, "left", pos.x + "px");
     setStyle(el, "top", pos.y + "px");
     setStyle(el, "fontSize", fontPx.toFixed(2) + "px");
-    // 所有地图文字都不描边。
+    // 所有地图文字都不描边，也不加阴影。沙漠、平原、盆地、丘陵都一样。
     setStyle(el, "webkitTextStroke", "0px transparent");
+    setStyle(el, "textShadow", "none");
     setStyle(el, "paintOrder", "fill");
     const angle = labelScreenAngle(el);
     setStyle(el, "transform", "translate(-50%, -50%) " + labelSurfaceTransform(el, lon, lat));
@@ -1777,6 +1778,9 @@ function updateCompassLabels() {
     el.style.top = pos.y + "px";
     el.style.fontSize = "16px";
     el.style.color = "#ffe08a";
+    // 方向文字也是地图上的字，不描边。
+    el.style.webkitTextStroke = "0px transparent";
+    el.style.textShadow = "none";
     compassLayer.append(el);
   }
 }

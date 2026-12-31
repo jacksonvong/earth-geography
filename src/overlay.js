@@ -390,18 +390,6 @@ function drawLabel(ctx, text, lon, lat, width, height, size, color = "#1d2a1f", 
   // 地图上的文字一律不描边，halo 参数保留但不使用。
   overlayLabels.push({ text, lon, lat, size, color, halo: "", ...(extra || {}) });
   return true;
-
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.lineJoin = "round";
-  ctx.lineWidth = halo === "rgba(255, 255, 255, 0.85)" ? Math.max(3, size / 5) : Math.max(4, size / 4.5);
-  ctx.strokeStyle = halo;
-  ctx.fillStyle = color;
-  for (const shift of [-width, 0, width]) {
-    ctx.strokeText(text, x + shift, y);
-    ctx.fillText(text, x + shift, y);
-  }
-  return true;
 }
 
 // 没有底色时，名称用亮色字，不再描边。

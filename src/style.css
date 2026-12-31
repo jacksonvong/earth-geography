@@ -758,7 +758,9 @@ button.is-active,
   text-align: center;
   font-size: 10px;
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  /* 卡片上的地名也是地图文字，不加描边和阴影。 */
+  text-shadow: none;
+  -webkit-text-stroke: 0 transparent;
 }
 
 @keyframes popup-in {
@@ -992,6 +994,10 @@ button.is-active,
   line-height: 1;
   pointer-events: none;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  /* 地图上的地名都不描边、不加文字阴影。 */
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
+  paint-order: fill;
 }
 /* 经纬网度数用最小字号和很淡的颜色，固定在经纬线上。 */
 .graticule-label {
@@ -1004,6 +1010,8 @@ button.is-active,
   color: rgba(214, 222, 228, 0.62);
   pointer-events: none;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
 }
 
 /* 地球仪风格的自然地名：山脉、河流名称沿线排列，高原、平原名称更安静。 */
@@ -1018,8 +1026,11 @@ button.is-active,
 }
 .globe-label.is-plateau,
 .globe-label.is-plain,
-.globe-label.is-basin {
+.globe-label.is-basin,
+.globe-label.is-desert {
   font-weight: 500;
   letter-spacing: 0.28em;
   opacity: 0.8;
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
 }

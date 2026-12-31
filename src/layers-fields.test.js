@@ -124,6 +124,14 @@ test("自然地理和行政区域的弹出卡片默认关闭", () => {
   assert.match(main, /showLandmarkCards:\s*false/);
   assert.match(main, /showNaturalCards:\s*false/);
   assert.match(main, /webkitTextStroke", "0px transparent"/);
+  const css = fs.readFileSync(new URL("./style.css", import.meta.url), "utf8");
+  const overlay = fs.readFileSync(new URL("./overlay.js", import.meta.url), "utf8");
+  assert.match(css, /\.globe-label \{[\s\S]*?-webkit-text-stroke:\s*0 transparent/);
+  assert.match(css, /\.globe-label \{[\s\S]*?text-shadow:\s*none/);
+  assert.match(css, /\.globe-label\.is-desert/);
+  assert.equal(css.includes("text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8)"), false);
+  assert.equal(overlay.includes("strokeText"), false);
+  assert.equal(overlay.includes("NAME_ONLY_HALO"), false);
 });
 
 test("左侧自然图层有海洋和沙漠两行，样式与其他行一致且默认关闭", () => {
